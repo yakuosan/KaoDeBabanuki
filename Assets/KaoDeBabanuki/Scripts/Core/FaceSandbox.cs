@@ -16,7 +16,7 @@ namespace KaoDeBabanuki.Core
         partial void StartGame()
         {
             stage=new Stage(fonts);
-            Sandbox();
+            Boot();
         }
         void Sandbox()
         {

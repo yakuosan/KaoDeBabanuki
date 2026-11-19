@@ -1,0 +1,1506 @@
+{
+  "rows": [
+    {
+      "id": "PRO_01",
+      "speaker": "ana",
+      "lines": [
+        "こたつTV、生放送です。今年もこの夜がやってまいりました。第三十八回、町内年忘れ「顔ババ抜き大会」！"
+      ]
+    },
+    {
+      "id": "PRO_02",
+      "speaker": "ana",
+      "lines": [
+        "ルールは一つ。ババ抜きの最後の一番だけを戦います。カードは選べません。ジョーカーを引かせる武器は……顔！"
+      ]
+    },
+    {
+      "id": "PRO_03",
+      "speaker": "kaicho",
+      "lines": [
+        "顔に出たら負け。顔で騙せたら勝ち。大人が本気でやるから面白いんですよ"
+      ]
+    },
+    {
+      "id": "PRO_04",
+      "speaker": "kaoru",
+      "lines": [
+        "今年こそ優勝して、みかん一年分をもらう。……あと、顔に出るって言われるのを終わりにしたい"
+      ]
+    },
+    {
+      "id": "PRO_05",
+      "speaker": "ana",
+      "lines": [
+        "エントリーナンバー1番、カオルさん二十四歳！ 営業一年目、顔に出すぎて商談が一度もまとまっていません！"
+      ]
+    },
+    {
+      "id": "PRO_06",
+      "speaker": "kaoru",
+      "lines": [
+        "紹介が余計です。……顔には出さない。たぶん"
+      ]
+    },
+    {
+      "id": "S1_PRE_01",
+      "speaker": "haru",
+      "lines": [
+        "カオルにいちゃん！ ハルね、にこにこしてるほうが いいカードって しってるの！"
+      ]
+    },
+    {
+      "id": "S1_PRE_02",
+      "speaker": "kaoru",
+      "lines": [
+        "（作戦を全部言っちゃうんだ……）"
+      ]
+    },
+    {
+      "id": "S1_PRE_03",
+      "speaker": "ana",
+      "lines": [
+        "第一試合は最年少、ハルちゃん五歳！ まずは顔の動かし方を確かめましょう！"
+      ]
+    },
+    {
+      "id": "S1_WIN_01",
+      "speaker": "haru",
+      "lines": [
+        "えーん、にこにこしてたのにー！"
+      ]
+    },
+    {
+      "id": "S1_WIN_02",
+      "speaker": "kaicho",
+      "lines": [
+        "ジョーカーの上で笑う。大人げない作戦ですねぇ。いい顔です"
+      ]
+    },
+    {
+      "id": "S1_LOSE_01",
+      "speaker": "haru",
+      "lines": [
+        "やったー！ にいちゃん、かおに ぜんぶ かいてあったよ！"
+      ]
+    },
+    {
+      "id": "S2_PRE_01",
+      "speaker": "takumi",
+      "lines": [
+        "カオル。目は口ほどにものを言う。知ってるよな"
+      ]
+    },
+    {
+      "id": "S2_PRE_02",
+      "speaker": "kaoru",
+      "lines": [
+        "知ってるけど、それが何？"
+      ]
+    },
+    {
+      "id": "S2_PRE_03",
+      "speaker": "takumi",
+      "lines": [
+        "お前の目は、いつもジョーカーを見てる。十年分の観察結果だ"
+      ]
+    },
+    {
+      "id": "S2_PRE_04",
+      "speaker": "ana",
+      "lines": [
+        "幼なじみ対決！ タクミさんは目線を読む男。本業はシステムエンジニアです！"
+      ]
+    },
+    {
+      "id": "S2_WIN_01",
+      "speaker": "takumi",
+      "lines": [
+        "……わざと見てたのか。俺のデータが古かったな"
+      ]
+    },
+    {
+      "id": "S2_WIN_02",
+      "speaker": "kaoru",
+      "lines": [
+        "目は口ほどに嘘もつく"
+      ]
+    },
+    {
+      "id": "S2_LOSE_01",
+      "speaker": "takumi",
+      "lines": [
+        "ほらな。目は正直だ"
+      ]
+    },
+    {
+      "id": "S3_PRE_01",
+      "speaker": "ana",
+      "lines": [
+        "第三試合は、大会十二連覇！ 町内最強の女王、トメばあちゃんの登場です！"
+      ]
+    },
+    {
+      "id": "S3_PRE_02",
+      "speaker": "tome",
+      "lines": [
+        "あらまあ、カオルちゃん。立派になって。ネクタイ曲がってるよ"
+      ]
+    },
+    {
+      "id": "S3_PRE_03",
+      "speaker": "tome",
+      "lines": [
+        "ばあちゃんはね、顔なんて見ないの。汗を見るの。汗は正直だからねぇ"
+      ]
+    },
+    {
+      "id": "S3_PRE_04",
+      "speaker": "kaoru",
+      "lines": [
+        "（顔で騙せない……ってこと？）"
+      ]
+    },
+    {
+      "id": "S3_WIN_01",
+      "speaker": "tome",
+      "lines": [
+        "まあ……深呼吸を使ったのかい。ばあちゃん、参ったよ"
+      ]
+    },
+    {
+      "id": "S3_WIN_02",
+      "speaker": "kaicho",
+      "lines": [
+        "十二連覇が止まりました。町内の歴史が変わりましたねぇ"
+      ]
+    },
+    {
+      "id": "S3_LOSE_01",
+      "speaker": "tome",
+      "lines": [
+        "ほら、おでこがぴかぴか。汗は正直だねぇ"
+      ]
+    },
+    {
+      "id": "S4_PRE_01",
+      "speaker": "misaki",
+      "lines": [
+        "カオルさん。過去十二年分の大会映像を集計しました。人はジョーカーの上で、顔が動きます"
+      ]
+    },
+    {
+      "id": "S4_PRE_02",
+      "speaker": "misaki",
+      "lines": [
+        "動いたほうが怪しい。統計的に"
+      ]
+    },
+    {
+      "id": "S4_PRE_03",
+      "speaker": "kaoru",
+      "lines": [
+        "町内会の予算で何をやってるんですか"
+      ]
+    },
+    {
+      "id": "S4_PRE_04",
+      "speaker": "ana",
+      "lines": [
+        "町内会の会計係、ミサキさん！ 顔の「動き」を一円の誤差も見逃しません！"
+      ]
+    },
+    {
+      "id": "S4_WIN_01",
+      "speaker": "misaki",
+      "lines": [
+        "ずっと動かれたら……データにならない。そんなの、ありですか"
+      ]
+    },
+    {
+      "id": "S4_WIN_02",
+      "speaker": "kaoru",
+      "lines": [
+        "ありでした"
+      ]
+    },
+    {
+      "id": "S4_LOSE_01",
+      "speaker": "misaki",
+      "lines": [
+        "動いた。だから、ジョーカーじゃないほう。計算どおりです"
+      ]
+    },
+    {
+      "id": "S5_PRE_01",
+      "speaker": "gen",
+      "lines": [
+        "ふむ……事件の匂いがする"
+      ]
+    },
+    {
+      "id": "S5_PRE_02",
+      "speaker": "kaoru",
+      "lines": [
+        "ゲンさん、ババ抜きです"
+      ]
+    },
+    {
+      "id": "S5_PRE_03",
+      "speaker": "gen",
+      "lines": [
+        "探偵は全てを見る。目、口、眉、汗、動き。そして……嘘の匂いもな"
+      ]
+    },
+    {
+      "id": "S5_PRE_04",
+      "speaker": "ana",
+      "lines": [
+        "自称・名探偵のゲンさん！ 相手の顔の全てを読み、自分の顔は嘘だらけ！"
+      ]
+    },
+    {
+      "id": "S5_WIN_01",
+      "speaker": "gen",
+      "lines": [
+        "……この事件、ワシの負けだ"
+      ]
+    },
+    {
+      "id": "S5_WIN_02",
+      "speaker": "kaicho",
+      "lines": [
+        "ゲンさんのしゃぼん玉、正直でしたねぇ"
+      ]
+    },
+    {
+      "id": "S5_LOSE_01",
+      "speaker": "gen",
+      "lines": [
+        "事件は解決した。犯人は……君の顔だ"
+      ]
+    },
+    {
+      "id": "S6_PRE_01",
+      "speaker": "ana",
+      "lines": [
+        "さあ、いよいよ決勝！ ……あれ？ 対戦相手がいません！"
+      ]
+    },
+    {
+      "id": "S6_PRE_02",
+      "speaker": "kaicho",
+      "lines": [
+        "この大会にはね、決勝は奥の「鏡の間」でやる決まりがあるんですよ。三十八年前から"
+      ]
+    },
+    {
+      "id": "S6_PRE_03",
+      "speaker": "kaoru",
+      "lines": [
+        "鏡の間？"
+      ]
+    },
+    {
+      "id": "S6_PRE_04",
+      "speaker": "mirror",
+      "lines": [
+        "……やっと来たね"
+      ]
+    },
+    {
+      "id": "S6_PRE_05",
+      "speaker": "kaoru",
+      "lines": [
+        "僕が……いる？"
+      ]
+    },
+    {
+      "id": "S6_PRE_06",
+      "speaker": "mirror",
+      "lines": [
+        "僕は君の癖を全部知ってる。ここまでの試合、ずっと見てたから"
+      ]
+    },
+    {
+      "id": "S6_PRE_07",
+      "speaker": "ana",
+      "lines": [
+        "決勝の相手は、カオルさん自身！ 自分の癖に勝てるのか！？"
+      ]
+    },
+    {
+      "id": "S6_WIN_01",
+      "speaker": "mirror",
+      "lines": [
+        "……癖を破ったね"
+      ]
+    },
+    {
+      "id": "S6_WIN_02",
+      "speaker": "mirror",
+      "lines": [
+        "顔に出るのは悪いことじゃない。でも、出し方は選べる"
+      ]
+    },
+    {
+      "id": "S6_LOSE_01",
+      "speaker": "mirror",
+      "lines": [
+        "ほら。また同じ顔"
+      ]
+    },
+    {
+      "id": "END_01",
+      "speaker": "ana",
+      "lines": [
+        "優勝は、カオルさん！ 町内一「顔に出る男」が、町内一「顔で騙せる男」になりました！"
+      ]
+    },
+    {
+      "id": "END_02",
+      "speaker": "kaicho",
+      "lines": [
+        "みかん一年分、どうぞ。重いですよ"
+      ]
+    },
+    {
+      "id": "END_03",
+      "speaker": "haru",
+      "lines": [
+        "にいちゃん、すごーい！"
+      ]
+    },
+    {
+      "id": "END_04",
+      "speaker": "takumi",
+      "lines": [
+        "来年までに、お前の新しい癖を集計しておく"
+      ]
+    },
+    {
+      "id": "END_05",
+      "speaker": "tome",
+      "lines": [
+        "いい顔になったねぇ"
+      ]
+    },
+    {
+      "id": "END_06",
+      "speaker": "kaoru",
+      "lines": [
+        "ありがとうございます。……あっ、今、顔に出てます？"
+      ]
+    },
+    {
+      "id": "END_07",
+      "speaker": "ana",
+      "lines": [
+        "全部出てまーす！ こたつTV、また来年！"
+      ]
+    },
+    {
+      "id": "HINT_haru",
+      "speaker": "ana",
+      "lines": [
+        "ハルちゃんは、にこにこしているほうを引きます。ジョーカーの上で笑ってみては？"
+      ]
+    },
+    {
+      "id": "HINT_takumi",
+      "speaker": "ana",
+      "lines": [
+        "タクミさんは目線を読みます。わざと違うほうを見る手も……ただし、繰り返すとバレます！"
+      ]
+    },
+    {
+      "id": "HINT_tome",
+      "speaker": "ana",
+      "lines": [
+        "トメばあちゃんは汗を見ます。深呼吸は鼻がふくらむので、使いどころが勝負！"
+      ]
+    },
+    {
+      "id": "HINT_misaki",
+      "speaker": "ana",
+      "lines": [
+        "ミサキさんは、動いたほうを怪しみます。ずっと動いていたら……？"
+      ]
+    },
+    {
+      "id": "HINT_gen",
+      "speaker": "ana",
+      "lines": [
+        "ゲンさんは全てを見ます。でも、ゲンさんの笑顔は嘘。しゃぼん玉をよく見て！"
+      ]
+    },
+    {
+      "id": "HINT_mirror",
+      "speaker": "ana",
+      "lines": [
+        "相手はカオルさんの癖そのもの。いつもと違う顔をしてみましょう！"
+      ]
+    },
+    {
+      "id": "TUT_1",
+      "speaker": "",
+      "lines": [
+        "マウスを動かすと、目線が動きます"
+      ]
+    },
+    {
+      "id": "TUT_2",
+      "speaker": "",
+      "lines": [
+        "ホイールで口。笑ってみましょう"
+      ]
+    },
+    {
+      "id": "TUT_3",
+      "speaker": "",
+      "lines": [
+        "右ドラッグで眉。驚いた顔に"
+      ]
+    },
+    {
+      "id": "TUT_4",
+      "speaker": "",
+      "lines": [
+        "スペースを押している間は深呼吸。ただし、鼻がふくらみます"
+      ]
+    },
+    {
+      "id": "TUT_5",
+      "speaker": "",
+      "lines": [
+        "ハルちゃんは笑っているほうを引きます。ジョーカーの上で笑ってみましょう"
+      ]
+    },
+    {
+      "id": "haru_HOVER",
+      "speaker": "haru",
+      "lines": [
+        "どっちかな〜",
+        "にこにこ どこかな？",
+        "うーんとね……",
+        "ハル、わかっちゃうかも！"
+      ]
+    },
+    {
+      "id": "haru_DECIDE",
+      "speaker": "haru",
+      "lines": [
+        "こっち！"
+      ]
+    },
+    {
+      "id": "haru_REASON_MOUTH_NEG",
+      "speaker": "haru",
+      "lines": [
+        "{chosen}のほうが にこにこしてた！"
+      ]
+    },
+    {
+      "id": "haru_REASON_BROW_POS",
+      "speaker": "haru",
+      "lines": [
+        "{other}で びっくりしてたもん！"
+      ]
+    },
+    {
+      "id": "haru_REASON_GUESS",
+      "speaker": "haru",
+      "lines": [
+        "わかんないから こっち！"
+      ]
+    },
+    {
+      "id": "haru_GOT_JOKER",
+      "speaker": "haru",
+      "lines": [
+        "えっ、おばけ！？ やだー！"
+      ]
+    },
+    {
+      "id": "haru_GOT_SAFE",
+      "speaker": "haru",
+      "lines": [
+        "そろったー！ ハルの かち！"
+      ]
+    },
+    {
+      "id": "haru_ATK_IDLE",
+      "speaker": "haru",
+      "lines": [
+        "はやく ひいてー",
+        "ドキドキするー"
+      ]
+    },
+    {
+      "id": "haru_YOU_JOKER",
+      "speaker": "haru",
+      "lines": [
+        "やったー！ おばけ いった！"
+      ]
+    },
+    {
+      "id": "haru_YOU_SAFE",
+      "speaker": "haru",
+      "lines": [
+        "あーん、とられたー"
+      ]
+    },
+    {
+      "id": "haru_LAUGH",
+      "speaker": "haru",
+      "lines": [
+        "ぶふっ！ にいちゃん、そのかお なにー！"
+      ]
+    },
+    {
+      "id": "haru_LAUGH_IMMUNE",
+      "speaker": "haru",
+      "lines": [
+        "もう わらわないもん！"
+      ]
+    },
+    {
+      "id": "takumi_HOVER",
+      "speaker": "takumi",
+      "lines": [
+        "……ふうん",
+        "今、目が動いたな？",
+        "観察中",
+        "こっちを見たか？"
+      ]
+    },
+    {
+      "id": "takumi_DECIDE",
+      "speaker": "takumi",
+      "lines": [
+        "……これだ"
+      ]
+    },
+    {
+      "id": "takumi_REASON_GAZE_POS",
+      "speaker": "takumi",
+      "lines": [
+        "目がずっと{other}を見てた。だから{chosen}"
+      ]
+    },
+    {
+      "id": "takumi_REASON_GAZE_NEG",
+      "speaker": "takumi",
+      "lines": [
+        "わざと{chosen}を見てるな？ その手には乗らない……いや、乗る"
+      ]
+    },
+    {
+      "id": "takumi_REASON_MOUTH_NEG",
+      "speaker": "takumi",
+      "lines": [
+        "{chosen}で口元が緩んでた"
+      ]
+    },
+    {
+      "id": "takumi_REASON_GUESS",
+      "speaker": "takumi",
+      "lines": [
+        "データ不足だ。勘でいく"
+      ]
+    },
+    {
+      "id": "takumi_GOT_JOKER",
+      "speaker": "takumi",
+      "lines": [
+        "……しまった。目に騙された"
+      ]
+    },
+    {
+      "id": "takumi_GOT_SAFE",
+      "speaker": "takumi",
+      "lines": [
+        "目は正直だ"
+      ]
+    },
+    {
+      "id": "takumi_ATK_IDLE",
+      "speaker": "takumi",
+      "lines": [
+        "……",
+        "迷ってるな"
+      ]
+    },
+    {
+      "id": "takumi_YOU_JOKER",
+      "speaker": "takumi",
+      "lines": [
+        "よし。計算どおり"
+      ]
+    },
+    {
+      "id": "takumi_YOU_SAFE",
+      "speaker": "takumi",
+      "lines": [
+        "くっ……俺の目、そっちを見てたか"
+      ]
+    },
+    {
+      "id": "takumi_LAUGH",
+      "speaker": "takumi",
+      "lines": [
+        "ぶっ……！ その顔はずるいだろ！"
+      ]
+    },
+    {
+      "id": "takumi_LAUGH_IMMUNE",
+      "speaker": "takumi",
+      "lines": [
+        "二度は効かない"
+      ]
+    },
+    {
+      "id": "takumi_LEARN_GAZE",
+      "speaker": "takumi",
+      "lines": [
+        "……さっきから逆を見てるな？ 読めてきたぞ"
+      ]
+    },
+    {
+      "id": "takumi_LEARN_MOUTH",
+      "speaker": "takumi",
+      "lines": [
+        "笑顔の意味が分かってきた"
+      ]
+    },
+    {
+      "id": "tome_HOVER",
+      "speaker": "tome",
+      "lines": [
+        "じーっ",
+        "あらあら",
+        "おでこ、光ってないかい？",
+        "ゆっくりでいいよ"
+      ]
+    },
+    {
+      "id": "tome_DECIDE",
+      "speaker": "tome",
+      "lines": [
+        "これにしようかねぇ"
+      ]
+    },
+    {
+      "id": "tome_REASON_PHYS_POS",
+      "speaker": "tome",
+      "lines": [
+        "{other}で汗をかいてたねぇ"
+      ]
+    },
+    {
+      "id": "tome_REASON_PHYS_POS_NOSE",
+      "speaker": "tome",
+      "lines": [
+        "{other}で、お鼻がふくらんでたよ"
+      ]
+    },
+    {
+      "id": "tome_REASON_GUESS",
+      "speaker": "tome",
+      "lines": [
+        "今日は汗が読めないねぇ。えいっ"
+      ]
+    },
+    {
+      "id": "tome_GOT_JOKER",
+      "speaker": "tome",
+      "lines": [
+        "おや、まあ。ばあちゃんの目も曇ったかねぇ"
+      ]
+    },
+    {
+      "id": "tome_GOT_SAFE",
+      "speaker": "tome",
+      "lines": [
+        "はい、上がり。汗は正直だねぇ"
+      ]
+    },
+    {
+      "id": "tome_ATK_IDLE",
+      "speaker": "tome",
+      "lines": [
+        "ゆっくりお選び",
+        "ふふふ"
+      ]
+    },
+    {
+      "id": "tome_YOU_JOKER",
+      "speaker": "tome",
+      "lines": [
+        "あらあら、おばけを引いちゃったねぇ"
+      ]
+    },
+    {
+      "id": "tome_YOU_SAFE",
+      "speaker": "tome",
+      "lines": [
+        "まあ……よく見てたねぇ"
+      ]
+    },
+    {
+      "id": "tome_LAUGH",
+      "speaker": "tome",
+      "lines": [
+        "（笑わないので使わない）"
+      ]
+    },
+    {
+      "id": "misaki_HOVER",
+      "speaker": "misaki",
+      "lines": [
+        "記録中",
+        "動きを計測しています",
+        "……有意な差です",
+        "じっとしていてください"
+      ]
+    },
+    {
+      "id": "misaki_DECIDE",
+      "speaker": "misaki",
+      "lines": [
+        "結論。"
+      ]
+    },
+    {
+      "id": "misaki_REASON_CHANGE_POS",
+      "speaker": "misaki",
+      "lines": [
+        "{other}で顔がよく動きました。だから{chosen}"
+      ]
+    },
+    {
+      "id": "misaki_REASON_CHANGE_NEG",
+      "speaker": "misaki",
+      "lines": [
+        "{chosen}で、わざと動いていましたね。逆に怪しくない"
+      ]
+    },
+    {
+      "id": "misaki_REASON_BROW_POS",
+      "speaker": "misaki",
+      "lines": [
+        "{other}で眉が上がりました"
+      ]
+    },
+    {
+      "id": "misaki_REASON_GUESS",
+      "speaker": "misaki",
+      "lines": [
+        "差が出ませんでした。……ランダムで"
+      ]
+    },
+    {
+      "id": "misaki_GOT_JOKER",
+      "speaker": "misaki",
+      "lines": [
+        "データが……間違っていた？"
+      ]
+    },
+    {
+      "id": "misaki_GOT_SAFE",
+      "speaker": "misaki",
+      "lines": [
+        "予測どおりです。"
+      ]
+    },
+    {
+      "id": "misaki_ATK_IDLE",
+      "speaker": "misaki",
+      "lines": [
+        "時間の無駄です",
+        "早く"
+      ]
+    },
+    {
+      "id": "misaki_YOU_JOKER",
+      "speaker": "misaki",
+      "lines": [
+        "計算どおりです。"
+      ]
+    },
+    {
+      "id": "misaki_YOU_SAFE",
+      "speaker": "misaki",
+      "lines": [
+        "……私、メガネを触っていましたか"
+      ]
+    },
+    {
+      "id": "misaki_LAUGH",
+      "speaker": "misaki",
+      "lines": [
+        "ふっ……ふふっ、待ってください、統計外です……！"
+      ]
+    },
+    {
+      "id": "misaki_LAUGH_IMMUNE",
+      "speaker": "misaki",
+      "lines": [
+        "同じ手は記録済みです"
+      ]
+    },
+    {
+      "id": "misaki_LEARN_CHANGE",
+      "speaker": "misaki",
+      "lines": [
+        "わざと動かしていますね。補正します"
+      ]
+    },
+    {
+      "id": "gen_HOVER",
+      "speaker": "gen",
+      "lines": [
+        "ふむ……",
+        "事件の匂いだ",
+        "その眉……怪しいな",
+        "目撃者は君の顔だ"
+      ]
+    },
+    {
+      "id": "gen_DECIDE",
+      "speaker": "gen",
+      "lines": [
+        "犯人は……こいつだ！"
+      ]
+    },
+    {
+      "id": "gen_REASON_GAZE_POS",
+      "speaker": "gen",
+      "lines": [
+        "目線が{other}に引っ張られていたぞ"
+      ]
+    },
+    {
+      "id": "gen_REASON_MOUTH_NEG",
+      "speaker": "gen",
+      "lines": [
+        "{chosen}で口元が緩んだな"
+      ]
+    },
+    {
+      "id": "gen_REASON_BROW_POS",
+      "speaker": "gen",
+      "lines": [
+        "{other}で眉が跳ねた"
+      ]
+    },
+    {
+      "id": "gen_REASON_PHYS_POS",
+      "speaker": "gen",
+      "lines": [
+        "{other}で汗。物証だ"
+      ]
+    },
+    {
+      "id": "gen_REASON_CHANGE_POS",
+      "speaker": "gen",
+      "lines": [
+        "{other}で顔が揺れた"
+      ]
+    },
+    {
+      "id": "gen_REASON_GUESS",
+      "speaker": "gen",
+      "lines": [
+        "証拠不十分。勘でいく"
+      ]
+    },
+    {
+      "id": "gen_POKER",
+      "speaker": "gen",
+      "lines": [
+        "ずっと同じ顔……怪しいな。汗を見せてもらおう"
+      ]
+    },
+    {
+      "id": "gen_GOT_JOKER",
+      "speaker": "gen",
+      "lines": [
+        "……ワシとしたことが"
+      ]
+    },
+    {
+      "id": "gen_GOT_SAFE",
+      "speaker": "gen",
+      "lines": [
+        "事件は解決だ"
+      ]
+    },
+    {
+      "id": "gen_ATK_IDLE",
+      "speaker": "gen",
+      "lines": [
+        "にっこり",
+        "さあ、どっちだ？",
+        "（しゃぼん玉を吹く）"
+      ]
+    },
+    {
+      "id": "gen_YOU_JOKER",
+      "speaker": "gen",
+      "lines": [
+        "ふっふっふ。ワシの笑顔に騙されたな"
+      ]
+    },
+    {
+      "id": "gen_YOU_SAFE",
+      "speaker": "gen",
+      "lines": [
+        "しゃぼん玉を……見ていたのか"
+      ]
+    },
+    {
+      "id": "gen_LAUGH",
+      "speaker": "gen",
+      "lines": [
+        "ぶはっ！ その顔は反則だ！"
+      ]
+    },
+    {
+      "id": "gen_LAUGH_IMMUNE",
+      "speaker": "gen",
+      "lines": [
+        "探偵に同じ手は効かん"
+      ]
+    },
+    {
+      "id": "gen_LEARN_ANY",
+      "speaker": "gen",
+      "lines": [
+        "なるほど、君の癖が見えてきた"
+      ]
+    },
+    {
+      "id": "mirror_HOVER",
+      "speaker": "mirror",
+      "lines": [
+        "……",
+        "その顔、知ってる",
+        "いつもの癖",
+        "僕ならこうする"
+      ]
+    },
+    {
+      "id": "mirror_DECIDE",
+      "speaker": "mirror",
+      "lines": [
+        "……これ"
+      ]
+    },
+    {
+      "id": "mirror_REASON_ANY",
+      "speaker": "mirror",
+      "lines": [
+        "君は{other}で、いつもの顔をした"
+      ]
+    },
+    {
+      "id": "mirror_REASON_GUESS",
+      "speaker": "mirror",
+      "lines": [
+        "……今回は読めなかった"
+      ]
+    },
+    {
+      "id": "mirror_GOT_JOKER",
+      "speaker": "mirror",
+      "lines": [
+        "……癖を破った？"
+      ]
+    },
+    {
+      "id": "mirror_GOT_SAFE",
+      "speaker": "mirror",
+      "lines": [
+        "ほら。また同じ顔"
+      ]
+    },
+    {
+      "id": "mirror_ATK_IDLE",
+      "speaker": "mirror",
+      "lines": [
+        "……",
+        "僕の顔、読める？"
+      ]
+    },
+    {
+      "id": "mirror_YOU_JOKER",
+      "speaker": "mirror",
+      "lines": [
+        "それも、君の癖"
+      ]
+    },
+    {
+      "id": "mirror_YOU_SAFE",
+      "speaker": "mirror",
+      "lines": [
+        "……自分の顔、よく見てるね"
+      ]
+    },
+    {
+      "id": "mirror_LAUGH",
+      "speaker": "mirror",
+      "lines": [
+        "（笑わないので使わない）"
+      ]
+    },
+    {
+      "id": "mirror_LAUGH_REPLY",
+      "speaker": "mirror",
+      "lines": [
+        "……それ、僕の顔だよ"
+      ]
+    },
+    {
+      "id": "mirror_LEARN_ANY",
+      "speaker": "mirror",
+      "lines": [
+        "新しい癖、覚えた"
+      ]
+    },
+    {
+      "id": "ANA_DEF_START",
+      "speaker": "ana",
+      "lines": [
+        "さあ、{name}の指が動く！"
+      ]
+    },
+    {
+      "id": "ANA_ATK_START",
+      "speaker": "ana",
+      "lines": [
+        "今度はカオルさんが引く番！"
+      ]
+    },
+    {
+      "id": "ANA_NERVOUS",
+      "speaker": "ana",
+      "lines": [
+        "おーっと、カオルさん、汗がすごい！"
+      ]
+    },
+    {
+      "id": "ANA_FUNNY",
+      "speaker": "ana",
+      "lines": [
+        "なんだその顔は！？ 生放送です！"
+      ]
+    },
+    {
+      "id": "ANA_BREATH",
+      "speaker": "kaicho",
+      "lines": [
+        "深呼吸、いいですねぇ。鼻は全開ですけど"
+      ]
+    },
+    {
+      "id": "ANA_PUHA",
+      "speaker": "ana",
+      "lines": [
+        "息がもたなかった！"
+      ]
+    },
+    {
+      "id": "ANA_DECIDE",
+      "speaker": "ana",
+      "lines": [
+        "運命の一枚！"
+      ]
+    },
+    {
+      "id": "ANA_GOT_JOKER",
+      "speaker": "ana",
+      "lines": [
+        "ジョーカー！ 騙したー！"
+      ]
+    },
+    {
+      "id": "ANA_GOT_SAFE",
+      "speaker": "ana",
+      "lines": [
+        "揃ってしまったー！"
+      ]
+    },
+    {
+      "id": "ANA_YOU_SAFE",
+      "speaker": "ana",
+      "lines": [
+        "カオルさんの勝利！"
+      ]
+    },
+    {
+      "id": "ANA_YOU_JOKER",
+      "speaker": "ana",
+      "lines": [
+        "カオルさん、おばけを引いたー！"
+      ]
+    },
+    {
+      "id": "RES_WIN",
+      "speaker": "",
+      "lines": [
+        "勝"
+      ]
+    },
+    {
+      "id": "RES_LOSE",
+      "speaker": "",
+      "lines": [
+        "負"
+      ]
+    },
+    {
+      "id": "RES_VS",
+      "speaker": "",
+      "lines": [
+        "対　{name}"
+      ]
+    },
+    {
+      "id": "RES_TITLE",
+      "speaker": "",
+      "lines": [
+        "称号『{称号}』"
+      ]
+    },
+    {
+      "id": "RES_PHOTO_HEADER",
+      "speaker": "",
+      "lines": [
+        "証拠写真"
+      ]
+    },
+    {
+      "id": "RES_FACE_CAPTION",
+      "speaker": "",
+      "lines": [
+        "{k}回目　{JOKER / ♥7}"
+      ]
+    },
+    {
+      "id": "RES_MEMO_TITLE",
+      "speaker": "",
+      "lines": [
+        "{name}の手帳"
+      ]
+    },
+    {
+      "id": "RES_MEMO_LINE",
+      "speaker": "",
+      "lines": [
+        "{k}回目：{根拠の短文} → {chosen}を引いた（{結果}）"
+      ]
+    },
+    {
+      "id": "RES_MEMO_HIT",
+      "speaker": "",
+      "lines": [
+        "当たり"
+      ]
+    },
+    {
+      "id": "RES_MEMO_MISS",
+      "speaker": "",
+      "lines": [
+        "外れ"
+      ]
+    },
+    {
+      "id": "BTN_NEXT",
+      "speaker": "",
+      "lines": [
+        "次へ"
+      ]
+    },
+    {
+      "id": "BTN_RETRY",
+      "speaker": "",
+      "lines": [
+        "もう一度"
+      ]
+    },
+    {
+      "id": "BTN_SAVE",
+      "speaker": "",
+      "lines": [
+        "画像を保存"
+      ]
+    },
+    {
+      "id": "BTN_POST",
+      "speaker": "",
+      "lines": [
+        "Xに投稿"
+      ]
+    },
+    {
+      "id": "RES_OPP_haru_WIN",
+      "speaker": "haru",
+      "lines": [
+        "もういっかい！"
+      ]
+    },
+    {
+      "id": "RES_OPP_haru_LOSE",
+      "speaker": "haru",
+      "lines": [
+        "にいちゃん、よわーい"
+      ]
+    },
+    {
+      "id": "RES_OPP_takumi_WIN",
+      "speaker": "takumi",
+      "lines": [
+        "データを取り直す"
+      ]
+    },
+    {
+      "id": "RES_OPP_takumi_LOSE",
+      "speaker": "takumi",
+      "lines": [
+        "想定どおりだ"
+      ]
+    },
+    {
+      "id": "RES_OPP_tome_WIN",
+      "speaker": "tome",
+      "lines": [
+        "参ったねぇ"
+      ]
+    },
+    {
+      "id": "RES_OPP_tome_LOSE",
+      "speaker": "tome",
+      "lines": [
+        "汗は正直だねぇ"
+      ]
+    },
+    {
+      "id": "RES_OPP_misaki_WIN",
+      "speaker": "misaki",
+      "lines": [
+        "再集計します"
+      ]
+    },
+    {
+      "id": "RES_OPP_misaki_LOSE",
+      "speaker": "misaki",
+      "lines": [
+        "誤差の範囲です"
+      ]
+    },
+    {
+      "id": "RES_OPP_gen_WIN",
+      "speaker": "gen",
+      "lines": [
+        "迷宮入りだ"
+      ]
+    },
+    {
+      "id": "RES_OPP_gen_LOSE",
+      "speaker": "gen",
+      "lines": [
+        "事件解決"
+      ]
+    },
+    {
+      "id": "RES_OPP_mirror_WIN",
+      "speaker": "mirror",
+      "lines": [
+        "……変わったね"
+      ]
+    },
+    {
+      "id": "RES_OPP_mirror_LOSE",
+      "speaker": "mirror",
+      "lines": [
+        "……変わらないね"
+      ]
+    },
+    {
+      "id": "MENU_STORY",
+      "speaker": "",
+      "lines": [
+        "大会に出る"
+      ]
+    },
+    {
+      "id": "MENU_FREE",
+      "speaker": "",
+      "lines": [
+        "フリー対戦"
+      ]
+    },
+    {
+      "id": "MENU_DAILY",
+      "speaker": "",
+      "lines": [
+        "本日の相手"
+      ]
+    },
+    {
+      "id": "MENU_SETTINGS",
+      "speaker": "",
+      "lines": [
+        "設定"
+      ]
+    },
+    {
+      "id": "MENU_LOCKED",
+      "speaker": "",
+      "lines": [
+        "まだ遊べません"
+      ]
+    },
+    {
+      "id": "TITLE_SUB",
+      "speaker": "",
+      "lines": [
+        "その顔、読まれてますよ。"
+      ]
+    },
+    {
+      "id": "BOARD_TITLE",
+      "speaker": "",
+      "lines": [
+        "第三十八回　町内年忘れ　顔ババ抜き大会　対戦表"
+      ]
+    },
+    {
+      "id": "PAUSE_TITLE",
+      "speaker": "",
+      "lines": [
+        "一時中断"
+      ]
+    },
+    {
+      "id": "PAUSE_RESUME",
+      "speaker": "",
+      "lines": [
+        "続ける"
+      ]
+    },
+    {
+      "id": "PAUSE_RETRY",
+      "speaker": "",
+      "lines": [
+        "やり直す"
+      ]
+    },
+    {
+      "id": "PAUSE_TOTITLE",
+      "speaker": "",
+      "lines": [
+        "タイトルへ"
+      ]
+    },
+    {
+      "id": "DAILY_TWIST_GAZE",
+      "speaker": "",
+      "lines": [
+        "本日は全員、目線を読みます"
+      ]
+    },
+    {
+      "id": "DAILY_TWIST_LAUGH",
+      "speaker": "",
+      "lines": [
+        "本日は笑いのツボが浅めです"
+      ]
+    },
+    {
+      "id": "DAILY_TWIST_STRICT",
+      "speaker": "",
+      "lines": [
+        "本日は全員、本気です"
+      ]
+    },
+    {
+      "id": "PHASE_DEF_SEAL",
+      "speaker": "",
+      "lines": [
+        "守"
+      ]
+    },
+    {
+      "id": "PHASE_DEF",
+      "speaker": "",
+      "lines": [
+        "ジョーカーを引かせろ"
+      ]
+    },
+    {
+      "id": "PHASE_ATK_SEAL",
+      "speaker": "",
+      "lines": [
+        "攻"
+      ]
+    },
+    {
+      "id": "PHASE_ATK",
+      "speaker": "",
+      "lines": [
+        "安全なカードを引け"
+      ]
+    },
+    {
+      "id": "PHASE_PAIR_SEAL",
+      "speaker": "",
+      "lines": [
+        "揃"
+      ]
+    },
+    {
+      "id": "DECIDE_VERTICAL",
+      "speaker": "",
+      "lines": [
+        "運命の一枚"
+      ]
+    },
+    {
+      "id": "WIPE_LABEL",
+      "speaker": "",
+      "lines": [
+        "あなたの顔（相手に見えています）"
+      ]
+    },
+    {
+      "id": "SNAPSHOT_SEAL",
+      "speaker": "",
+      "lines": [
+        "証拠"
+      ]
+    },
+    {
+      "id": "HINT_CONTROLS",
+      "speaker": "",
+      "lines": [
+        "マウス：目線　ホイール：口　右ドラッグ：眉　スペース：深呼吸"
+      ]
+    },
+    {
+      "id": "HINT_ATTACK",
+      "speaker": "",
+      "lines": [
+        "クリック：カードを引く"
+      ]
+    },
+    {
+      "id": "SHARE_TEXT",
+      "speaker": "",
+      "lines": [
+        "#カオでババぬき {name}にジョーカーを{n}回引かせた\n称号『{称号}』"
+      ]
+    }
+  ]
+}

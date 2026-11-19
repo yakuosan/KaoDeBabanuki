@@ -1,0 +1,95 @@
+using System;
+using KaoDeBabanuki.Face;
+using KaoDeBabanuki.Core;
+
+namespace KaoDeBabanuki.Match
+{
+    public enum Phase { Defense,Attack,Win,Lose }
+    public sealed class MatchRules
+    {
+        public Phase Phase {get;private set;}=Phase.Defense;
+        public int Joker {get;private set;}
+        public int Given {get;private set;}
+        public int Taken {get;private set;}
+        public MatchRules(int joker){Joker=joker;}
+        public void Draw(int side,int shuffledJoker)
+        {
+            if(side<0||side>1||shuffledJoker<0||shuffledJoker>1)throw new ArgumentOutOfRangeException();
+            bool joker=side==Joker;
+            switch(Phase){
+                case Phase.Defense:Phase=joker?Phase.Attack:Phase.Lose;if(joker)Given++;break;
+                case Phase.Attack:Phase=joker?Phase.Defense:Phase.Win;if(joker)Taken++;break;
+                default:throw new InvalidOperationException("Match has ended");
+            }
+            Joker=shuffledJoker;
+        }
+    }
+}
+
+namespace KaoDeBabanuki.Face
+{
+    public sealed class FeatureSampler
+    {
+        public readonly double[,] sums=new double[2,5];
+        readonly int[] count=new int[2];
+        FaceState previous;bool started;int frames;double gaze;
+        public double G=>frames==0?0:gaze/frames;
+        public double Mean(int side,int k)=>count[side]==0?0:sums[side,k]/count[side];
+        public void Tick(float dt,int side,bool record,float cursorX,FaceState f)
+        {
+            gaze+=Math.Max(-1,Math.Min(1,(cursorX-960)/240));frames++;
+            if(record&&side>=0&&dt>0)
+            {
+                double speed=started?(Math.Abs(f.mouth-previous.mouth)+Math.Abs(f.brow-previous.brow)+Math.Abs(f.gazeX-previous.gazeX)+Math.Abs(f.gazeY-previous.gazeY))/dt/4:0;
+                count[side]++;sums[side,0]+=f.mouth;sums[side,1]+=f.brow;
+                sums[side,2]+=.5*f.sweat+.5*f.blush+.6*f.nostril;sums[side,3]+=speed;sums[side,4]+=f.nostril;
+            }
+            previous=f;started=true;
+        }
+        public double[] Signals()=>new[]{Mean(0,0)-Mean(1,0),Mean(0,1)-Mean(1,1),Mean(0,2)-Mean(1,2),
+            Math.Min(1,Mean(0,3))-Math.Min(1,Mean(1,3)),-G};
+    }
+}
+
+namespace KaoDeBabanuki.AI
+{
+    [Serializable] public sealed class OpponentProfile
+    {
+        public string id,name,tell;public float[] weights;public int[] signs,learn;
+        public int threshold; public float laughWeak,pressure,epsilon;
+    }
+    public sealed class Decision
+    {
+        public double evidence,pLeft,pRight;
+        public double[] contributions=new double[5];
+        public int reason=-1,side,sign;
+    }
+    public sealed partial class OpponentBrain
+    {
+        readonly Rng rng;
+        public readonly OpponentProfile profile;
+        public readonly int[] signs,miss=new int[5];
+        public float Laugh{get;private set;}
+        public bool Laughed{get;private set;}
+        public OpponentBrain(OpponentProfile profile,Rng rng)
+        {
+            this.profile=profile;this.rng=rng;signs=(int[])profile.signs.Clone();
+        }
+        public Decision Decide(double[] signals)
+        {
+            var d=new Decision();double max=0;
+            for(int k=0;k<5;k++){
+                double c=profile.weights[k]*signs[k]*signals[k];d.contributions[k]=c;d.evidence+=c;
+                if(Math.Abs(c)>=.05&&Math.Abs(c)>max){max=Math.Abs(c);d.reason=k;d.sign=signs[k];}
+            }
+            d.pLeft=1/(1+Math.Exp(-6*d.evidence));d.pRight=(1-profile.epsilon)*d.pLeft+profile.epsilon*.5;
+            d.side=rng.Value()<d.pRight?1:0;return d;
+        }
+        public bool TickLaugh(float dt,bool funny,bool touching)
+        {
+            if(Laughed)return false;
+            Laugh=Math.Min(1,Math.Max(0,Laugh+dt*(funny?.9f*profile.laughWeak:-.4f)));
+            if(touching&&Laugh>=1){Laughed=true;Laugh=0;return true;}return false;
+        }
+    }
+}

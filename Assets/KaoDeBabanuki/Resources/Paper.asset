@@ -13,7 +13,14 @@ MonoBehaviour:
   m_Name: Paper
   m_EditorClassIdentifier: 
   pieces:
+  - {fileID: 21300000, guid: 2e4850cf210de4e9bb93fe38a5618951, type: 3}
+  - {fileID: 21300000, guid: 85769b1e2a7bc46ac805a99e893f9e14, type: 3}
+  - {fileID: 21300000, guid: 4c8138d2a6af64f7dbd80191c6b69a67, type: 3}
+  - {fileID: 21300000, guid: bfe250ccb2e3e440ca2a9580d924df72, type: 3}
+  - {fileID: 21300000, guid: 70b1ea6824c9b48e1a0aa8a8e99cb8ab, type: 3}
+  - {fileID: 21300000, guid: b983fa8b98159474aab4d78e6a485edb, type: 3}
   - {fileID: 21300000, guid: eecf291785ed84d06af9e144f3389054, type: 3}
+  - {fileID: 21300000, guid: 48d89d6b1ed5d425d9393a65d41bc209, type: 3}
   - {fileID: 21300000, guid: 136a04dcb4646486a83be12c67e67b34, type: 3}
   - {fileID: 21300000, guid: a2350373f894f467ab389e7483eefaed, type: 3}
   - {fileID: 21300000, guid: 5519fa32502ef401abb97ccf4a4b24cd, type: 3}
@@ -26,3 +33,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e4e82f038d9b94bfb986e084a1fbab26, type: 3}
   - {fileID: 21300000, guid: 7f8040d64db0a4b0caeaec6e0ead9061, type: 3}
   - {fileID: 21300000, guid: be53323ead1ea40d7867f0bf07f96afc, type: 3}
+  - {fileID: 21300000, guid: 76ed78fa3079340f49b68c711db2f09e, type: 3}
+  - {fileID: 21300000, guid: 5a2167f755cb34a8eb18664d03a4be78, type: 3}
+  - {fileID: 21300000, guid: 3fe7497716a2f4b67907e8bd5b379f7a, type: 3}
+  - {fileID: 21300000, guid: 507c2b0bcc2ea4c18a1b96789e4ee3d0, type: 3}
+  - {fileID: 21300000, guid: d2f2baa70d1bc4bc085dc27eb2daa671, type: 3}
+  - {fileID: 21300000, guid: 0c7eb39ca3d6241f89fa77c9f857b40a, type: 3}
