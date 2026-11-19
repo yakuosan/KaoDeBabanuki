@@ -42,6 +42,7 @@
   - **Dela Gothic One**（`DelaGothicOne-Regular.ttf`）：見出し、テロップ、称号
   - **Zen Kaku Gothic New**（`ZenKakuGothicNew-Bold.ttf`、`ZenKakuGothicNew-Black.ttf`）：本文、ボタン、名前札
   - **Shippori Mincho B1**（`ShipporiMinchoB1-ExtraBold.ttf`）：一文字の札、タイトルの「ババ抜き」、手帳の見出し、吊り札
+- **配置済み（2026-11-20）**：4つのTTFは `Assets/KaoDeBabanuki/Fonts/` に、各フォントの OFL ライセンス文は `Assets/KaoDeBabanuki/Fonts/Licenses/` にあります（入手元：github.com/google/fonts の ofl/）。M5 のクレジット画面には、このライセンス文の著作権表記を載せてください。
 - フォントがまだ置かれていない場合：TMPのフォント設定を1か所（`FontProvider`）にまとめて仮のフォントで動くようにし、`CHANGES.md` にその旨を書いて先へ進んでください。WebGLでは日本語のフォントを同梱しないと文字が表示されません。
 
 ---
