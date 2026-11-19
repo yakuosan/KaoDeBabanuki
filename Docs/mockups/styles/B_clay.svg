@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><defs>
+<filter id="c0" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="1" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="9" result="ba"/>
+  <feColorMatrix in="ba" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="bah"/>
+  <feTurbulence type="turbulence" baseFrequency="0.09 0.03" numOctaves="2" seed="6" result="fp"/>
+  <feColorMatrix in="fp" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0" result="fpa"/>
+  <feComposite in="bah" in2="fpa" operator="arithmetic" k2="1" k3="1" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.25" lighting-color="#FFF4E2" result="diff">
+    <feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>
+  <feSpecularLighting in="h" surfaceScale="7" specularConstant="0.45" specularExponent="16" lighting-color="#FFFFFF" result="spec">
+    <feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+  <feComposite in="d" in2="diff" operator="arithmetic" k1="1" result="lit"/>
+  <feComposite in="lit" in2="d" operator="in" result="lit2"/>
+  <feComposite in="spec" in2="d" operator="in" result="spec2"/>
+  <feMerge><feMergeNode in="lit2"/><feMergeNode in="spec2"/></feMerge>
+</filter>
+<filter id="c1" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="9" result="ba"/>
+  <feColorMatrix in="ba" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="bah"/>
+  <feTurbulence type="turbulence" baseFrequency="0.09 0.03" numOctaves="2" seed="9" result="fp"/>
+  <feColorMatrix in="fp" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0" result="fpa"/>
+  <feComposite in="bah" in2="fpa" operator="arithmetic" k2="1" k3="1" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.25" lighting-color="#FFF4E2" result="diff">
+    <feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>
+  <feSpecularLighting in="h" surfaceScale="7" specularConstant="0.45" specularExponent="16" lighting-color="#FFFFFF" result="spec">
+    <feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+  <feComposite in="d" in2="diff" operator="arithmetic" k1="1" result="lit"/>
+  <feComposite in="lit" in2="d" operator="in" result="lit2"/>
+  <feComposite in="spec" in2="d" operator="in" result="spec2"/>
+  <feMerge><feMergeNode in="lit2"/><feMergeNode in="spec2"/></feMerge>
+</filter>
+<filter id="c2" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="9" result="ba"/>
+  <feColorMatrix in="ba" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="bah"/>
+  <feTurbulence type="turbulence" baseFrequency="0.09 0.03" numOctaves="2" seed="12" result="fp"/>
+  <feColorMatrix in="fp" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0" result="fpa"/>
+  <feComposite in="bah" in2="fpa" operator="arithmetic" k2="1" k3="1" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.25" lighting-color="#FFF4E2" result="diff">
+    <feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>
+  <feSpecularLighting in="h" surfaceScale="7" specularConstant="0.45" specularExponent="16" lighting-color="#FFFFFF" result="spec">
+    <feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+  <feComposite in="d" in2="diff" operator="arithmetic" k1="1" result="lit"/>
+  <feComposite in="lit" in2="d" operator="in" result="lit2"/>
+  <feComposite in="spec" in2="d" operator="in" result="spec2"/>
+  <feMerge><feMergeNode in="lit2"/><feMergeNode in="spec2"/></feMerge>
+</filter>
+<filter id="c3" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="10" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="9" result="ba"/>
+  <feColorMatrix in="ba" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="bah"/>
+  <feTurbulence type="turbulence" baseFrequency="0.09 0.03" numOctaves="2" seed="15" result="fp"/>
+  <feColorMatrix in="fp" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0" result="fpa"/>
+  <feComposite in="bah" in2="fpa" operator="arithmetic" k2="1" k3="1" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.25" lighting-color="#FFF4E2" result="diff">
+    <feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>
+  <feSpecularLighting in="h" surfaceScale="7" specularConstant="0.45" specularExponent="16" lighting-color="#FFFFFF" result="spec">
+    <feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+  <feComposite in="d" in2="diff" operator="arithmetic" k1="1" result="lit"/>
+  <feComposite in="lit" in2="d" operator="in" result="lit2"/>
+  <feComposite in="spec" in2="d" operator="in" result="spec2"/>
+  <feMerge><feMergeNode in="lit2"/><feMergeNode in="spec2"/></feMerge>
+</filter>
+<filter id="c4" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="13" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="9" result="ba"/>
+  <feColorMatrix in="ba" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="bah"/>
+  <feTurbulence type="turbulence" baseFrequency="0.09 0.03" numOctaves="2" seed="18" result="fp"/>
+  <feColorMatrix in="fp" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0" result="fpa"/>
+  <feComposite in="bah" in2="fpa" operator="arithmetic" k2="1" k3="1" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.25" lighting-color="#FFF4E2" result="diff">
+    <feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>
+  <feSpecularLighting in="h" surfaceScale="7" specularConstant="0.45" specularExponent="16" lighting-color="#FFFFFF" result="spec">
+    <feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+  <feComposite in="d" in2="diff" operator="arithmetic" k1="1" result="lit"/>
+  <feComposite in="lit" in2="d" operator="in" result="lit2"/>
+  <feComposite in="spec" in2="d" operator="in" result="spec2"/>
+  <feMerge><feMergeNode in="lit2"/><feMergeNode in="spec2"/></feMerge>
+</filter>
+<filter id="c5" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="16" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="9" result="ba"/>
+  <feColorMatrix in="ba" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="bah"/>
+  <feTurbulence type="turbulence" baseFrequency="0.09 0.03" numOctaves="2" seed="21" result="fp"/>
+  <feColorMatrix in="fp" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0" result="fpa"/>
+  <feComposite in="bah" in2="fpa" operator="arithmetic" k2="1" k3="1" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.25" lighting-color="#FFF4E2" result="diff">
+    <feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>
+  <feSpecularLighting in="h" surfaceScale="7" specularConstant="0.45" specularExponent="16" lighting-color="#FFFFFF" result="spec">
+    <feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+  <feComposite in="d" in2="diff" operator="arithmetic" k1="1" result="lit"/>
+  <feComposite in="lit" in2="d" operator="in" result="lit2"/>
+  <feComposite in="spec" in2="d" operator="in" result="spec2"/>
+  <feMerge><feMergeNode in="lit2"/><feMergeNode in="spec2"/></feMerge>
+</filter>
+<filter id="c6" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="19" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="9" result="ba"/>
+  <feColorMatrix in="ba" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="bah"/>
+  <feTurbulence type="turbulence" baseFrequency="0.09 0.03" numOctaves="2" seed="24" result="fp"/>
+  <feColorMatrix in="fp" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0" result="fpa"/>
+  <feComposite in="bah" in2="fpa" operator="arithmetic" k2="1" k3="1" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.25" lighting-color="#FFF4E2" result="diff">
+    <feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>
+  <feSpecularLighting in="h" surfaceScale="7" specularConstant="0.45" specularExponent="16" lighting-color="#FFFFFF" result="spec">
+    <feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+  <feComposite in="d" in2="diff" operator="arithmetic" k1="1" result="lit"/>
+  <feComposite in="lit" in2="d" operator="in" result="lit2"/>
+  <feComposite in="spec" in2="d" operator="in" result="spec2"/>
+  <feMerge><feMergeNode in="lit2"/><feMergeNode in="spec2"/></feMerge>
+</filter>
+<filter id="c7" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="22" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="9" result="ba"/>
+  <feColorMatrix in="ba" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="bah"/>
+  <feTurbulence type="turbulence" baseFrequency="0.09 0.03" numOctaves="2" seed="27" result="fp"/>
+  <feColorMatrix in="fp" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0" result="fpa"/>
+  <feComposite in="bah" in2="fpa" operator="arithmetic" k2="1" k3="1" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.25" lighting-color="#FFF4E2" result="diff">
+    <feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>
+  <feSpecularLighting in="h" surfaceScale="7" specularConstant="0.45" specularExponent="16" lighting-color="#FFFFFF" result="spec">
+    <feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+  <feComposite in="d" in2="diff" operator="arithmetic" k1="1" result="lit"/>
+  <feComposite in="lit" in2="d" operator="in" result="lit2"/>
+  <feComposite in="spec" in2="d" operator="in" result="spec2"/>
+  <feMerge><feMergeNode in="lit2"/><feMergeNode in="spec2"/></feMerge>
+</filter>
+<filter id="c8" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="25" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="9" result="ba"/>
+  <feColorMatrix in="ba" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="bah"/>
+  <feTurbulence type="turbulence" baseFrequency="0.09 0.03" numOctaves="2" seed="30" result="fp"/>
+  <feColorMatrix in="fp" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0" result="fpa"/>
+  <feComposite in="bah" in2="fpa" operator="arithmetic" k2="1" k3="1" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.25" lighting-color="#FFF4E2" result="diff">
+    <feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>
+  <feSpecularLighting in="h" surfaceScale="7" specularConstant="0.45" specularExponent="16" lighting-color="#FFFFFF" result="spec">
+    <feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+  <feComposite in="d" in2="diff" operator="arithmetic" k1="1" result="lit"/>
+  <feComposite in="lit" in2="d" operator="in" result="lit2"/>
+  <feComposite in="spec" in2="d" operator="in" result="spec2"/>
+  <feMerge><feMergeNode in="lit2"/><feMergeNode in="spec2"/></feMerge>
+</filter>
+<filter id="c9" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="28" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="9" result="ba"/>
+  <feColorMatrix in="ba" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="bah"/>
+  <feTurbulence type="turbulence" baseFrequency="0.09 0.03" numOctaves="2" seed="33" result="fp"/>
+  <feColorMatrix in="fp" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0" result="fpa"/>
+  <feComposite in="bah" in2="fpa" operator="arithmetic" k2="1" k3="1" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.25" lighting-color="#FFF4E2" result="diff">
+    <feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>
+  <feSpecularLighting in="h" surfaceScale="7" specularConstant="0.45" specularExponent="16" lighting-color="#FFFFFF" result="spec">
+    <feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+  <feComposite in="d" in2="diff" operator="arithmetic" k1="1" result="lit"/>
+  <feComposite in="lit" in2="d" operator="in" result="lit2"/>
+  <feComposite in="spec" in2="d" operator="in" result="spec2"/>
+  <feMerge><feMergeNode in="lit2"/><feMergeNode in="spec2"/></feMerge>
+</filter>
+<filter id="c10" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="31" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="9" result="ba"/>
+  <feColorMatrix in="ba" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="bah"/>
+  <feTurbulence type="turbulence" baseFrequency="0.09 0.03" numOctaves="2" seed="36" result="fp"/>
+  <feColorMatrix in="fp" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0" result="fpa"/>
+  <feComposite in="bah" in2="fpa" operator="arithmetic" k2="1" k3="1" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.25" lighting-color="#FFF4E2" result="diff">
+    <feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>
+  <feSpecularLighting in="h" surfaceScale="7" specularConstant="0.45" specularExponent="16" lighting-color="#FFFFFF" result="spec">
+    <feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+  <feComposite in="d" in2="diff" operator="arithmetic" k1="1" result="lit"/>
+  <feComposite in="lit" in2="d" operator="in" result="lit2"/>
+  <feComposite in="spec" in2="d" operator="in" result="spec2"/>
+  <feMerge><feMergeNode in="lit2"/><feMergeNode in="spec2"/></feMerge>
+</filter>
+<filter id="c11" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="34" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="9" result="ba"/>
+  <feColorMatrix in="ba" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="bah"/>
+  <feTurbulence type="turbulence" baseFrequency="0.09 0.03" numOctaves="2" seed="39" result="fp"/>
+  <feColorMatrix in="fp" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0" result="fpa"/>
+  <feComposite in="bah" in2="fpa" operator="arithmetic" k2="1" k3="1" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.25" lighting-color="#FFF4E2" result="diff">
+    <feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting>
+  <feSpecularLighting in="h" surfaceScale="7" specularConstant="0.45" specularExponent="16" lighting-color="#FFFFFF" result="spec">
+    <feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+  <feComposite in="d" in2="diff" operator="arithmetic" k1="1" result="lit"/>
+  <feComposite in="lit" in2="d" operator="in" result="lit2"/>
+  <feComposite in="spec" in2="d" operator="in" result="spec2"/>
+  <feMerge><feMergeNode in="lit2"/><feMergeNode in="spec2"/></feMerge>
+</filter>
+<filter id="dof"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+<radialGradient id="warm" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#FFE2A8" stop-opacity="0.25"/>
+  <stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1A0F08" stop-opacity="0.75"/></radialGradient>
+<radialGradient id="drop" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+  <stop offset="0.25" stop-color="#CFE7F0" stop-opacity="0.7"/><stop offset="1" stop-color="#7FB3C8" stop-opacity="0.55"/></radialGradient>
+</defs><g filter="url(#dof)"><rect width="1920" height="1080" fill="#6B4A32"/><rect x="0" y="0" width="136" height="760" fill="#7A5638"/><rect x="140" y="0" width="136" height="760" fill="#6E4C31"/><rect x="280" y="0" width="136" height="760" fill="#82603F"/><rect x="420" y="0" width="136" height="760" fill="#7A5638"/><rect x="560" y="0" width="136" height="760" fill="#6E4C31"/><rect x="700" y="0" width="136" height="760" fill="#82603F"/><rect x="840" y="0" width="136" height="760" fill="#7A5638"/><rect x="980" y="0" width="136" height="760" fill="#6E4C31"/><rect x="1120" y="0" width="136" height="760" fill="#82603F"/><rect x="1260" y="0" width="136" height="760" fill="#7A5638"/><rect x="1400" y="0" width="136" height="760" fill="#6E4C31"/><rect x="1540" y="0" width="136" height="760" fill="#82603F"/><rect x="1680" y="0" width="136" height="760" fill="#7A5638"/><rect x="1820" y="0" width="136" height="760" fill="#6E4C31"/><rect x="1250" y="120" width="420" height="380" fill="#F2E3C2"/><rect x="1351" y="120" width="8" height="380" fill="#5A3D27"/><rect x="1456" y="120" width="8" height="380" fill="#5A3D27"/><rect x="1561" y="120" width="8" height="380" fill="#5A3D27"/><rect x="1250" y="306" width="420" height="8" fill="#5A3D27"/><rect x="260" y="150" width="200" height="260" fill="#EDE3D0"/><rect x="260" y="150" width="200" height="70" fill="#C8342A"/><rect x="0" y="740" width="1920" height="340" fill="#9C8452"/></g><ellipse cx="1010" cy="560" rx="330" ry="380" fill="#2A1A10" opacity="0.35" filter="url(#soft)"/><path d="M560 1080C570 880 680 770 960 760C1240 770 1350 880 1360 1080Z" fill="#C99A3A" filter="url(#c0)"/><path d="M640 860v220" stroke="#A97E2B" stroke-width="9" stroke-linecap="round" filter="url(#c1)"/><path d="M720 860v220" stroke="#A97E2B" stroke-width="9" stroke-linecap="round" filter="url(#c1)"/><path d="M800 860v220" stroke="#A97E2B" stroke-width="9" stroke-linecap="round" filter="url(#c1)"/><path d="M880 860v220" stroke="#A97E2B" stroke-width="9" stroke-linecap="round" filter="url(#c1)"/><path d="M960 860v220" stroke="#A97E2B" stroke-width="9" stroke-linecap="round" filter="url(#c1)"/><path d="M1040 860v220" stroke="#A97E2B" stroke-width="9" stroke-linecap="round" filter="url(#c1)"/><path d="M1120 860v220" stroke="#A97E2B" stroke-width="9" stroke-linecap="round" filter="url(#c1)"/><path d="M1200 860v220" stroke="#A97E2B" stroke-width="9" stroke-linecap="round" filter="url(#c1)"/><path d="M1280 860v220" stroke="#A97E2B" stroke-width="9" stroke-linecap="round" filter="url(#c1)"/><path d="M860 770Q960 840 1060 770L1040 760Q960 800 880 760Z" fill="#EDE6D6" filter="url(#c2)"/><rect x="890" y="620" width="140" height="160" rx="50" fill="#E3A67F" filter="url(#c3)"/><ellipse cx="960" cy="430" rx="200" ry="235" fill="#E8B48C" filter="url(#c4)"/><ellipse cx="760" cy="440" rx="34" ry="54" fill="#E3A67F" filter="url(#c5)"/><ellipse cx="1160" cy="440" rx="34" ry="54" fill="#E3A67F" filter="url(#c5)"/><path d="M760 380C740 220 840 150 960 150C1090 150 1185 230 1160 380C1130 290 1050 240 990 236L960 262L930 236C870 240 790 290 760 380Z" fill="#3B2A22" filter="url(#c6)"/><path d="M840 244.0Q828.0 200 888.0 160" stroke="#2A1D17" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M880 250.0Q872.0 200 912.0 160" stroke="#2A1D17" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M920 256.0Q916.0 200 936.0 160" stroke="#2A1D17" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M960 262.0Q960.0 200 960.0 160" stroke="#2A1D17" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M1000 256.0Q1004.0 200 984.0 160" stroke="#2A1D17" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M1040 250.0Q1048.0 200 1008.0 160" stroke="#2A1D17" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M1080 244.0Q1092.0 200 1032.0 160" stroke="#2A1D17" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="840" cy="530" rx="52" ry="28" fill="#E77D6E" filter="url(#c7)"/><ellipse cx="1080" cy="530" rx="52" ry="28" fill="#E77D6E" filter="url(#c7)"/><ellipse cx="880" cy="420" rx="56" ry="62" fill="#F4EFE4" filter="url(#c8)"/><circle cx="854" cy="440" r="22" fill="#1A1410" filter="url(#c9)"/><circle cx="847" cy="436" r="6" fill="#FFFFFF" opacity="0.9"/><path d="M820 418Q880 340 940 418Q880 392 820 418Z" fill="#D99E78" filter="url(#c3)"/><ellipse cx="1040" cy="420" rx="56" ry="62" fill="#F4EFE4" filter="url(#c8)"/><circle cx="1014" cy="440" r="22" fill="#1A1410" filter="url(#c9)"/><circle cx="1007" cy="436" r="6" fill="#FFFFFF" opacity="0.9"/><path d="M980 418Q1040 340 1100 418Q1040 392 980 418Z" fill="#D99E78" filter="url(#c3)"/><path d="M820 352Q860 330 920 316" stroke="#3B2A22" stroke-width="30" stroke-linecap="round" fill="none" filter="url(#c10)"/><path d="M1100 352Q1060 330 1000 316" stroke="#3B2A22" stroke-width="30" stroke-linecap="round" fill="none" filter="url(#c10)"/><ellipse cx="960" cy="505" rx="36" ry="30" fill="#E3A274" filter="url(#c11)"/><ellipse cx="946" cy="516" rx="7" ry="5" fill="#5A2E22"/><ellipse cx="974" cy="516" rx="7" ry="5" fill="#5A2E22"/><path d="M890 600Q915 585 940 600T990 600T1035 598" stroke="#6A2E28" stroke-width="13" stroke-linecap="round" fill="none" filter="url(#c2)"/><path transform="translate(1110,300) scale(1.4)" d="M0 -40C14 -10 22 6 22 18A22 22 0 0 1 -22 18C-22 6 -14 -10 0 -40Z" fill="url(#drop)"/><path transform="translate(800,320) scale(1.0)" d="M0 -40C14 -10 22 6 22 18A22 22 0 0 1 -22 18C-22 6 -14 -10 0 -40Z" fill="url(#drop)"/><path transform="translate(1150,470) scale(0.9)" d="M0 -40C14 -10 22 6 22 18A22 22 0 0 1 -22 18C-22 6 -14 -10 0 -40Z" fill="url(#drop)"/><path transform="translate(1080,610) scale(0.7)" d="M0 -40C14 -10 22 6 22 18A22 22 0 0 1 -22 18C-22 6 -14 -10 0 -40Z" fill="url(#drop)"/><g transform="rotate(-9 790 860)"><rect x="698" y="720" width="184" height="260" rx="14" fill="#2F4A6B" filter="url(#c1)"/><rect x="722" y="746" width="136" height="208" rx="8" fill="none" stroke="#E7D7A8" stroke-width="10" filter="url(#c3)"/><text x="790" y="880" text-anchor="middle" font-family="'Dela Gothic One','Hiragino Sans',sans-serif" font-size="70" fill="#E7D7A8">顔</text></g><ellipse cx="790" cy="985" rx="80" ry="55" fill="#E8B48C" filter="url(#c4)"/><g transform="rotate(9 1130 860)"><rect x="1038" y="720" width="184" height="260" rx="14" fill="#2F4A6B" filter="url(#c1)"/><rect x="1062" y="746" width="136" height="208" rx="8" fill="none" stroke="#E7D7A8" stroke-width="10" filter="url(#c3)"/><text x="1130" y="880" text-anchor="middle" font-family="'Dela Gothic One','Hiragino Sans',sans-serif" font-size="70" fill="#E7D7A8">顔</text></g><ellipse cx="1130" cy="985" rx="80" ry="55" fill="#E8B48C" filter="url(#c4)"/><path d="M300 1120L540 820L600 870L400 1140Z" fill="#5E7A8C" filter="url(#c5)"/><ellipse cx="575" cy="820" rx="70" ry="55" fill="#E8B48C" filter="url(#c6)"/><rect x="590" y="752" width="100" height="36" rx="18" fill="#E8B48C" transform="rotate(-28 640 770)" filter="url(#c7)"/><g transform="rotate(-4 260 150)"><rect x="90" y="70" width="380" height="150" rx="6" fill="#C89A64" filter="url(#c7)"/><text x="280" y="140" text-anchor="middle" font-family="'Dela Gothic One','Hiragino Sans',sans-serif" font-size="52" fill="#3B2A22">攻めの番</text><text x="280" y="192" text-anchor="middle" font-family="'Zen Kaku Gothic New','Hiragino Sans',sans-serif" font-weight="900" font-size="28" fill="#3B2A22">タクミ（24）幼なじみ</text></g><rect width="1920" height="1080" fill="url(#warm)"/><g><rect x="0" y="975" width="620" height="105" fill="#1E1B18" opacity="0.92"/><text x="28" y="1032" font-family="'Dela Gothic One','Hiragino Sans',sans-serif" font-size="44" fill="#F3E9D2">B</text><text x="90" y="1020" font-family="'Zen Kaku Gothic New','Hiragino Sans',sans-serif" font-weight="900" font-size="30" fill="#F3E9D2">クレイアニメ（コマ撮り）</text><text x="90" y="1058" font-family="'Zen Kaku Gothic New','Hiragino Sans',sans-serif" font-size="22" fill="#F3E9D2" opacity="0.8">粘土の凹凸・指紋／12fpsで動かす</text></g></svg>
