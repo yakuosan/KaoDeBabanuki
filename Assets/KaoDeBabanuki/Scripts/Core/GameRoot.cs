@@ -1,0 +1,42 @@
+using System;
+using UnityEngine;
+using TMPro;
+
+namespace KaoDeBabanuki.Core
+{
+    public sealed partial class GameRoot : MonoBehaviour
+    {
+        public Font[] fonts;
+        public Canvas canvas;
+        void Start() => StartGame();
+        partial void StartGame();
+    }
+
+    public static class FontProvider
+    {
+        public static TMP_FontAsset Create(Font font)
+        {
+            var asset = TMP_FontAsset.CreateFontAsset(font);
+            asset.isMultiAtlasTexturesEnabled = true;
+            return asset;
+        }
+    }
+
+    public sealed class Rng
+    {
+        readonly System.Random random;
+        public Rng(int seed) { random = new System.Random(seed); }
+        public float Value() => (float)random.NextDouble();
+        public int Next(int min, int exclusiveMax) => random.Next(min, exclusiveMax);
+        public float Range(float min, float max) => min + (max-min)*Value();
+    }
+
+    [Serializable]
+    public sealed partial class SaveData
+    {
+        const string Key = "kdb_save_v1";
+        public int stage;
+        public static SaveData Load() => JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(Key, "{}")) ?? new SaveData();
+        public void Store() { PlayerPrefs.SetString(Key, JsonUtility.ToJson(this)); PlayerPrefs.Save(); }
+    }
+}

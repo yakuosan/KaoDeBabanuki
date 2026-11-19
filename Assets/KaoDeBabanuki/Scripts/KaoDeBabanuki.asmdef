@@ -1,0 +1,7 @@
+{
+  "name": "KaoDeBabanuki",
+  "references": [
+    "Unity.TextMeshPro",
+    "Unity.ugui"
+  ]
+}

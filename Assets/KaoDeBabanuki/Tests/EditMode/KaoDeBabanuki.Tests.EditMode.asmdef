@@ -1,0 +1,12 @@
+{
+  "name": "KaoDeBabanuki.Tests.EditMode",
+  "references": [
+    "KaoDeBabanuki"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

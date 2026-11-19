@@ -41,3 +41,30 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: BG
+    uniqueID: 1101
+    locked: 0
+  - name: Opponent
+    uniqueID: 1102
+    locked: 0
+  - name: Kotatsu
+    uniqueID: 1103
+    locked: 0
+  - name: Table
+    uniqueID: 1104
+    locked: 0
+  - name: Curtain
+    uniqueID: 1105
+    locked: 0
+  - name: Wipe
+    uniqueID: 1106
+    locked: 0
+  - name: UI
+    uniqueID: 1107
+    locked: 0
+  - name: Fx
+    uniqueID: 1108
+    locked: 0
+  - name: Grain
+    uniqueID: 1109
+    locked: 0

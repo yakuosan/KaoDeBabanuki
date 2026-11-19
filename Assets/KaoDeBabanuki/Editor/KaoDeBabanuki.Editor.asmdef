@@ -1,0 +1,11 @@
+{
+  "name": "KaoDeBabanuki.Editor",
+  "references": [
+    "KaoDeBabanuki",
+    "Unity.ugui",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}
