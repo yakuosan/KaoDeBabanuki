@@ -1,0 +1,22 @@
+using UnityEngine;
+using KaoDeBabanuki.Core;
+namespace KaoDeBabanuki.Face
+{
+    public sealed class PlayerFaceInput
+    {
+        public Vector2 Cursor{get;private set;}=new Vector2(960,540);
+        Vector2 previous=Stage.CursorPixel();float mouthTarget;
+        public void Tick(float dt,ref FaceState state)
+        {
+            var mouse=Stage.CursorPixel();var delta=mouse-previous;previous=mouse;
+            if(delta.sqrMagnitude>.01f)Cursor=mouse;
+            var arrows=new Vector2(Axis(KeyCode.RightArrow,KeyCode.LeftArrow),Axis(KeyCode.DownArrow,KeyCode.UpArrow));
+            Cursor+=arrows.normalized*900*dt;Cursor=new Vector2(Mathf.Clamp(Cursor.x,0,1920),Mathf.Clamp(Cursor.y,0,1080));
+            state.gazeX=Mathf.Clamp((Cursor.x-960)/240,-1,1);state.gazeY=Mathf.Clamp((540-Cursor.y)/240,-1,1);
+            mouthTarget=Mathf.Clamp(mouthTarget+Input.mouseScrollDelta.y*.12f+Axis(KeyCode.Q,KeyCode.A)*1.6f*dt,-1,1);
+            state.mouth=Mathf.MoveTowards(state.mouth,mouthTarget,Mathf.Max(1.6f,Mathf.Abs(Input.mouseScrollDelta.y)*1.5f)*dt);
+            state.brow=Mathf.Clamp(state.brow+Axis(KeyCode.W,KeyCode.S)*1.6f*dt-(Input.GetMouseButton(1)?delta.y/100:0),-1,1);
+        }
+        static int Axis(KeyCode positive,KeyCode negative)=>(Input.GetKey(positive)?1:0)-(Input.GetKey(negative)?1:0);
+    }
+}

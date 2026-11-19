@@ -17,3 +17,8 @@
 - Main シーン、正投影カメラ、CanvasScaler、4書体、紙片・影・乱数・保存・ビルド基盤を追加。
 - EditMode 2件成功、失敗0件（Logs/M0.xml）。macOS Developmentビルド成功（Logs/M0-mac.log）。
 - 紙の7層はエディタの KaoDeBabanuki/Paper samples から確認可能。質感の目視比較は未確認。
+
+## M1（2026-11-20）
+- カオルのワイプ、マウス・キー操作、ドキドキ・息、3段階の汗、口9枚＋開き2枚、まばたき、揺れを追加。開発用サンドボックスは N 長押しで圧迫を再現。
+- EditMode 5件成功、失敗0件（Logs/M1.xml）。macOSビルド成功（Logs/M1-mac.log）。口のPNGの余白を修正して再ビルド。
+- 実際のマウスホイール・トラックパッドでの感触はプレイ検証対象。

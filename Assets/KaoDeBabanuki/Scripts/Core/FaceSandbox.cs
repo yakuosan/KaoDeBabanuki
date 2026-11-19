@@ -1,0 +1,65 @@
+using UnityEngine;
+using KaoDeBabanuki.Face;
+using KaoDeBabanuki.Fx;
+namespace KaoDeBabanuki.Core
+{
+    public sealed partial class GameRoot
+    {
+        Stage stage;
+        PlayerFaceInput input;
+        FaceRig player;
+        FaceState face;
+        NervousSystem nerves;
+        SpriteRenderer heart,air;
+        TMPro.TextMeshProUGUI gasp;
+        bool sandbox;
+        partial void StartGame()
+        {
+            stage=new Stage(fonts);
+            Sandbox();
+        }
+        void Sandbox()
+        {
+            stage.Clear();sandbox=true;CreateWipe();
+        }
+        void CreateWipe()
+        {
+            input=new PlayerFaceInput();nerves=new NervousSystem();face=default;
+            stage.Paper(315,760,570,580,"B5864F",100);
+            stage.Paper(315,760,522,532,"5D6B73",102);
+            player=new FaceRig(stage,"kaoru",315,760,205,104);
+            // The lower TV bezel clips the puppet at the bottom of the screen.
+            stage.Paper(315,1081,570,118,"B5864F",153);
+            stage.Paper(261,460,462,56,"D2462F",154);
+            stage.Label("あなたの顔（相手に見えています）",261,460,460,56,25,156,"F3E9D2",1);
+            stage.Paper(546,458,92,36,"EDE3C4",154);stage.Label("WIPE",546,458,90,38,20,156);
+            stage.Paper(315,1015,510,30,"1E1B18",154);
+            heart=stage.Paper(315,1015,466,18,"D2462F",156);
+            stage.Label("♥",80,1015,32,32,26,158,"D2462F");
+            air=stage.Paper(315,980,510,24,"7E9A5C",156);
+            gasp=stage.Label("",400,880,300,80,50,158,"FBF6EA",2);
+        }
+        void Update()
+        {
+            var cam=Camera.main;
+            float aspect=(float)Screen.width/Screen.height;cam.orthographicSize=Mathf.Max(5.4f,9.6f/aspect);
+            if(sandbox)TickFace(Time.deltaTime,Input.GetKey(KeyCode.N),1,true);
+            GameUpdate();
+        }
+        partial void GameUpdate();
+        void TickFace(float dt,bool joker,float pressure,bool defense)
+        {
+            input.Tick(dt,ref face);
+            nerves.Tick(dt,joker,Input.GetKey(KeyCode.Space),pressure,defense,ref face);
+            player.Pose(face,dt);
+            Gauge(heart,face.nervous,100,466);Gauge(air,nerves.Air/3,60,510);
+            air.gameObject.SetActive(nerves.Air<3);gasp.text=face.breath?"すぅぅ…":face.nostril>0?"ぷはっ":"";
+        }
+        static void Gauge(SpriteRenderer bar,float fill,float left,float width)
+        {
+            var s=bar.transform.localScale;
+            s.x=Mathf.Max(.001f,width*fill/2.26f);bar.transform.localScale=s;
+            var p=bar.transform.localPosition;p.x=left+width*fill/2;bar.transform.localPosition=p;
+        }
+    }
+}

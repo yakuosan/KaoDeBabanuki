@@ -1,0 +1,103 @@
+using UnityEngine;
+using KaoDeBabanuki.Core;
+using KaoDeBabanuki.Fx;
+
+namespace KaoDeBabanuki.Face
+{
+    public sealed class FaceRig
+    {
+        readonly Stage stage;
+        readonly Transform pivot,head;
+        readonly SpriteRenderer[] pupils=new SpriteRenderer[2],lids=new SpriteRenderer[2],lashes=new SpriteRenderer[2],
+            brows=new SpriteRenderer[2],cheeks=new SpriteRenderer[2],nostrils=new SpriteRenderer[2];
+        readonly SpriteRenderer[] drops=new SpriteRenderer[3],threads=new SpriteRenderer[3],streaks=new SpriteRenderer[3];
+        readonly float[] descent=new float[3];
+        readonly float[] sx={.90f,-.94f,.74f},sy={.42f,.28f,.86f};
+        readonly SpriteRenderer mouth;
+        readonly MouthSwapper swap=new MouthSwapper();
+        readonly string who;
+        readonly int depth;
+        readonly float r,phase;
+        float gazeX,gazeY,brow,nose,blink;
+        public FaceRig(Stage stage,string who,float x,float y,float radius,int order,Transform parent=null)
+        {
+            this.stage=stage;this.who=who;depth=order;r=radius;phase=Random.value*3.2f;
+            pivot=stage.Group(who,x,y+2.2f*r,parent);head=stage.Group("Head",0,-2.2f*r,pivot);
+            var big=r<120?Layer.Pm:Layer.P;
+            Part(0,2.7f,.14f,1.2f,"C9A26B",0,Shape.Rect);
+            stage.Art("CHR_BODY_"+who,0,1.79f*r,3.41f*r,1.71f*r,order+2,head,big);
+            stage.Art("CHR_HAIR_"+who,0,0,3.4133f*r,3.4133f*r,order+4,head,big);
+            string hair=who=="tome"?"A9A49A":who=="haru"?"4A3424":"2A2420";
+            string lid=who=="tome"?"DCBCA0":who=="takumi"?"DDB799":who=="haru"?"EACBB3":"E6C3A5";
+            for(int i=0;i<2;i++)
+            {
+                int side=i*2-1,z=10+i*12;
+                cheeks[i]=Part(side*.58f,.22f,.36f,.2f,"E28B7C",6);
+                var eye=Part(side*.36f,-.12f,.44f,.34f,"FFFDF6",z);
+                var mask=eye.gameObject.AddComponent<SpriteMask>();mask.sprite=eye.sprite;mask.isCustomRangeActive=true;
+                mask.backSortingOrder=order+z;mask.frontSortingOrder=order+z+6;
+                pupils[i]=Part(side*.36f,-.12f,.17f,.17f,"1E1B18",z+2);
+                lids[i]=Part(side*.36f,-.3f,.56f,.42f,lid,z+4,Shape.Rect);
+                lashes[i]=Part(side*.36f,-.23f,.47f,.045f,"1E1B18",z+6);
+                foreach(var piece in new[]{pupils[i],lids[i],lashes[i]})
+                    foreach(var renderer in piece.GetComponentsInChildren<SpriteRenderer>())renderer.maskInteraction=SpriteMaskInteraction.VisibleInsideMask;
+                brows[i]=Part(side*.36f,-.5f,.44f,.08f,hair,36);
+                nostrils[i]=Part(side*.055f,.15f,.044f,.035f,"1E1B18",40);
+                if(who=="tome") Part(side*.24f,.36f,.035f,.31f,"B59A83",38).transform.localRotation=Quaternion.Euler(0,0,side*16);
+            }
+            if(who=="takumi")stage.Art("GLASSES",0,0,3.4133f*r,3.4133f*r,order+34,head);
+            if(who=="kaoru"){
+                var tape=Part(.4f,-.5f,.18f,.09f,"F6EEC8",38,Shape.Rect);
+                tape.transform.SetParent(brows[1].transform,true);tape.color=new Color(1,1,1,.55f);
+            }
+            Part(0,.015f,.20f,.32f,"CBA889",38,Shape.Triangle).transform.localRotation=Quaternion.Euler(0,0,180);
+            mouth=stage.Art("CHR_MOUTH_4",0,.5f*r,.8533f*r,.8533f*r,order+42,head,Layer.Ps);
+            for(int i=0;i<3;i++)
+            {
+                threads[i]=Part(sx[i],-1.75f,.008f,1,"F3E9D2",44,Shape.Rect);
+                drops[i]=Part(sx[i],-sy[i],.22f,.30f,"9CCBE0",46,Shape.Drop);
+                streaks[i]=Part((i-1)*.18f,-.52f,.036f,i==1?.26f:.2f,"9CCBE0",44,Shape.Rect);
+            }
+            blink=Random.Range(3f,5f);Pose(default,0);
+        }
+        SpriteRenderer Part(float x,float y,float w,float h,string color,int z,Shape shape=Shape.Ellipse)
+            =>stage.Paper(x*r,y*r,w*r,h*r,color,depth+z,shape,head,r<120?Layer.Pxs:Layer.Ps);
+        public void Pose(FaceState f,float dt)
+        {
+            float k=1-Mathf.Exp(-18*dt);
+            gazeX=Mathf.Lerp(gazeX,f.gazeX,k);gazeY=Mathf.Lerp(gazeY,f.gazeY,k);
+            brow=Mathf.Lerp(brow,f.brow,k);nose=Mathf.Lerp(nose,f.nostril,k);
+            pivot.localRotation=Quaternion.Euler(0,0,.6f*Mathf.Sin((FxClock.Stepped+phase)*2*Mathf.PI/3.2f));
+            blink-=dt;if(blink<-.12f)blink=Random.Range(3f,5f);
+            float lid=who=="tome"?.55f:Mathf.Clamp((who=="haru"?.08f:.35f)-brow*.3f,0,.7f);
+            if(blink<0)lid=Mathf.Lerp(lid,1,1-Mathf.Abs(blink+.06f)/.06f);
+            for(int i=0;i<2;i++)
+            {
+                int side=i*2-1;float ex=side*.36f,edge=-.29f+.34f*lid;
+                Pos(pupils[i],ex+gazeX*.12f,-.12f-gazeY*.09f);
+                Pos(lids[i],ex,edge-.21f);Pos(lashes[i],ex,edge);
+                Pos(brows[i],ex,-.5f-brow*.14f);brows[i].transform.localRotation=Quaternion.Euler(0,0,-side*brow*18);
+                float blush=Mathf.Clamp01(f.blush+(who=="haru"?.45f:0));
+                cheeks[i].gameObject.SetActive(blush>.05f);
+                Size(cheeks[i],.36f*(.45f+.55f*blush),.2f*(.45f+.55f*blush));
+                Size(nostrils[i],.044f+.06f*nose,.0352f+.048f*nose);
+            }
+            swap.Tick(f.mouth,f.open,dt);
+            var sprite=stage.art.Get("CHR_MOUTH_"+swap.Index);
+            if(mouth.sprite!=sprite){mouth.sprite=sprite;mouth.GetComponentInChildren<Transform>().GetChild(0).GetComponent<SpriteRenderer>().sprite=PaperShadow.Get(sprite,Layer.Ps);}
+            var scale=mouth.transform.localScale;scale.y=scale.x*Mathf.Max(.001f,swap.Scale);mouth.transform.localScale=scale;
+            for(int i=0;i<3;i++)
+            {
+                bool wet=f.sweat>.15f+i*.30f;
+                descent[i]=Mathf.MoveTowards(descent[i],wet?1:0,dt/(wet?.25f:.2f));
+                float t=descent[i],length=(1.75f-sy[i])*t;
+                drops[i].gameObject.SetActive(t>0);threads[i].gameObject.SetActive(t>0);
+                Pos(drops[i],sx[i],-1.75f+length);Pos(threads[i],sx[i],-1.75f+length/2);Size(threads[i],.008f,length);
+                drops[i].transform.localRotation=Quaternion.Euler(0,0,(8-5*t)*Mathf.Sin(FxClock.Stepped*14+i));
+                streaks[i].gameObject.SetActive(f.sweat>.6f);
+            }
+        }
+        void Pos(SpriteRenderer s,float x,float y)=>s.transform.localPosition=new Vector3(x*r,-y*r);
+        void Size(SpriteRenderer s,float w,float h)=>s.transform.localScale=new Vector3(w*r/2.26f,h*r/2.26f,1);
+    }
+}
