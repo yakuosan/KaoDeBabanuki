@@ -7,6 +7,10 @@ namespace KaoDeBabanuki.Match
 {
     public static class Tournament
     {
+        public static string LossHint(string id,int losses)
+        {
+            return losses>=(id=="tome"?1:2)?"HINT_"+id:null;
+        }
         public static int Next(OpponentProfile[] roster,List<string> defeated)
         {
             for(int i=0;i<roster.Length;i++)if(!defeated.Contains(roster[i].id))return i;

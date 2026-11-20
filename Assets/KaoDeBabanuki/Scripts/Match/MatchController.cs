@@ -25,7 +25,7 @@ namespace KaoDeBabanuki.Core
         SpriteRenderer[] cards=new SpriteRenderer[2],arm=new SpriteRenderer[3],pins=new SpriteRenderer[2],frames=new SpriteRenderer[2];
         SpriteRenderer defSign,atkSign,laughBar;
         TextMeshProUGUI speech,score,hint;
-        Transform hand;
+        Transform hand,readingTag;
         SpriteRenderer bamboo;float rodX;
         int round,touch=-1,forced=-1,hover=-1;
         bool playing,defending,observe,human,tutorialDone;
@@ -75,6 +75,10 @@ namespace KaoDeBabanuki.Core
                 stage.Paper(1590,647,300,22,"1E1B18",160);laughBar=stage.Paper(1590,647,300,18,"E0B232",162);
                 stage.Label("笑い",1784,647,90,42,24,164,"F3E9D2");
             }else laughBar=null;
+            readingTag=stage.Group("読み札",1630,profile.laughWeak>0?700:660);
+            stage.Paper(0,0,380,48,"F3E9D2",160,parent:readingTag);
+            stage.Paper(-175,0,16,16,"C9A24A",164,Shape.Ellipse,readingTag);
+            stage.Label(profile.ReadingTag(),7,0,350,46,24,162,parent:readingTag);
             stage.Paper(1645,109,430,50,"EDE3C4",160);
             score=stage.Label("",1645,109,428,54,26,162,"1E1B18",1);
             stage.Paper(1465,1050,844,48,"1E1B18",160);
@@ -125,6 +129,7 @@ namespace KaoDeBabanuki.Core
         {
             defending=defense;touch=-1;sampleDwell=false;hover=-1;rivalFace=default;
             defSign.gameObject.SetActive(defense);atkSign.gameObject.SetActive(!defense);
+            readingTag.gameObject.SetActive(defense);
             hand.gameObject.SetActive(!defense);bamboo.gameObject.SetActive(!defense);
             foreach(var r in arm)r.gameObject.SetActive(defense);foreach(var r in pins)r.gameObject.SetActive(defense);
             for(int i=0;i<2;i++){
@@ -164,6 +169,11 @@ namespace KaoDeBabanuki.Core
             while(true){
                 Table(true);Arm(new Vector2(1090,540));sampler=new FeatureSampler();
                 if(round==0&&!tutorialDone){yield return Tutorial();tutorialDone=save.tutorialCompleted=true;save.Store();}
+                if(save.NeedsTomeTutorial(profile.id)){
+                    yield return TomeTutorial();
+                    save.tomeTutorialCompleted=true;
+                    save.Store();
+                }
                 yield return Defense();
                 if(rules.Phase==Phase.Lose)break;
                 yield return Shuffle(false);
@@ -182,19 +192,50 @@ namespace KaoDeBabanuki.Core
                     if(step==1)amount+=Vector2.Distance(last,input.Cursor);
                     if(step==4)amount=Input.GetKey(KeyCode.Space)?amount+Time.deltaTime:0;
                     last=input.Cursor;
-                }while(!(step==1&&amount>=300||step==2&&face.mouth>.5f||step==3&&face.brow>.5f||step==4&&amount>=.5f||step==5&&Advance));
+                }while(!(step==1&&amount>=300||step==2&&face.mouth>.5f||step==3&&InputReady&&(input.PressedExpression==3||face.brow>.5f)||step==4&&amount>=.5f||step==5&&Advance));
             }
+        }
+        Transform TutorialFrame(string name,float x,float y,float width,float height)
+        {
+            var frame=stage.Group(name,x-315,y-760,wipeGroup);
+            for(int side=-1;side<=1;side+=2){
+                stage.Paper(0,side*(height-8)/2,width,8,"E0B232",170,parent:frame);
+                stage.Paper(side*(width-8)/2,0,8,height,"E0B232",170,parent:frame);
+            }
+            return frame;
+        }
+        IEnumerator TomeTutorial()
+        {
+            var noseFrame=TutorialFrame("鼻の説明枠",315,770,100,100);
+            var sweatFrame=TutorialFrame("汗の線の説明枠",SweatLineX,1004,46,86);
+            var panel=stage.Group("トメばあちゃん戦の説明",1010,695);
+            stage.Paper(0,0,820,132,"F3E9D2",170,parent:panel);
+            var text=stage.Label("",0,0,784,126,30,172,parent:panel);
+            for(int step=1;step<=2;step++){
+                text.text=data.Say("TUT_TOME_"+step);
+                float held=0;
+                do{
+                    yield return null;
+                    var tilt=Quaternion.Euler(0,0,1.5f*Mathf.Sin(2*Mathf.PI*Time.time/.4f));
+                    noseFrame.localRotation=sweatFrame.localRotation=tilt;
+                    if(InputReady && Input.GetKey(KeyCode.Space))held+=Time.deltaTime;
+                    else held=0;
+                }while(step==1?!Advance:held<.5f);
+            }
+            Destroy(panel.gameObject);
+            Destroy(noseFrame.gameObject);
+            Destroy(sweatFrame.gameObject);
         }
         IEnumerator Defense()
         {
-            Announce("DEF_START");manualPick=-1;observe=true;int target=rng.Next(0,2),visits=rng.Next(4,7);bool laughed=false;
+            Announce("DEF_START");manualPick=-1;observe=true;int target=rng.Next(0,2),visits=rng.Next(3,5);bool laughed=false;
             Vector2 from=new Vector2(1090,540);Speak("HOVER");LearnBubble();
             float nextLine=Time.time+rng.Range(2,3.5f);
             for(int visit=0;visit<visits||human;visit++)
             {
                 touch=-1;sampleDwell=false;var to=Tip(target);sound.Play("FINGER_MOVE");
                 for(float t=0;t<.35f;t+=Time.deltaTime){if(!human)brain.TickLaugh(Time.deltaTime,face.Funny,false);Arm(Vector2.Lerp(from,to,Tween.Sine(t/.35f))+Vector2.up*(6*Mathf.Sin(t*4*Mathf.PI)));yield return null;}
-                touch=target;Arm(to);float stay=rng.Range(1.2f,2);
+                touch=target;Arm(to);float stay=rng.Range(1.6f,2.4f);
                 bool manual=false;
                 for(float t=0;t<stay;t+=Time.deltaTime)
                 {

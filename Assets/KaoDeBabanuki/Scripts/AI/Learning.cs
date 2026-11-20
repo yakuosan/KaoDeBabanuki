@@ -63,6 +63,8 @@ namespace KaoDeBabanuki.Core
         public List<string> defeated=new List<string>();
         public bool tutorialCompleted,prologueSeen,endingPending,invertBrow;
         public bool shake=true;
+        public bool tomeTutorialCompleted;
+        public bool NeedsTomeTutorial(string id)=>id=="tome"&&!tomeTutorialCompleted;
         public int bgmVolume=10,seVolume=10,textSpeed=1;
         public int[] losses=new int[6];
         public Memory misaki=new Memory(),gen=new Memory(),mirror=new Memory();

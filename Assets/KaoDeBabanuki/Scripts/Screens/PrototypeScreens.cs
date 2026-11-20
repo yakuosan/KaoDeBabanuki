@@ -58,7 +58,7 @@ namespace KaoDeBabanuki.Core
             titleFace=new FaceRig(stage,"kaoru",960,685,140,12);input=new PlayerFaceInput{InvertBrow=save.invertBrow};face=default;
             TagButton(415,925,data.Say("MENU_STORY"),EnterTournament);
             TagButton(795,925,data.Say("MENU_FREE"),()=>Board(true));TagButton(1175,925,data.Say("MENU_DAILY"),save.defeated.Contains("misaki")?(Action)DailyScreen:null);TagButton(1555,925,data.Say("MENU_SETTINGS"),()=>Settings(false));
-            stage.Paper(1470,1050,840,48,"1E1B18",290);stage.Label("マウス：目線　ホイール：口　右ドラッグ：眉",1470,1050,832,48,25,292,"F3E9D2");
+            stage.Paper(1470,1050,840,48,"1E1B18",290);stage.Label("マウス：目線　ホイール：口　1〜4：表情",1470,1050,832,48,25,292,"F3E9D2");
         }
         void Dialogue(int index,List<string> ids,Action finished)
         {

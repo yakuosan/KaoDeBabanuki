@@ -38,7 +38,8 @@ namespace KaoDeBabanuki.Core
         void BeforeMatch(int index)
         {
             var ids=Sequence($"S{index+1}_PRE_");
-            if(save.losses[index]>=2)ids.Insert(0,"HINT_"+data.profiles[index].id);
+            var hintId=Tournament.LossHint(data.profiles[index].id,save.losses[index]);
+            if(hintId!=null)ids.Insert(0,hintId);
             Dialogue(index,ids,()=>StartMatch(index));
         }
         void RetryMatch()

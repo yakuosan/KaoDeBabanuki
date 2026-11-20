@@ -11,6 +11,7 @@ namespace KaoDeBabanuki.Core
         FaceState face;
         NervousSystem nerves;
         SpriteRenderer heart,air;
+        const float SweatLineX=100+466*.35f;
         TMPro.TextMeshProUGUI gasp;
         bool sandbox;
         partial void StartGame()
@@ -37,6 +38,8 @@ namespace KaoDeBabanuki.Core
             stage.Paper(315,1015,510,30,"1E1B18",154);
             heart=stage.Paper(315,1015,466,18,"D2462F",156);
             stage.Label("♥",80,1015,32,32,26,158,"D2462F");
+            stage.Paper(SweatLineX,1015,4,40,"F3E9D2",158);
+            stage.Paper(SweatLineX,984,14,18,"9CCBE0",159,Shape.Drop);
             air=stage.Paper(315,980,510,24,"7E9A5C",156);
             gasp=stage.Label("",400,880,300,80,50,158,"FBF6EA",2);
             wipeGroup=stage.Group("テレビ",315,760);

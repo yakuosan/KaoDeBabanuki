@@ -61,3 +61,11 @@
 - Q-005 の8行を DIALOGUE.md の原文どおりに取り込み、GameData の必須台詞IDに追加した。吹き出しでは鼻息専用の台詞を優先し、専用台詞がなければ通常の根拠台詞、それもなければ手帳の短文を使う。
 - Unity 2022.3.62f3 の batchmode で EditMode テスト45件成功、失敗・スキップ0件（Logs/M4-addendum.xml）。追加7件で、6人それぞれの到達可能な特徴・符号（日替わりの目線と学習反転を含む）、鼻息の台詞選択、ゲンさんの口の反転後の台詞IDと本文を確認した。
 - 同じ Unity の batchmode で macOS ビルド成功（Logs/M4-addendum-mac.log、Builds/macOS/KaoDeBabanuki.app）、WebGL ビルド成功（Logs/M4-addendum-web.log、Builds/WebGL/）。
+
+## v1.3 調整（2026-11-21）
+
+- 表情キー1〜4で口と眉を0.15秒の easeOutQuad で切り替える。同じキーで「ふつう」に戻り、ホイール・Q/A/W/Sの微調整で選択を解除する。眉の右ドラッグを廃止し、タイトル・守りの操作案内とハル戦の TUT_3 を更新した。
+- 守りの指の訪問は3〜4回、滞在は1.6〜2.4秒。読み札には日替わりのひねりを適用した後の重みを使い、ドキドキゲージには0.35の汗の線を追加した。
+- トメ戦の pressure を0.9に変更。初回の守りでは指を止め、鼻と汗の線を芥子色の揺れる枠で示す。2段階の説明が終わると表示済みを保存し、学習リセット後も保持する。大会の再戦前には1敗から HINT_tome を表示する。
+- Unity 2022.3.62f3 の batchmode で EditMode テスト60件成功（追加15件、失敗・スキップ0件、Logs/v1.3.xml）。表情4種の値・補間・再押下と微調整、6人の読み札と日替わり目線、トメの説明フラグの再読込・学習リセット、1敗時のヒントを確認した。
+- 元プロジェクトはエディターで開かれていたため最初の batchmode は起動時に終了した（Logs/v1.3-editor-lock.log）。同一の Assets・Packages・ProjectSettings の一時コピーでテスト、macOS・WebGL ビルドを実施。両ビルド成功（Logs/v1.3-mac.log、Logs/v1.3-web.log）。成果物を Builds/macOS/KaoDeBabanuki.app と Builds/WebGL/ に反映し、コピー元との一致を確認した。

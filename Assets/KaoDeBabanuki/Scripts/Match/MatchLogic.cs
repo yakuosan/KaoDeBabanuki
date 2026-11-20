@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using KaoDeBabanuki.Face;
 using KaoDeBabanuki.Core;
 
@@ -71,6 +72,14 @@ namespace KaoDeBabanuki.AI
                 }
             }
             return p;
+        }
+        public string ReadingTag()
+        {
+            if(id=="mirror")return "見ている：あなたの癖";
+            string[] names={"口","眉","汗と鼻","顔の動き","目線"};
+            var features=Enumerable.Range(0,names.Length)
+                .Where(i=>weights[i]>=.3f).OrderByDescending(i=>weights[i]).Select(i=>names[i]).ToArray();
+            return "見ている："+(features.Length==names.Length?"ぜんぶ":string.Join("・",features));
         }
         public int threshold; public float laughWeak,pressure,epsilon;
     }

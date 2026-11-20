@@ -113,6 +113,75 @@ namespace KaoDeBabanuki.Tests
             Assert.AreEqual("gen_REASON_MOUTH_POS",id);
             Assert.AreEqual("{other}で口元が緩んだ。だから{chosen}だ",data.Say(id));
         }
+        [TestCase(1,.9f,.2f)][TestCase(2,-.9f,-.4f)]
+        [TestCase(3,0f,.9f)][TestCase(4,1f,1f)]
+        public void ExpressionEasesToPoseAndTogglesToNeutral(int key,float mouth,float brow)
+        {
+            var control=new ExpressionControl();
+            var face=new FaceState();
+            control.Tick(.075f,key,0,0,0,ref face);
+            Assert.AreEqual(mouth*.75f,face.mouth,.0001f);
+            Assert.AreEqual(brow*.75f,face.brow,.0001f);
+            control.Tick(.075f,0,0,0,0,ref face);
+            Assert.AreEqual(mouth,face.mouth);
+            Assert.AreEqual(brow,face.brow);
+            control.Tick(.15f,key,0,0,0,ref face);
+            Assert.AreEqual(0,face.mouth);
+            Assert.AreEqual(0,face.brow);
+        }
+        [TestCase(1,0,0)][TestCase(0,1,0)][TestCase(0,0,-1)]
+        public void ManualAdjustmentClearsSelectedExpression(int mouth,int brow,int wheel)
+        {
+            var control=new ExpressionControl();
+            var face=new FaceState();
+            control.Tick(.075f,1,0,0,0,ref face);
+            control.Tick(.08f,0,mouth,brow,wheel,ref face);
+            Assert.AreEqual(.675f+mouth*.128f+wheel*.12f,face.mouth,.0001f);
+            Assert.AreEqual(.15f+brow*.128f,face.brow,.0001f);
+            control.Tick(.15f,1,0,0,0,ref face);
+            Assert.AreEqual(.9f,face.mouth);
+            Assert.AreEqual(.2f,face.brow);
+        }
+        [TestCase("haru","口・眉","口・目線・眉")]
+        [TestCase("takumi","目線・口","目線・口")]
+        [TestCase("tome","汗と鼻","汗と鼻・目線")]
+        [TestCase("misaki","顔の動き","顔の動き・目線")]
+        [TestCase("gen","ぜんぶ","ぜんぶ")]
+        [TestCase("mirror","あなたの癖",null)]
+        public void ReadingTagFollowsMatchWeights(string id,string normal,string gaze)
+        {
+            var profile=Array.Find(roster,p=>p.id==id).ForMatch(new PlayerHabitModel());
+            Assert.AreEqual("見ている："+normal,profile.ReadingTag());
+            if(gaze==null)return;
+            for(int day=0;day<365;day++){
+                var daily=new DailyOpponent(new DateTime(2026,1,1).AddDays(day),roster);
+                if(roster[daily.index].id!=id||daily.twist!=Twist.Gaze)continue;
+                daily.Apply(profile);
+                Assert.AreEqual("見ている："+gaze,profile.ReadingTag());
+                return;
+            }
+            Assert.Fail("目線のひねりの日が見つかりません："+id);
+        }
+        [Test] public void TomeExplanationSurvivesReloadAndLearningReset()
+        {
+            var save=new SaveData();
+            Assert.IsFalse(save.NeedsTomeTutorial("haru"));
+            Assert.IsTrue(save.NeedsTomeTutorial("tome"));
+            save.tomeTutorialCompleted=true;
+            var restored=new SaveData();
+            UnityEngine.JsonUtility.FromJsonOverwrite(UnityEngine.JsonUtility.ToJson(save),restored);
+            restored.ResetLearning();
+            Assert.IsFalse(restored.NeedsTomeTutorial("tome"));
+        }
+        [Test] public void OnlyTomeHasLossHintAfterFirstLoss()
+        {
+            foreach(var profile in roster){
+                Assert.IsNull(Tournament.LossHint(profile.id,0));
+                Assert.AreEqual(profile.id=="tome"?"HINT_tome":null,Tournament.LossHint(profile.id,1));
+                Assert.AreEqual("HINT_"+profile.id,Tournament.LossHint(profile.id,2));
+            }
+            Assert.AreEqual(.9f,Array.Find(roster,p=>p.id=="tome").pressure);
+        }
         [Test] public void ShareIntentEncodesTheAuthoredResultText()
         {
             string url=GameRoot.ShareUrl(new GameData(new Rng(8)).Say("SHARE_TEXT"),"ゲンさん",3,"何度もだました顔");
