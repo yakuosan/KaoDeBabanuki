@@ -120,6 +120,11 @@ namespace KaoDeBabanuki.Face
                 streaks[i].gameObject.SetActive(f.sweat>.6f);
             }
         }
+        public void OnlineTie()
+        {
+            Part(0,1.35f,.23f,.48f,"3E5A7A",6,Shape.Triangle);
+            Part(0,1.10f,.20f,.13f,"3E5A7A",8,Shape.Rect);
+        }
         public Vector3 TutorialSweatPosition=>drops[0].gameObject.activeSelf?drops[0].transform.position:
             head.TransformPoint(new Vector3(sx[0]*r,sy[0]*r));
         static Sprite clipSprite;

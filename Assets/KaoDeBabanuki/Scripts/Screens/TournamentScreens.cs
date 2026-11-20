@@ -145,6 +145,10 @@ namespace KaoDeBabanuki.Core
             WriteShot(Path.Combine(folder,DateTime.Now.ToString("yyyyMMdd-HHmmss-fffffff")+".png"));
             sound.Play("SHUTTER");
         }
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        static extern void KaoDownloadPng(string filename,byte[] bytes,int length);
+#endif
         void WriteShot(string path)
         {
             var cam=Camera.main;var originalPos=cam.transform.position;float originalSize=cam.orthographicSize;
@@ -153,7 +157,10 @@ namespace KaoDeBabanuki.Core
             try{
                 cam.targetTexture=target;cam.transform.position=new Vector3(0,.5f,-10);cam.orthographicSize=4.1f;
                 cam.Render();RenderTexture.active=target;image.ReadPixels(new Rect(0,0,1200,675),0,0);image.Apply();
-                File.WriteAllBytes(path,image.EncodeToPNG());
+                var bytes=image.EncodeToPNG();File.WriteAllBytes(path,bytes);
+#if UNITY_WEBGL && !UNITY_EDITOR
+                KaoDownloadPng(Path.GetFileName(path),bytes,bytes.Length);
+#endif
             }finally{cam.targetTexture=old;cam.orthographicSize=originalSize;cam.transform.position=originalPos;
                 RenderTexture.active=active;RenderTexture.ReleaseTemporary(target);Destroy(image);}
         }

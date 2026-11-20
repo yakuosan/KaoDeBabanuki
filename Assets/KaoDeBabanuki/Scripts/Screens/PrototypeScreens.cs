@@ -9,7 +9,7 @@ namespace KaoDeBabanuki.Core
 {
     public sealed partial class GameRoot
     {
-        enum ScreenId {Title,Story,Match,Result,Board,Free,Daily,Settings}
+        enum ScreenId {Title,Story,Match,Result,Board,Free,Daily,Settings,OnlineEntry,OnlineCode,OnlineWait,OnlinePlay,OnlineResult}
         ScreenId screen;
         sealed class Tag
         {
@@ -21,7 +21,8 @@ namespace KaoDeBabanuki.Core
         FaceState resultExpression;
         FaceRig titleFace,storyLeft,storyRight;
         Transform storyArrow;
-        TextMeshProUGUI storyText,speakerText;
+        TextMeshProUGUI storyText,speakerText,titleHint;
+        bool titleTouch;
         int lineNumber;float letters;
         string fullLine;
         void ClearScreen()
@@ -56,9 +57,14 @@ namespace KaoDeBabanuki.Core
             ClearScreen();sound.Music("BGM_TITLE");screen=ScreenId.Title;BaseScene(false,true,true);
             stage.Art("UI_LOGO_TITLE",960,280,1920,560,94);
             titleFace=new FaceRig(stage,"kaoru",960,685,140,12);input=new PlayerFaceInput{InvertWheel=save.invertWheel};face=default;
-            TagButton(415,925,data.Say("MENU_STORY"),EnterTournament);
-            TagButton(795,925,data.Say("MENU_FREE"),()=>Board(true));TagButton(1175,925,data.Say("MENU_DAILY"),save.defeated.Contains("misaki")?(Action)DailyScreen:null);TagButton(1555,925,data.Say("MENU_SETTINGS"),()=>Settings(false));
-            stage.Paper(1470,1050,840,48,"1E1B18",290);stage.Label(data.Say("HINT_CONTROLS"),1470,1050,832,48,25,292,"F3E9D2");
+            TagButton(288,925,data.Say("MENU_STORY"),EnterTournament);
+            TagButton(624,925,data.Say("MENU_FREE"),()=>Board(true));
+            TagButton(960,925,data.Say("MENU_DAILY"),save.defeated.Contains("misaki")?(Action)DailyScreen:null);
+            bool available=!string.IsNullOrWhiteSpace(ServerUrl);
+            TagButton(1296,925,data.Say(available?"MENU_ONLINE":"ONLINE_NOT_READY"),available?(Action)(()=>OnlineEntry()):null);
+            TagButton(1632,925,data.Say("MENU_SETTINGS"),()=>Settings(false));
+            foreach(var tag in tags){tag.root.localScale=new Vector3(.9375f,1,1);tag.hit.width=300;tag.hit.x+=10;}
+            stage.Paper(1470,1050,840,48,"1E1B18",290);titleTouch=TouchControls.Active;titleHint=stage.Label(data.Say(titleTouch?"HINT_CONTROLS_TOUCH":"HINT_CONTROLS"),1470,1050,832,48,25,292,"F3E9D2");
         }
         void Dialogue(int index,List<string> ids,Action finished)
         {
@@ -83,7 +89,9 @@ namespace KaoDeBabanuki.Core
         partial void OtherScreens()
         {
             if(sandbox)return;
-            if(screen==ScreenId.Title){input.Tick(Time.deltaTime,ref face);titleFace.Pose(face,Time.deltaTime);}
+            if(screen==ScreenId.Title){
+                if(titleTouch!=TouchControls.Active){titleTouch=TouchControls.Active;titleHint.text=data.Say(titleTouch?"HINT_CONTROLS_TOUCH":"HINT_CONTROLS");}
+                input.Tick(Time.deltaTime,ref face);titleFace.Pose(face,Time.deltaTime);}
             if(screen==ScreenId.Story){
                 storyArrow.localPosition=new Vector3(1750,-1000+8*Mathf.Sin(FxClock.Stepped*Mathf.PI*2/.6f));
                 storyLeft.Pose(default,Time.deltaTime);storyRight.Pose(default,Time.deltaTime);
@@ -114,7 +122,7 @@ namespace KaoDeBabanuki.Core
                 tag.root.localRotation=Quaternion.Lerp(tag.root.localRotation,Quaternion.Euler(0,0,over?2.5f:0),k);
                 tag.paper.color=Color.Lerp(tag.paper.color,over?Stage.ColorOf("E0B232"):Color.white,k);
                 tag.paper.transform.GetChild(0).localPosition=tag.shadowOrigin*(over&&Input.GetMouseButton(0)?.5f:1);
-                if(over&&(Input.GetMouseButtonUp(0)||TouchControls.Tap)||enter&&i==0){sound.Play("CLICK");tag.action();break;}
+                if(over&&(Input.GetMouseButtonUp(0)||TouchControls.Tap)||enter&&i==0&&screen!=ScreenId.OnlineCode){sound.Play("CLICK");tag.action();break;}
             }
         }
         FaceRig Photo(FaceState pose,string id,float x,float y,float radius,int z,float bottom,Transform parent=null)
@@ -175,9 +183,7 @@ namespace KaoDeBabanuki.Core
             }
             TagButton(415,985,data.Say("BTN_NEXT"),()=>AfterResult(win));
             TagButton(795,985,data.Say("BTN_RETRY"),()=>RetryMatch());
-#if !UNITY_WEBGL || UNITY_EDITOR
             if(!TouchControls.Mobile)TagButton(1175,985,data.Say("BTN_SAVE"),SaveShot);
-#endif
             TagButton(1555,985,data.Say("BTN_POST"),()=>Share(title));
         }
     }

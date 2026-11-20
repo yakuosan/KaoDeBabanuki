@@ -35,7 +35,7 @@ namespace KaoDeBabanuki.Core
     public sealed partial class SaveData
     {
         const string Key = "kdb_save_v1";
-        public int stage;
+        public int stage,onlineWins,onlineLosses;
         public static SaveData Load()
         {
             var save=new SaveData();

@@ -96,7 +96,7 @@ namespace KaoDeBabanuki.Tests
                 ClickTag(2);Assert.AreEqual("Daily",t.GetField("screen",Private).GetValue(root).ToString());
                 ClickTag(0);Assert.Less((int)t.GetField("round",Private).GetValue(root),5);
                 t.GetMethod("Pause",Private).Invoke(root,null);ClickTag(2);
-                ClickTag(3);ClickTag(0);
+                ClickTag(4);ClickTag(0);
                 Assert.AreEqual(9,SaveData.Load().bgmVolume);
                 ClickTag(7);ClickTag(0);
                 CollectionAssert.AreEquivalent(ids,SaveData.Load().defeated);

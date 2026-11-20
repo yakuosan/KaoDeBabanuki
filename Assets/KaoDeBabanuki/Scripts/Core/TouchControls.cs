@@ -42,13 +42,14 @@ namespace KaoDeBabanuki.Core
         public static float ExprDelta;
         static Vector3 mouse;
         static readonly Dictionary<int,Vector2> starts=new Dictionary<int,Vector2>();
+        static readonly Dictionary<int,Vector2> previousPoints=new Dictionary<int,Vector2>();
         static TouchPad pad=new TouchPad();
         public static void Init()
         {
             Input.simulateMouseWithTouches=false;
             Active=Mobile=Application.isMobilePlatform;
             Application.targetFrameRate=Mobile?30:60;
-            mouse=Input.mousePosition;starts.Clear();pad=new TouchPad();
+            mouse=Input.mousePosition;starts.Clear();previousPoints.Clear();pad=new TouchPad();
         }
         public static void Poll()
         {
@@ -57,14 +58,15 @@ namespace KaoDeBabanuki.Core
                 Active=Mobile=true;Application.targetFrameRate=30;
                 for(int i=0;i<Input.touchCount;i++){
                     var t=Input.GetTouch(i);var p=Stage.Pixel(t.position);
-                    if(t.phase==TouchPhase.Began){starts[t.fingerId]=p;pad.Begin(t.fingerId,p);}
-                    if(t.phase==TouchPhase.Moved){
-                        pad.Move(t.fingerId,p-Stage.Pixel(t.position-t.deltaPosition),ref GazeDelta,ref ExprDelta);
+                    if(t.phase==TouchPhase.Began){starts[t.fingerId]=previousPoints[t.fingerId]=p;pad.Begin(t.fingerId,p);}
+                    if((t.phase==TouchPhase.Moved||t.phase==TouchPhase.Ended)&&previousPoints.TryGetValue(t.fingerId,out var previous)){
+                        pad.Move(t.fingerId,p-previous,ref GazeDelta,ref ExprDelta);
+                        previousPoints[t.fingerId]=p;
                         if(starts.TryGetValue(t.fingerId,out var start)&&(p-start).sqrMagnitude>28*28)starts.Remove(t.fingerId);
                     }
                     if(t.phase==TouchPhase.Ended||t.phase==TouchPhase.Canceled){
                         if(t.phase==TouchPhase.Ended&&starts.ContainsKey(t.fingerId)){Tap=true;Point=p;}
-                        starts.Remove(t.fingerId);pad.End(t.fingerId);
+                        starts.Remove(t.fingerId);previousPoints.Remove(t.fingerId);pad.End(t.fingerId);
                     }
                 }
             }else if(Input.mousePosition!=mouse)Active=false;
@@ -82,6 +84,7 @@ namespace KaoDeBabanuki.Core
                 if(!rotateCover){
                     beforeRotate=Time.timeScale;wasMuted=AudioListener.pause;Time.timeScale=0;AudioListener.pause=true;
                     rotateCover=stage.Group("横向き案内",960,540);
+                    rotateCover.SetParent(transform,true);
                     stage.Paper(0,0,2600,16000,"B5864F",800,parent:rotateCover);
                     stage.Paper(0,0,1350,540,"F3E9D2",802,parent:rotateCover);
                     stage.Label(data.Say("UI_ROTATE"),0,110,1250,120,78,804,parent:rotateCover);

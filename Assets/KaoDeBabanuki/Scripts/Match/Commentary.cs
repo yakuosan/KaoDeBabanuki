@@ -19,7 +19,7 @@ namespace KaoDeBabanuki.Core
         void Announce(string id)
         {
             if(!broadcast.Add(id))return;
-            subtitle.text=data.Say("ANA_"+id).Replace("{name}",profile.name);
+            subtitle.text=data.Say("ANA_"+id).Replace("{name}",OnlineScreen?data.Say("ONLINE_OPPONENT"):profile.name);
             strip.gameObject.SetActive(true);subtitleEnd=Time.time+2.5f;
         }
         void UpdateBroadcast(float dt)

@@ -44,8 +44,13 @@ namespace KaoDeBabanuki.Core
             if(mode==GameMode.Daily)daily.Apply(profile);
             sound.Music(index==5?"BGM_FINAL":"BGM_MATCH");
             brain=new OpponentBrain(profile,rng);RestoreLearning();rules=new MatchRules(Deal());rounds.Clear();rivalFace=default;
+            BuildMatchStage(profile.id,profile.name,index,false);StartCoroutine(Play());
+        }
+        void BuildMatchStage(string avatar,string opponentName,int index,bool network)
+        {
             stage.Art("BG_STAGE",960,540,1920,1080,0);
-            rival=new FaceRig(stage,profile.id,1180,375,140,10);
+            rival=new FaceRig(stage,avatar,1180,375,140,10);
+            if(network)rival.OnlineTie();
             stage.Art("FG_KOTATSU",960,540,1920,1080, 60,shadow:Layer.P);
             for(int i=0;i<2;i++)
             {
@@ -63,28 +68,33 @@ namespace KaoDeBabanuki.Core
             stage.Paper(0,22,18,48,"F2CDAE",82,Shape.Ellipse,hand);
             stage.Art("FG_CURTAIN",960,540,1920,1080,84);
             stage.Art("FX_SPOT",960,540,1920,1080,86);
-            CreateWipe();stage.Art("KTV",180,70,360,140,160);
+            CreateWipe(network);stage.Art("KTV",180,70,360,140,160);
             defSign=stage.Art("UI_DEF",960,540,1920,1080,160);
             atkSign=stage.Art("UI_ATK",960,540,1920,1080,160);
-            stage.Art("BUBBLE",1605,245,540,220,160,shadow:Layer.Pu);
-            speech=stage.Label("",1635,248,410,145,34,162,"1E1B18",1);
-            speech.enableAutoSizing=true;speech.fontSizeMin=25;speech.fontSizeMax=34;
+            if(!network){
+                stage.Art("BUBBLE",1605,245,540,220,160,shadow:Layer.Pu);
+                speech=stage.Label("",1635,248,410,145,34,162,"1E1B18",1);
+                speech.enableAutoSizing=true;speech.fontSizeMin=25;speech.fontSizeMax=34;
+            }
             stage.Paper(1630,591,380,62,"1E1B18",160);
             stage.Paper(1452,591,16,62,"E0B232",162);
-            stage.Label(profile.name,1630,591,365,70,TouchControls.Small?46.25f:37,164,"F3E9D2",1);
-            if(profile.laughWeak>0){
+            stage.Label(opponentName,1630,591,365,70,TouchControls.Small?46.25f:37,164,"F3E9D2",1);
+            if(!network && profile.laughWeak>0){
                 stage.Paper(1590,647,300,22,"1E1B18",160);laughBar=stage.Paper(1590,647,300,18,"E0B232",162);
                 stage.Label("笑い",1784,647,90,42,24,164,"F3E9D2");
             }else laughBar=null;
-            readingTag=stage.Group("読み札",1630,profile.laughWeak>0?700:660);
-            stage.Paper(0,0,380,48,"F3E9D2",160,parent:readingTag);
-            stage.Paper(-175,0,16,16,"C9A24A",164,Shape.Ellipse,readingTag);
-            stage.Label(profile.ReadingTag(),7,0,350,48,TouchControls.Small?30:24,162,parent:readingTag);
-            stage.Paper(1645,109,430,50,"EDE3C4",160);
-            score=stage.Label("",1645,109,450,58,TouchControls.Small?32.5f:26,162,"1E1B18",1);
+            readingTag=null;
+            if(!network){
+                readingTag=stage.Group("読み札",1630,profile.laughWeak>0?700:660);
+                stage.Paper(0,0,380,48,"F3E9D2",160,parent:readingTag);
+                stage.Paper(-175,0,16,16,"C9A24A",164,Shape.Ellipse,readingTag);
+                stage.Label(profile.ReadingTag(),7,0,350,48,TouchControls.Small?30:24,162,parent:readingTag);
+            }
+            stage.Paper(1645,109,TouchControls.Small?464:430,TouchControls.Small?90:50,"EDE3C4",160);
+            score=stage.Label("",1645,109,450,TouchControls.Small?88:58,TouchControls.Small?32.5f:26,162,"1E1B18",1);
             stage.Paper(1465,1050,844,48,"1E1B18",160);
             hint=stage.Label("",1465,1050,840,48,24,162,"F3E9D2",1);
-            MatchOpened();StartCoroutine(Play());
+            MatchOpened();
         }
         partial void RestoreLearning();
         partial void MatchOpened();
@@ -96,6 +106,7 @@ namespace KaoDeBabanuki.Core
         partial void EventFx(string id,int side);
         partial void GameUpdate()
         {
+            if(OnlineScreen){UpdateOnline();return;}
             if(playing&&(Input.GetKeyDown(KeyCode.Escape)||(!paused&&PauseTap))){if(paused)Resume();else Pause();return;}
             if(paused){UpdateTags();return;}
             DebugKeys();
@@ -133,14 +144,14 @@ namespace KaoDeBabanuki.Core
         {
             defending=defense;touch=-1;sampleDwell=false;hover=-1;rivalFace=default;
             defSign.gameObject.SetActive(defense);atkSign.gameObject.SetActive(!defense);
-            readingTag.gameObject.SetActive(defense);
+            if(readingTag)readingTag.gameObject.SetActive(defense);
             hand.gameObject.SetActive(!defense);bamboo.gameObject.SetActive(!defense);
             foreach(var r in arm)r.gameObject.SetActive(defense);foreach(var r in pins)r.gameObject.SetActive(defense);
             for(int i=0;i<2;i++){
                 frames[i].gameObject.SetActive(false);
-                SetCard(i,defense?(i==rules.Joker?"JOKER":"HEART7"):"BACK",defense?840+i*240:1060+i*240,defense?905:600,defense?188:166,defense?266:235,defense?(i==0?6:-6):0);
+                SetCard(i,defense?(i==(OnlineScreen?session.Joker:rules.Joker)?"JOKER":"HEART7"):"BACK",defense?840+i*240:1060+i*240,defense?905:600,defense?188:166,defense?266:235,defense?(i==0?6:-6):0);
             }
-            score.text=$"第{round+1}試合　引かせた {rules.Given}／引いた {rules.Taken}";
+            score.text=OnlineScreen?data.Say("ONLINE_TITLE"):$"第{round+1}試合{(TouchControls.Small?"\n":"　")}引かせた {rules.Given}／引いた {rules.Taken}";
             hint.text=data.Say(defense?"HINT_CONTROLS":"HINT_ATTACK");
         }
         void Speak(string key)
