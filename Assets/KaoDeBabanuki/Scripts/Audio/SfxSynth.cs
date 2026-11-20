@@ -4,9 +4,24 @@ namespace KaoDeBabanuki.Audio
 {
     public sealed class SfxSynth
     {
-        readonly AudioSource source;
+        readonly AudioSource source,music;
+        string musicId;
+        float musicVolume=1;
+        bool quiet;
+        public float MusicVolume {set{musicVolume=value;UpdateMusicVolume();}}
+        public bool Quiet {set{quiet=value;UpdateMusicVolume();}}
+        void UpdateMusicVolume()=>music.volume=musicVolume*(quiet?.5f:1);
+        public void Music(string id)
+        {
+            Quiet=false;
+            if(musicId==id)return;
+            musicId=id;music.Stop();music.clip=Resources.Load<AudioClip>("Audio/"+id);
+            music.loop=id.StartsWith("BGM_");
+            if(music.clip)music.Play();
+        }
         readonly Dictionary<string,AudioClip> clips=new Dictionary<string,AudioClip>();
-        public SfxSynth(GameObject owner){source=owner.AddComponent<AudioSource>();source.playOnAwake=false;}
+        public float Volume { set=>source.volume=value; }
+        public SfxSynth(GameObject owner){source=owner.AddComponent<AudioSource>();source.playOnAwake=false;music=owner.AddComponent<AudioSource>();music.playOnAwake=false;}
         public void Play(string id)
         {
             if(!clips.TryGetValue(id,out var clip))clips[id]=clip=Synthesize(id);

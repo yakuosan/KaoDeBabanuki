@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using KaoDeBabanuki.Core;
+using KaoDeBabanuki.AI;
 namespace KaoDeBabanuki.AI
 {
     [Serializable] public sealed class Memory
@@ -28,9 +29,26 @@ namespace KaoDeBabanuki.AI
     }
     [Serializable] public sealed class PlayerHabitModel
     {
+        public int defenses;
+        public int Defenses
+        {
+            get{
+                // SPEC-QUESTION: Q-006. Legacy saves only have per-feature sample counts.
+                int total=defenses;
+                foreach(int samples in n)total=Math.Max(total,samples);
+                return total;
+            }
+        }
+        public int Strongest()
+        {
+            int best=0;
+            for(int k=1;k<5;k++)if(Math.Abs(Habit(k))>Math.Abs(Habit(best)))best=k;
+            return best;
+        }
         public int[] agree=new int[5],n=new int[5];
         public void Record(double[] signals,int joker)
         {
+            defenses=Defenses+1;
             for(int i=0;i<5;i++)if(Math.Abs(signals[i])>.15){agree[i]+=Math.Sign(signals[i])*(joker==0?1:-1);n[i]++;}
         }
         public double Habit(int k)=>n[k]==0?0:(double)agree[k]/n[k];
@@ -44,7 +62,19 @@ namespace KaoDeBabanuki.Core
         public KaoDeBabanuki.AI.PlayerHabitModel habit=new KaoDeBabanuki.AI.PlayerHabitModel();
         public List<string> titles=new List<string>();
         public List<string> defeated=new List<string>();
-        public bool tutorialCompleted;
+        public bool tutorialCompleted,prologueSeen,endingPending,invertBrow;
+        public bool shake=true;
+        public int bgmVolume=10,seVolume=10,textSpeed=1;
+        public int[] losses=new int[6];
+        public Memory misaki=new Memory(),gen=new Memory(),mirror=new Memory();
+        public Memory Learning(string id)
+        {
+            switch(id){case "takumi":return takumi;case "misaki":return misaki;case "gen":return gen;case "mirror":return mirror;default:return null;}
+        }
+        public void ResetLearning()
+        {
+            takumi=new Memory();misaki=new Memory();gen=new Memory();mirror=new Memory();habit=new PlayerHabitModel();
+        }
     }
 }
 namespace KaoDeBabanuki.Match

@@ -4,7 +4,7 @@ namespace KaoDeBabanuki.Fx
     public sealed class StageLight : MonoBehaviour
     {
         Material material;Texture2D grain;
-        public float Focus;
+        public float Focus,Heart,Blue;
         public Vector2 Point=new Vector2(.5f,.25f);
         void Awake()
         {
@@ -16,7 +16,7 @@ namespace KaoDeBabanuki.Fx
         }
         void OnRenderImage(RenderTexture src,RenderTexture dest)
         {
-            material.SetFloat("_Focus",Focus);material.SetVector("_Point",Point);Graphics.Blit(src,dest,material);
+            material.SetFloat("_Heart",Heart);material.SetFloat("_Blue",Blue);material.SetFloat("_Focus",Focus);material.SetVector("_Point",Point);Graphics.Blit(src,dest,material);
         }
         void OnDestroy(){Destroy(material);Destroy(grain);}
     }

@@ -9,12 +9,15 @@ namespace KaoDeBabanuki.Core
         partial void EventFx(string id,int side)=>StartCoroutine(Effect(id,side));
         IEnumerator Effect(string id,int side)
         {
+            if(id=="KUI"||id=="BUBBLE"||id=="LEARN"||id=="MIRROR_ENTER"||id=="PUHA"){
+                yield return AdditionalEffect(id);yield break;
+            }
             var group=stage.Group(id,0,0);float duration=.8f;
             Transform hanging=null;Vector3[] starts=null;Transform[] movers=null;
             switch(id){
                 case "DECIDE":
                     screenFx.Point=Camera.main.WorldToViewportPoint(stage.root.TransformPoint(new Vector3(840+240*side,-785)));
-                    screenFx.Focus=1;
+                    screenFx.Focus=1;sound.Quiet=true;
                     for(int i=0;i<24;i++){
                         float x=i%2==0?150:1770,y=70+84*(i/2);
                         var tri=stage.Paper(x,y,38,310,"1E1B18",182,Shape.Triangle,group);
@@ -79,11 +82,11 @@ namespace KaoDeBabanuki.Core
                 }
                 if(id=="JOKER"){
                     for(int i=0;i<3;i++)movers[i].localPosition=starts[i]+Vector3.up*(95*Mathf.Sin(Mathf.Clamp01(step/.45f)*Mathf.PI*.65f));
-                    Camera.main.transform.position=new Vector3(t<.25f?.08f*Mathf.Sin(step*50):0,0,-10);
+                    Camera.main.transform.position=new Vector3(save.shake&&t<.25f?.08f*Mathf.Sin(step*50):0,0,-10);
                 }
                 yield return null;
             }
-            if(id=="DECIDE")screenFx.Focus=0;
+            if(id=="DECIDE"){screenFx.Focus=0;sound.Quiet=false;}
             Destroy(group.gameObject);
         }
     }

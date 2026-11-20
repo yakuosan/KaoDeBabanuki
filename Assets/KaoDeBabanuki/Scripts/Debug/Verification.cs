@@ -23,19 +23,30 @@ namespace KaoDeBabanuki.Core
         void Awake(){LogPath=Path.Combine(Application.persistentDataPath,"playlog.csv");}
         partial void RestoreLearning()
         {
-            if(round==1)brain.Load(save.takumi);
+            brain.Load(save.Learning(profile.id));
             logOffsets.Clear();latest=null;latestSignals=null;immuneLine=false;wasFunny=false;
         }
         partial void LearnBubble()
         {
-            if(round!=1||save.takumi.pending.Count==0)return;
+            var memory=save.Learning(profile.id);
+            if(memory==null||memory.pending.Count==0)return;
             var lines=new List<string>();
-            foreach(int k in save.takumi.pending)lines.Add(data.Say("takumi_LEARN_"+Decision.Features[k]));
-            speech.text=string.Join("\n",lines);save.takumi.pending.Clear();save.Store();
+            foreach(int k in memory.pending){
+                string line=data.Say(profile.id+"_LEARN_"+(round>=4?"ANY":Decision.Features[k]));
+                if(!lines.Contains(line))lines.Add(line);
+            }
+            EventFx("LEARN",0);
+            speech.text=string.Join("\n",lines);memory.pending.Clear();save.Store();
         }
         partial void AttackTell(float dt,float elapsed,bool joker)
         {
             if(elapsed-dt<.2f){nextTell=round==1?1.2f:1;glanceUntil=-1;}
+            bool entered=elapsed-dt<.2f;
+            if(round==3 && entered && AttackTells.LiftGlasses(joker,rng.Value()))EventFx("KUI",hover);
+            if(round==4){
+                if(entered)rivalFace.mouth=joker&&rng.Value()<.7f?.8f:0;
+            }
+            if(round==5)rivalFace=AttackTells.Reflect(save.habit,joker,elapsed,rules.Joker);
             if(round==1){
                 if(elapsed>=nextTell){nextTell+=1.2f;if(rng.Value()<.7f)glanceUntil=elapsed+.4f;}
                 rivalFace.brow=joker?.3f:0;rivalFace.gazeX=elapsed<glanceUntil?(rules.Joker==0?-1:1):0;
@@ -49,13 +60,8 @@ namespace KaoDeBabanuki.Core
         partial void RecordDecision(Decision d,double[] signals,int truth,bool laughed,RoundRecord rec)
         {
             latest=d;latestSignals=signals;save.habit.Record(signals,truth);
-            if(round==1)brain.Learn(signals,truth,save.takumi);save.Store();
-            string chosen=Side(d.side),other=Side(1-d.side);
-            string side=d.sign>0?other:chosen;
-            string[] positive={"で笑った","で眉が跳ねた","で汗","でよく動いた","を見ていた"};
-            string[] negative={"で笑った","で眉が跳ねた","で汗","でわざと動いた","をわざと見ていた"};
-            string reason=d.reason<0?"勘":side+(d.sign>0?positive:negative)[d.reason];
-            if(rec.reason.Contains("お鼻"))reason=other+"で鼻がふくらんだ";
+            var memory=save.Learning(profile.id);if(memory!=null)brain.Learn(signals,truth,memory);save.Store();
+            string chosen=Side(d.side),reason=MemoReason(d,rec.reason.Contains("お鼻"));
             rec.memo=$"{rounds.Count}回目：{reason} → {chosen}を引いた（{(rec.joker?"外れ":"当たり")}）";
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             try{
@@ -72,6 +78,16 @@ namespace KaoDeBabanuki.Core
                 }
             }catch(IOException e){Debug.LogError(e.Message);}
 #endif
+        }
+        static string MemoReason(Decision d,bool nose)
+        {
+            string chosen=Side(d.side),other=Side(1-d.side);
+            string side=d.sign>0?other:chosen;
+            string[] positive={"で笑った","で眉が跳ねた","で汗","でよく動いた","を見ていた"};
+            string[] negative={"で笑った","で眉が跳ねた","で汗","でわざと動いた","をわざと見ていた"};
+            string reason=d.reason<0?"勘":side+(d.sign>0?positive:negative)[d.reason];
+            if(nose)reason=other+"で鼻がふくらんだ";
+            return reason;
         }
         void FinishLog(bool win)
         {
@@ -91,13 +107,14 @@ namespace KaoDeBabanuki.Core
             if(Input.GetKeyDown(KeyCode.F2))forced=forced==1?-1:forced+1;
             if(Input.GetKeyDown(KeyCode.F3))human=!human;
             if(Input.GetKeyDown(KeyCode.F4)){speed=(speed+1)%3;Time.timeScale=speed==0?1:speed==1?2:.5f;}
-            if(Input.GetKeyDown(KeyCode.F5)&&profile!=null&&round==1){
-                save.takumi=new Memory();Array.Copy(profile.signs,brain.signs,5);Array.Clear(brain.miss,0,5);save.Store();
+            if(Input.GetKeyDown(KeyCode.F5)&&playing&&save.Learning(profile.id)!=null){
+                var memory=save.Learning(profile.id);memory.signs=null;memory.miss=null;memory.pending.Clear();Array.Copy(profile.signs,brain.signs,5);Array.Clear(brain.miss,0,5);save.Store();
             }
 #endif
             if(playing&&defending&&brain.Laughed&&face.Funny&&!wasFunny&&!immuneLine){
                 Speak("LAUGH_IMMUNE");immuneLine=true;
             }
+            if(playing&&defending&&round==5&&face.Funny&&!immuneLine){Speak("LAUGH_REPLY");immuneLine=true;}
             wasFunny=face.Funny;
         }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD

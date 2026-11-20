@@ -12,7 +12,7 @@ Shader "KaoDeBabanuki/StageLight"
             #include "UnityCG.cginc"
             sampler2D _MainTex, _Grain;
             float4 _Point;
-            float _Focus;
+            float _Focus,_Heart,_Blue;
             fixed4 frag(v2f_img i) : SV_Target
             {
                 float2 uv=lerp(i.uv,_Point.xy,_Focus*(1-1/1.06));
@@ -21,6 +21,8 @@ Shader "KaoDeBabanuki/StageLight"
                 c=lerp(c,gray.xxx,.60*_Focus);
                 float d=length((uv-_Point.xy)*float2(1.7778,1));
                 c*=1-_Focus*.85*smoothstep(.12,.34,d);
+                c=lerp(c,float3(.82,.27,.18),_Heart*smoothstep(.35,.68,length(i.uv-.5)));
+                c=lerp(c,float3(.57,.78,.91),_Blue);
                 float grain=tex2D(_Grain,i.uv*_ScreenParams.xy/512).r;
                 return fixed4(lerp(c,c*(.45+grain*1.1),.11),1);
             }

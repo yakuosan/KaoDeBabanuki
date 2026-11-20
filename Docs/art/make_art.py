@@ -14,7 +14,7 @@ import make_mockups as m
 
 art = here.parents[1] / 'Assets/KaoDeBabanuki/Art'
 parser = argparse.ArgumentParser()
-parser.add_argument('group', choices=['face', 'match', 'final'])
+parser.add_argument('group', choices=['face', 'match', 'final', 'tournament'])
 args = parser.parse_args()
 
 
@@ -42,15 +42,19 @@ def character(who):
     # The static silhouette ends at the first eye clip. Separate body from head
     # by the first ear/back-hair so each can be independently masked or scaled.
     nodes = list(ET.fromstring(m.face(512,512,300,who)))
+    if who=='mirror':
+        export('MIRROR_FRAME',ET.tostring(nodes.pop(0),encoding='unicode'),1024,1024,'-160 -200 1344 1560')
     end = next(i for i,n in enumerate(nodes) if n.tag=='clipPath')
-    body_count = {'kaoru':5,'haru':3,'takumi':3,'tome':3}[who]
+    body_count = {'kaoru':5,'haru':3,'takumi':3,'tome':3,'misaki':5,'gen':4,'mirror':4}[who]
     def join(items):
         return ''.join(ET.tostring(n,encoding='unicode') for n in items)
     export('CHR_BODY_'+who,join(nodes[:body_count]),1024,512,'0 750 1024 600')
     head = [n for n in nodes[body_count:end] if m.PINK not in ET.tostring(n,encoding='unicode')]
     export('CHR_HAIR_'+who,join(head),1024,1024)
-    if who=='takumi':
-        export('GLASSES',join([n for n in nodes[end:] if 'fill-rule="evenodd"' in ET.tostring(n,encoding='unicode') or (len(n) and n[0].tag=='rect')]),1024,1024)
+    if who=='gen':
+        export('GEN_PIPE',join(nodes[-2:]),1024,1024)
+    if who in ('takumi','misaki'):
+        export('GLASSES' if who=='takumi' else 'MISAKI_GLASSES',join([n for n in nodes[end:] if 'fill-rule="evenodd"' in ET.tostring(n,encoding='unicode') or (len(n) and n[0].tag=='rect')]),1024,1024)
 
 
 if args.group=='face':
@@ -67,6 +71,9 @@ elif args.group=='match':
         export('CARD_'+kind.upper(),m.card(0,0,kind),340,480,'-94 -133 188 266')
     export('KTV',m.ktv_logo(),360,140)
     export('BUBBLE',m.bubble(65,15,515,175,[],(10,205)),540,220)
+elif args.group=='tournament':
+    for who in ('misaki','gen','mirror'):
+        character(who)
 else:
     character('takumi')
     character('tome')

@@ -9,7 +9,7 @@ namespace KaoDeBabanuki.Core
 {
     public sealed partial class GameRoot
     {
-        enum ScreenId {Title,Story,Match,Result}
+        enum ScreenId {Title,Story,Match,Result,Board,Free,Daily,Settings}
         ScreenId screen;
         sealed class Tag
         {
@@ -20,13 +20,14 @@ namespace KaoDeBabanuki.Core
         FaceRig resultFace;
         FaceState resultExpression;
         FaceRig titleFace,storyLeft,storyRight;
+        Transform storyArrow;
         TextMeshProUGUI storyText,speakerText;
         int lineNumber;float letters;
         string fullLine;
         void ClearScreen()
         {
-            StopAllCoroutines();stage.Clear();tags.Clear();resultFace=null;
-            playing=false;screenFx.Focus=0;Camera.main.transform.position=new Vector3(0,0,-10);
+            StopAllCoroutines();nextPhoto=null;overlay=null;stage.Clear();tags.Clear();resultFace=null;
+            playing=false;screenFx.Focus=screenFx.Heart=screenFx.Blue=0;Camera.main.transform.position=new Vector3(0,0,-10);
         }
         void BaseScene(bool banner,bool table,bool dark)
         {
@@ -36,39 +37,47 @@ namespace KaoDeBabanuki.Core
             stage.Art(dark?"FX_SPOT_TITLE":"FX_SPOT",960,540,1920,1080,84);
             stage.Art("KTV",180,70,360,140,90);
         }
-        void TagButton(float x,float y,string label,Action action)
+        void TagButton(float x,float y,string label,Action action,Transform parent=null)
         {
-            var root=stage.Group(label,x,y);
+            var root=stage.Group(label,x,y,parent);
             var paper=stage.Art("TAG",-20,-20,405,160,296,root,Layer.Pu);
-            if(action==null)paper.color=Stage.ColorOf("A99F90");
+            if(action==null){
+                paper.color=Stage.ColorOf("A99F90");
+                stage.Paper(-108,-5,15,20,"61594F",297,Shape.Ellipse,root);
+                stage.Paper(-108,-4,8,12,"A99F90",298,Shape.Ellipse,root);
+                stage.Paper(-108,6,21,16,"61594F",299,Shape.Rect,root);
+            }
             stage.Label(label,6,0,305,90,37,298,"1E1B18",1,root);
             tags.Add(new Tag{root=root,paper=paper,hit=new Rect(x-160,y-46,320,92),action=action,
                 shadowOrigin=paper.transform.GetChild(0).localPosition});
         }
         void Title()
         {
-            ClearScreen();screen=ScreenId.Title;BaseScene(false,true,true);
+            ClearScreen();sound.Music("BGM_TITLE");screen=ScreenId.Title;BaseScene(false,true,true);
             stage.Art("UI_LOGO_TITLE",960,280,1920,560,94);
-            titleFace=new FaceRig(stage,"kaoru",960,685,140,12);input=new PlayerFaceInput();face=default;
-            TagButton(415,925,data.Say("MENU_STORY"),()=>Story(Mathf.Clamp(save.stage,0,2)));
-            TagButton(795,925,data.Say("MENU_FREE"),null);TagButton(1175,925,data.Say("MENU_DAILY"),null);TagButton(1555,925,data.Say("MENU_SETTINGS"),null);
+            titleFace=new FaceRig(stage,"kaoru",960,685,140,12);input=new PlayerFaceInput{InvertBrow=save.invertBrow};face=default;
+            TagButton(415,925,data.Say("MENU_STORY"),EnterTournament);
+            TagButton(795,925,data.Say("MENU_FREE"),()=>Board(true));TagButton(1175,925,data.Say("MENU_DAILY"),save.defeated.Contains("misaki")?(Action)DailyScreen:null);TagButton(1555,925,data.Say("MENU_SETTINGS"),()=>Settings(false));
             stage.Paper(1470,1050,840,48,"1E1B18",290);stage.Label("マウス：目線　ホイール：口　右ドラッグ：眉",1470,1050,832,48,25,292,"F3E9D2");
         }
-        void Story(int index)
+        void Dialogue(int index,List<string> ids,Action finished)
         {
-            ClearScreen();screen=ScreenId.Story;round=index;profile=data.profiles[index];BaseScene(true,false,false);
-            storyLeft=new FaceRig(stage,"kaoru",480,520,190,10);storyRight=new FaceRig(stage,profile.id,1440,520,190,10);
+            ClearScreen();sound.Music("BGM_STORY");storyIds=ids;afterStory=finished;screen=ScreenId.Story;round=index;profile=data.profiles[index];BaseScene(true,false,false);
+            storyLeft=new FaceRig(stage,"kaoru",480,520,190,10);shownOpponent=profile.id;storyRight=new FaceRig(stage,profile.id,1440,520,190,10);
             stage.Paper(960,910,1700,240,"F3E9D2",200);stage.Paper(120,910,18,240,"D2462F",202);
             stage.Paper(295,775,290,66,"1E1B18",204);speakerText=stage.Label("",295,775,280,64,38,206,"F3E9D2",1);
             foreach(int x in new[]{140,1780})stage.Paper(x,812,26,26,"C9A24A",204,Shape.Ellipse);
             storyText=stage.Label("",960,912,1560,182,50,204,"1E1B18",1);storyText.alignment=TextAlignmentOptions.MidlineLeft;
-            stage.Label("▼",1750,1000,60,55,34,206);lineNumber=0;ReadLine();
+            storyArrow=stage.Label("▼",1750,1000,60,55,34,206).transform.parent;lineNumber=0;ReadLine();
         }
         void ReadLine()
         {
-            string id=$"S{round+1}_PRE_{++lineNumber:00}";fullLine=data.Say(id);string speaker=data.Speaker(id);
-            speakerText.text=speaker=="kaoru"?"カオル":speaker=="ana"?"寿アナ":profile.name;
-            storyLeft.Dim(speaker!="kaoru");storyRight.Dim(speaker!=profile.id);
+            string id=storyIds[lineNumber++];fullLine=data.Say(id);string speaker=data.Speaker(id);
+            speakerText.text=speaker=="kaoru"?"カオル":speaker=="ana"?"寿アナ":speaker=="kaicho"?"松田会長":Array.Find(data.profiles,p=>p.id==speaker).name;
+            if(speaker!="ana"&&speaker!="kaicho"&&speaker!="kaoru"&&speaker!=shownOpponent){
+                storyRight.Remove();storyRight=new FaceRig(stage,speaker,1440,520,190,10);shownOpponent=speaker;
+            }
+            storyLeft.Dim(speaker!="kaoru");storyRight.Dim(speaker!=shownOpponent);
             storyText.text=fullLine;letters=0;storyText.maxVisibleCharacters=0;
         }
         partial void OtherScreens()
@@ -76,24 +85,32 @@ namespace KaoDeBabanuki.Core
             if(sandbox)return;
             if(screen==ScreenId.Title){input.Tick(Time.deltaTime,ref face);titleFace.Pose(face,Time.deltaTime);}
             if(screen==ScreenId.Story){
+                storyArrow.localPosition=new Vector3(1750,-1000+8*Mathf.Sin(FxClock.Stepped*Mathf.PI*2/.6f));
                 storyLeft.Pose(default,Time.deltaTime);storyRight.Pose(default,Time.deltaTime);
-                letters+=Time.deltaTime*30;storyText.maxVisibleCharacters=(int)letters;
-                if(Advance){
-                    sound.Play("CLICK");
-                    if(letters<fullLine.Length){letters=fullLine.Length;storyText.maxVisibleCharacters=fullLine.Length;}
-                    else if(lineNumber<3)ReadLine();
-                    else StartMatch(round);
-                }
+                letters=save.textSpeed==3?fullLine.Length:letters+Time.deltaTime*TextRates[save.textSpeed];storyText.maxVisibleCharacters=(int)letters;
+                if(Advance)AdvanceStory();
                 return;
             }
             if(resultFace!=null)resultFace.Pose(resultExpression,Time.deltaTime);
+            if(nextPhoto)nextPhoto.localScale=Vector3.one*(1.02f-.02f*Mathf.Cos(Time.time*Mathf.PI*2));
+            UpdateTags();
+        }
+        void AdvanceStory()
+        {
+            sound.Play("CLICK");
+            if(letters<fullLine.Length){letters=fullLine.Length;storyText.maxVisibleCharacters=fullLine.Length;}
+            else if(lineNumber<storyIds.Count)ReadLine();
+            else afterStory();
+        }
+        void UpdateTags()
+        {
             bool enter=Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter);
             Vector2 cursor=Stage.CursorPixel();
             for(int i=0;i<tags.Count;i++){
                 var tag=tags[i];if(tag.action==null)continue;
                 bool over=tag.hit.Contains(cursor);
                 if(over&&!tag.hovered)sound.Play("CURSOR");tag.hovered=over;
-                float k=1-Mathf.Exp(-Time.deltaTime*24);
+                float k=1-Mathf.Exp(-Time.unscaledDeltaTime*24);
                 tag.root.localRotation=Quaternion.Lerp(tag.root.localRotation,Quaternion.Euler(0,0,over?2.5f:0),k);
                 tag.paper.color=Color.Lerp(tag.paper.color,over?Stage.ColorOf("E0B232"):Color.white,k);
                 tag.paper.transform.GetChild(0).localPosition=tag.shadowOrigin*(over&&Input.GetMouseButton(0)?.5f:1);
@@ -107,13 +124,15 @@ namespace KaoDeBabanuki.Core
         }
         partial void ResultOpened()
         {
-            screen=ScreenId.Result;tags.Clear();screenFx.Focus=0;
-            bool win=rules.Phase==Phase.Win;FinishLog(win);
+            screen=ScreenId.Result;tags.Clear();screenFx.Focus=screenFx.Heart=screenFx.Blue=0;
+            bool win=rules.Phase==Phase.Win;FinishLog(win);sound.Music(win?"JINGLE_WIN":"JINGLE_LOSE");
             string title=Titles.For(win,brain.Laughed,rules.Given,rules.Taken,rounds[rounds.Count-1].decision.reason);
             if(!save.titles.Contains(title))save.titles.Add(title);
-            if(win&&!save.defeated.Contains(profile.id))save.defeated.Add(profile.id);
-
-            if(win)save.stage=round==2?0:Math.Max(save.stage,round+1);
+            if(mode==GameMode.Story){
+                Tournament.Result(profile.id,win,save.defeated,ref save.losses[round]);
+                save.stage=Tournament.Next(data.profiles,save.defeated);
+                if(round==5&&win)save.endingPending=true;
+            }
             save.Store();
             stage.Art("FX_SPOT_TITLE",960,540,1920,1080,190);
             var shade=stage.Paper(960,540,1990,1130,"1E1B18",192);shade.color=new Color(1,1,1,.35f);
@@ -123,7 +142,8 @@ namespace KaoDeBabanuki.Core
             var seal=stage.Group("落款",390,225);seal.localRotation=Quaternion.Euler(0,0,8);
             stage.Paper(0,0,180,180,win?"D2462F":"1F3557",200,Shape.Rect,seal);
             stage.Label(win?"勝":"負",0,0,180,180,120,202,"F3E9D2",3,seal);
-            string[] roles={"（五歳）","（幼なじみ）","（大会十二連覇）"};
+            StartCoroutine(Stamp(seal));
+            string[] roles={"（五歳）","（幼なじみ）","（大会十二連覇）","（町内会会計）","（自称・名探偵）","（鏡の間）"};
             var vs=stage.Label("対　"+profile.name+roles[round],975,206,870,74,40,200,"1E1B18",3);vs.alignment=TextAlignmentOptions.MidlineLeft;
             string caption="称号『"+title+"』";
             int[] angles={-4,3,-2,5,-3,2,-5,4,-1,3,-4,2};
@@ -152,9 +172,12 @@ namespace KaoDeBabanuki.Core
                 float y=754+(i-start)*32;stage.Paper(960,y+16,1200,1,"C5BCA6",270);
                 var line=stage.Label(rounds[i].memo,960,y,1190,40,26,272);line.alignment=TextAlignmentOptions.MidlineLeft;
             }
-            TagButton(415,985,data.Say("BTN_NEXT"),()=>{if(win&&round==2)Title();else Story(win?round+1:round);});
-            TagButton(795,985,data.Say("BTN_RETRY"),()=>StartMatch(round));
-            TagButton(1175,985,data.Say("BTN_SAVE"),null);TagButton(1555,985,data.Say("BTN_POST"),null);
+            TagButton(415,985,data.Say("BTN_NEXT"),()=>AfterResult(win));
+            TagButton(795,985,data.Say("BTN_RETRY"),()=>RetryMatch());
+#if !UNITY_WEBGL || UNITY_EDITOR
+            TagButton(1175,985,data.Say("BTN_SAVE"),SaveShot);
+#endif
+            TagButton(1555,985,data.Say("BTN_POST"),()=>Share(title));
         }
     }
 }

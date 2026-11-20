@@ -32,14 +32,17 @@ namespace KaoDeBabanuki.Core
         float heartbeat;
         readonly List<RoundRecord> rounds=new List<RoundRecord>();
         sealed class RoundRecord { public FaceState face;public string reason,memo;public Decision decision;public bool joker,laugh; }
-        void Boot(){data=new GameData(rng);sound=new SfxSynth(gameObject);save=SaveData.Load();tutorialDone=save.tutorialCompleted;screenFx=Camera.main.gameObject.AddComponent<StageLight>();Title();}
+        void Boot(){data=new GameData(rng);sound=new SfxSynth(gameObject);save=SaveData.Load();sound.Volume=save.seVolume/10f;sound.MusicVolume=save.bgmVolume/10f;tutorialDone=save.tutorialCompleted;screenFx=Camera.main.gameObject.AddComponent<StageLight>();Title();}
         int Deal()=>forced<0?rng.Next(0,2):forced;
         static string Side(int side)=>side==0?"左":"右";
-        static bool Confirm=>Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter)||Input.GetMouseButtonDown(0);
-        static bool Advance=>Confirm||Input.GetKeyDown(KeyCode.Space);
+        bool InputReady=>!paused&&Time.frameCount!=resumeFrame;
+        bool Confirm=>InputReady&&(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter)||Input.GetMouseButtonDown(0));
+        bool Advance=>Confirm||(InputReady&&Input.GetKeyDown(KeyCode.Space));
         void StartMatch(int index)
         {
-            StopAllCoroutines();ClearScreen();screen=ScreenId.Match;sandbox=false;playing=true;round=index;profile=data.profiles[index];
+            StopAllCoroutines();ClearScreen();screen=ScreenId.Match;sandbox=false;playing=true;round=index;profile=data.profiles[index].ForMatch(save.habit);
+            if(mode==GameMode.Daily)daily.Apply(profile);
+            sound.Music(index==5?"BGM_FINAL":"BGM_MATCH");
             brain=new OpponentBrain(profile,rng);RestoreLearning();rules=new MatchRules(Deal());rounds.Clear();rivalFace=default;
             stage.Art("BG_STAGE",960,540,1920,1080,0);
             rival=new FaceRig(stage,profile.id,1180,375,140,10);
@@ -49,8 +52,8 @@ namespace KaoDeBabanuki.Core
                 frames[i]=stage.Paper(0,0,178,240,"E0B232",62);
                 cards[i]=stage.Art("CARD_BACK",0,0,188,266,72+i*2,shadow:Layer.Pm);
             }
-            string cloth=profile.id=="haru"?"E0B232":profile.id=="tome"?"F3E9D2":"2B2B30";
-            string skin=profile.id=="haru"?"F6D6BC":profile.id=="tome"?"E8C6A8":"E9C19E";
+            string cloth=new[]{"E0B232","2B2B30","F3E9D2","7A6A58","A8875A","BFD0E6"}[index];
+            string skin=new[]{"F6D6BC","E9C19E","E8C6A8","F0CBAE","D9A982","BFD0E6"}[index];
             for(int i=0;i<3;i++)arm[i]=stage.Paper(0,0,60,40,i==0?cloth:skin,66+i*2,Shape.Rect,layer:Layer.P);
             for(int i=0;i<2;i++)pins[i]=stage.Paper(0,0,26,26,"C9A24A",71,Shape.Ellipse);
             hand=stage.Group("カオルの手",0,0);
@@ -88,11 +91,13 @@ namespace KaoDeBabanuki.Core
         partial void EventFx(string id,int side);
         partial void GameUpdate()
         {
+            if(playing&&Input.GetKeyDown(KeyCode.Escape)){if(paused)Resume();else Pause();return;}
+            if(paused){UpdateTags();return;}
             DebugKeys();
             if(!playing){OtherScreens();return;}
             float dt=Time.deltaTime;
             TickFace(dt,defending&&touch==rules.Joker,profile.pressure,defending);
-            UpdateBroadcast(dt);rival.Pose(rivalFace,dt);
+            BreathEffects();UpdateBroadcast(dt);rival.Pose(rivalFace,dt);
             if(observe){
                 sampler.Tick(dt,touch,sampleDwell,input.Cursor.x,face);
                 if(human&&Confirm)manualPick=CardAt(input.Cursor,true);
@@ -129,7 +134,12 @@ namespace KaoDeBabanuki.Core
             score.text=$"第{round+1}試合　引かせた {rules.Given}／引いた {rules.Taken}";
             hint.text=data.Say(defense?"HINT_CONTROLS":"HINT_ATTACK");
         }
-        void Speak(string key)=>speech.text=data.Say(profile.id+"_"+key);
+        void Speak(string key)
+        {
+            string line=data.Say(profile.id+"_"+key);
+            if(line=="（しゃぼん玉を吹く）"){speech.text="";EventFx("BUBBLE",hover);}
+            else speech.text=line;
+        }
         void Arm(Vector2 tip)
         {
             Vector2 shoulder=new Vector2(1090,540),elbow=Vector2.Lerp(shoulder,tip,.45f)+new Vector2(50,30);
@@ -147,6 +157,10 @@ namespace KaoDeBabanuki.Core
         static Vector2 Tip(int i)=>new Vector2(840+240*i,765);
         IEnumerator Play()
         {
+            if(round==5){
+                Table(true);Arm(new Vector2(1090,540));Speak("HOVER");
+                EventFx("MIRROR_ENTER",0);yield return new WaitForSeconds(1.5f);
+            }
             while(true){
                 Table(true);Arm(new Vector2(1090,540));sampler=new FeatureSampler();
                 if(round==0&&!tutorialDone){yield return Tutorial();tutorialDone=save.tutorialCompleted=true;save.Store();}
@@ -193,7 +207,9 @@ namespace KaoDeBabanuki.Core
                 if(laughed||manual)break;
                 from=to;if(visit+1<visits||human)target=rng.Value()<.75f?1-target:target;
             }
-            observe=false;sampleDwell=false;var signals=sampler.Signals();var d=brain.Decide(signals);
+            observe=false;sampleDwell=false;var signals=sampler.Signals();bool poker=profile.id=="gen"&&sampler.PokerFace;
+            var d=brain.Decide(signals,poker);
+            if(poker){Speak("POKER");yield return new WaitForSeconds(1.2f);}
             if(laughed||human)d.side=target;touch=d.side;var chosen=Tip(d.side);
             if(laughed){Speak("LAUGH");sound.Play("LAUGH");EventFx("LAUGH",d.side);}
             else{Announce("DECIDE");Speak("DECIDE");sound.Play("TENSION");EventFx("DECIDE",d.side);
@@ -211,8 +227,10 @@ namespace KaoDeBabanuki.Core
         }
         string Reason(Decision d)
         {
-            bool nose=d.reason==2 && Math.Abs(.6*(sampler.Mean(0,4)-sampler.Mean(1,4)))>=Math.Abs(sampler.Signals()[2])*.5;
+            bool nose=profile.id=="tome" && d.reason==2 && Math.Abs(.6*(sampler.Mean(0,4)-sampler.Mean(1,4)))>=Math.Abs(sampler.Signals()[2])*.5;
             string id=d.ReasonId(profile.id,nose);
+            // SPEC-QUESTION: Q-005. Learned reversals and daily gaze can have no authored voice line.
+            if(!data.Has(id))return MemoReason(d,nose);
             return data.Say(id).Replace("{chosen}",Side(d.side)).Replace("{other}",Side(1-d.side));
         }
         static int CardAt(Vector2 cursor,bool defense)
@@ -223,11 +241,15 @@ namespace KaoDeBabanuki.Core
         }
         IEnumerator Attack()
         {
-            Announce("ATK_START");Speak("ATK_IDLE");float elapsed=0,idle=0;float[] lift={0,0};
+            Announce("ATK_START");Speak("ATK_IDLE");float elapsed=0,idle=0,bubbleProgress=0;float[] lift={0,0};
             while(true){
                 int next=CardAt(input.Cursor,false);
                 if(hover!=next){hover=next;elapsed=0;rivalFace=default;if(hover>=0)sound.Play("CURSOR");}
                 elapsed+=Time.deltaTime;idle+=Time.deltaTime;
+                if(round==4){
+                    bubbleProgress+=Time.deltaTime/AttackTells.BubbleInterval(elapsed>=.2f&&hover==rules.Joker);
+                    if(bubbleProgress>=1){bubbleProgress-=1;EventFx("BUBBLE",hover);}
+                }
                 if(idle>=3){Speak("ATK_IDLE");idle=0;}
                 for(int i=0;i<2;i++){
                     lift[i]=Mathf.MoveTowards(lift[i],i==hover?1:0,Time.deltaTime/.12f);

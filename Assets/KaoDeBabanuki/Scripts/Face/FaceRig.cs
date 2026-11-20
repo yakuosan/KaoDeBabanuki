@@ -7,6 +7,15 @@ namespace KaoDeBabanuki.Face
     public sealed class FaceRig
     {
         readonly Stage stage;
+        SpriteRenderer glasses,mirrorFrame;
+        public void Remove(){pivot.gameObject.SetActive(false);Object.Destroy(pivot.gameObject);}
+        public void GlassesLift(float amount){if(glasses)glasses.transform.localPosition=Vector3.up*(amount*.06f*r);}
+        public void MirrorEntrance(float progress)
+        {
+            if(!mirrorFrame)return;
+            mirrorFrame.transform.localPosition=new Vector3(0,(1-progress)*850-r*.23f);
+            mirrorFrame.transform.localRotation=Quaternion.Euler(0,0,(1-progress)*150);
+        }
         readonly Transform pivot,head;
         readonly SpriteRenderer[] pupils=new SpriteRenderer[2],lids=new SpriteRenderer[2],lashes=new SpriteRenderer[2],
             brows=new SpriteRenderer[2],cheeks=new SpriteRenderer[2],nostrils=new SpriteRenderer[2];
@@ -29,6 +38,9 @@ namespace KaoDeBabanuki.Face
             stage.Art("CHR_HAIR_"+who,0,0,3.4133f*r,3.4133f*r,order+4,head,big);
             string hair=who=="tome"?"A9A49A":who=="haru"?"4A3424":"2A2420";
             string lid=who=="tome"?"DCBCA0":who=="takumi"?"DDB799":who=="haru"?"EACBB3":"E6C3A5";
+            if(who=="mirror"){hair="3E5478";lid="B6C6DB";}
+            if(who=="misaki"){hair="3A2622";lid="E4C1A5";}
+            if(who=="gen"){hair="4A3A2C";lid="CEA17C";}
             for(int i=0;i<2;i++)
             {
                 int side=i*2-1,z=10+i*12;
@@ -43,8 +55,11 @@ namespace KaoDeBabanuki.Face
                     foreach(var renderer in piece.GetComponentsInChildren<SpriteRenderer>())renderer.maskInteraction=SpriteMaskInteraction.VisibleInsideMask;
                 brows[i]=Part(side*.36f,-.5f,.44f,.08f,hair,36);
                 nostrils[i]=Part(side*.055f,.15f,.044f,.035f,"1E1B18",40);
-                if(who=="tome") Part(side*.24f,.36f,.035f,.31f,"B59A83",38).transform.localRotation=Quaternion.Euler(0,0,side*16);
+                if(who=="tome"||who=="gen") Part(side*.24f,.36f,.035f,.31f,"B59A83",38).transform.localRotation=Quaternion.Euler(0,0,side*16);
             }
+            if(who=="mirror")mirrorFrame=stage.Art("MIRROR_FRAME",0,.23f*r,4.48f*r,5.2f*r,order,head);
+            if(who=="gen")stage.Art("GEN_PIPE",0,0,3.4133f*r,3.4133f*r,order+43,head);
+            if(who=="misaki")glasses=stage.Art("MISAKI_GLASSES",0,0,3.4133f*r,3.4133f*r,order+34,head);
             if(who=="takumi")stage.Art("GLASSES",0,0,3.4133f*r,3.4133f*r,order+34,head);
             if(who=="kaoru"){
                 var tape=Part(.4f,-.5f,.18f,.09f,"F6EEC8",38,Shape.Rect);
@@ -52,6 +67,7 @@ namespace KaoDeBabanuki.Face
             }
             Part(0,.015f,.20f,.32f,"CBA889",38,Shape.Triangle);
             mouth=stage.Art("CHR_MOUTH_4",0,.5f*r,.8533f*r,.8533f*r,order+42,head,Layer.Ps);
+            if(who=="mirror")mouth.color=Stage.ColorOf("869EC2");
             for(int i=0;i<3;i++)
             {
                 threads[i]=Part(sx[i],-1.75f,.008f,1,"F3E9D2",44,Shape.Rect);
@@ -61,7 +77,15 @@ namespace KaoDeBabanuki.Face
             blink=Random.Range(3f,5f);Pose(default,0);
         }
         SpriteRenderer Part(float x,float y,float w,float h,string color,int z,Shape shape=Shape.Ellipse)
-            =>stage.Paper(x*r,y*r,w*r,h*r,color,depth+z,shape,head,r<120?Layer.Pxs:Layer.Ps);
+        {
+            if(who=="mirror"){
+                switch(color){
+                    case "FFFDF6":color="BFD0E6";break;
+                    case "1E1B18":case "CBA889":case "E28B7C":color="3E5478";break;
+                }
+            }
+            return stage.Paper(x*r,y*r,w*r,h*r,color,depth+z,shape,head,r<120?Layer.Pxs:Layer.Ps);
+        }
         public void Pose(FaceState f,float dt)
         {
             float k=1-Mathf.Exp(-18*dt);
@@ -137,6 +161,7 @@ namespace KaoDeBabanuki.Face
                     if(fraction>=1)continue;
                     var old=sr.sprite;var rect=old.rect;rect.y+=rect.height*(1-fraction);rect.height*=fraction;
                     sr.sprite=Sprite.Create(old.texture,rect,new Vector2(.5f,1-.5f/fraction),old.pixelsPerUnit,0,SpriteMeshType.FullRect);
+                    sr.gameObject.AddComponent<CroppedPaper>().sprite=sr.sprite;
                 }
             }
         }

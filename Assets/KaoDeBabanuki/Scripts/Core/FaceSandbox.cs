@@ -24,7 +24,8 @@ namespace KaoDeBabanuki.Core
         }
         void CreateWipe()
         {
-            input=new PlayerFaceInput();nerves=new NervousSystem();face=default;
+            int first=stage.root.childCount;
+            input=new PlayerFaceInput{InvertBrow=save.invertBrow};nerves=new NervousSystem();face=default;
             stage.Paper(315,760,570,580,"B5864F",100);
             stage.Paper(315,760,522,532,"5D6B73",102);
             player=new FaceRig(stage,"kaoru",315,760,205,104);player.ClipTo(315,760,522,532);
@@ -38,6 +39,8 @@ namespace KaoDeBabanuki.Core
             stage.Label("♥",80,1015,32,32,26,158,"D2462F");
             air=stage.Paper(315,980,510,24,"7E9A5C",156);
             gasp=stage.Label("",400,880,300,80,50,158,"FBF6EA",2);
+            wipeGroup=stage.Group("テレビ",315,760);
+            for(int i=stage.root.childCount-2;i>=first;i--)stage.root.GetChild(i).SetParent(wipeGroup,true);
         }
         void Update()
         {
@@ -53,13 +56,13 @@ namespace KaoDeBabanuki.Core
             nerves.Tick(dt,joker,Input.GetKey(KeyCode.Space),pressure,defense,ref face);
             player.Pose(face,dt);
             Gauge(heart,face.nervous,100,466);Gauge(air,nerves.Air/3,60,510);
-            air.gameObject.SetActive(nerves.Air<3);gasp.text=face.breath?"すぅぅ…":face.nostril>0?"ぷはっ":"";
+            air.gameObject.SetActive(nerves.Air<3);gasp.text="";
         }
         static void Gauge(SpriteRenderer bar,float fill,float left,float width)
         {
             var s=bar.transform.localScale;
             s.x=Mathf.Max(.001f,width*fill/2.26f);bar.transform.localScale=s;
-            var p=bar.transform.localPosition;p.x=left+width*fill/2;bar.transform.localPosition=p;
+            var p=bar.transform.localPosition;p.x=left+width*fill/2-(bar.transform.parent.name=="テレビ"?315:0);bar.transform.localPosition=p;
         }
     }
 }

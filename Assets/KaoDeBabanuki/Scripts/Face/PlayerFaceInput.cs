@@ -4,6 +4,7 @@ namespace KaoDeBabanuki.Face
 {
     public sealed class PlayerFaceInput
     {
+        public bool InvertBrow;
         public Vector2 Cursor{get;private set;}=new Vector2(960,540);
         Vector2 previous=Stage.CursorPixel();float mouthTarget,wheelTime;
         public void Tick(float dt,ref FaceState state)
@@ -20,7 +21,7 @@ namespace KaoDeBabanuki.Face
             if(wheel!=0)wheelTime=.08f;
             state.mouth=wheelTime>0?Mathf.Lerp(state.mouth,mouthTarget,dt/wheelTime):mouthTarget;
             wheelTime=Mathf.Max(0,wheelTime-dt);
-            state.brow=Mathf.Clamp(state.brow+Axis(KeyCode.W,KeyCode.S)*1.6f*dt-(Input.GetMouseButton(1)?delta.y/100:0),-1,1);
+            state.brow=Mathf.Clamp(state.brow+Axis(KeyCode.W,KeyCode.S)*1.6f*dt-(Input.GetMouseButton(1)?delta.y*(InvertBrow?-1:1)/100:0),-1,1);
         }
         static int Axis(KeyCode positive,KeyCode negative)=>(Input.GetKey(positive)?1:0)-(Input.GetKey(negative)?1:0);
     }
