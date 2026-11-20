@@ -18,7 +18,7 @@ namespace KaoDeBabanuki.Face
         }
         readonly Transform pivot,head;
         readonly SpriteRenderer[] pupils=new SpriteRenderer[2],lids=new SpriteRenderer[2],lashes=new SpriteRenderer[2],
-            brows=new SpriteRenderer[2],cheeks=new SpriteRenderer[2],nostrils=new SpriteRenderer[2];
+            brows=new SpriteRenderer[2],cheeks=new SpriteRenderer[2];
         readonly SpriteRenderer[] drops=new SpriteRenderer[3],threads=new SpriteRenderer[3],streaks=new SpriteRenderer[3];
         readonly float[] descent=new float[3];
         readonly float[] sx={.90f,-.94f,.74f},sy={.42f,.28f,.86f};
@@ -27,7 +27,7 @@ namespace KaoDeBabanuki.Face
         readonly string who;
         readonly int depth;
         readonly float r,phase;
-        float gazeX,gazeY,brow,nose,blink;
+        float gazeX,gazeY,brow,blink;
         public FaceRig(Stage stage,string who,float x,float y,float radius,int order,Transform parent=null)
         {
             this.stage=stage;this.who=who;depth=order;r=radius;phase=Random.value*3.2f;
@@ -54,7 +54,7 @@ namespace KaoDeBabanuki.Face
                 foreach(var piece in new[]{pupils[i],lids[i],lashes[i]})
                     foreach(var renderer in piece.GetComponentsInChildren<SpriteRenderer>())renderer.maskInteraction=SpriteMaskInteraction.VisibleInsideMask;
                 brows[i]=Part(side*.36f,-.5f,.44f,.08f,hair,36);
-                nostrils[i]=Part(side*.055f,.15f,.044f,.035f,"1E1B18",40);
+                Part(side*.055f,.15f,.044f,.044f,"1E1B18",40);
                 if(who=="tome"||who=="gen") Part(side*.24f,.36f,.035f,.31f,"B59A83",38).transform.localRotation=Quaternion.Euler(0,0,side*16);
             }
             if(who=="mirror")mirrorFrame=stage.Art("MIRROR_FRAME",0,.23f*r,4.48f*r,5.2f*r,order,head);
@@ -90,7 +90,7 @@ namespace KaoDeBabanuki.Face
         {
             float k=1-Mathf.Exp(-18*dt);
             gazeX=Mathf.Lerp(gazeX,f.gazeX,k);gazeY=Mathf.Lerp(gazeY,f.gazeY,k);
-            brow=Mathf.Lerp(brow,f.brow,k);nose=Mathf.Lerp(nose,f.nostril,k);
+            brow=Mathf.Lerp(brow,f.brow,k);
             pivot.localRotation=Quaternion.Euler(0,0,.6f*Mathf.Sin((FxClock.Stepped+phase)*2*Mathf.PI/3.2f));
             blink-=dt;if(blink<-.12f)blink=Random.Range(3f,5f);
             float lid=who=="tome"?.55f:Mathf.Clamp((who=="haru"?.08f:.35f)-brow*.3f,0,.7f);
@@ -104,7 +104,6 @@ namespace KaoDeBabanuki.Face
                 float blush=Mathf.Clamp01(f.blush+(who=="haru"?.45f:0));
                 cheeks[i].gameObject.SetActive(blush>.05f);
                 Size(cheeks[i],.36f*(.45f+.55f*blush),.2f*(.45f+.55f*blush));
-                Size(nostrils[i],.044f+.06f*nose,.0352f+.048f*nose);
             }
             swap.Tick(f.mouth,f.open,dt);
             var sprite=stage.art.Get("CHR_MOUTH_"+swap.Index);
@@ -121,6 +120,8 @@ namespace KaoDeBabanuki.Face
                 streaks[i].gameObject.SetActive(f.sweat>.6f);
             }
         }
+        public Vector3 TutorialSweatPosition=>drops[0].gameObject.activeSelf?drops[0].transform.position:
+            head.TransformPoint(new Vector3(sx[0]*r,sy[0]*r));
         static Sprite clipSprite;
         public void ClipTo(float x,float y,float width,float height)
         {

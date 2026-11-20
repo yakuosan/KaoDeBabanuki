@@ -68,6 +68,7 @@ namespace KaoDeBabanuki.Core
             atkSign=stage.Art("UI_ATK",960,540,1920,1080,160);
             stage.Art("BUBBLE",1605,245,540,220,160,shadow:Layer.Pu);
             speech=stage.Label("",1635,248,410,145,34,162,"1E1B18",1);
+            speech.enableAutoSizing=true;speech.fontSizeMin=25;speech.fontSizeMax=34;
             stage.Paper(1630,591,380,62,"1E1B18",160);
             stage.Paper(1452,591,16,62,"E0B232",162);
             stage.Label(profile.name,1630,591,365,64,37,164,"F3E9D2",1);
@@ -100,14 +101,13 @@ namespace KaoDeBabanuki.Core
             DebugKeys();
             if(!playing){OtherScreens();return;}
             float dt=Time.deltaTime;
-            TickFace(dt,defending&&touch==rules.Joker,profile.pressure,defending);
-            BreathEffects();UpdateBroadcast(dt);rival.Pose(rivalFace,dt);
+            TickFace(dt,rules.Joker,defending&&touch==rules.Joker,profile.pressure,defending);
+            HeartbeatEffect();UpdateBroadcast(dt);rival.Pose(rivalFace,dt);
             if(observe){
                 sampler.Tick(dt,touch,sampleDwell,input.Cursor.x,face);
                 if(human&&Confirm)manualPick=CardAt(input.Cursor,true);
             }
             if(laughBar)Gauge(laughBar,brain.Laugh,1440,300);
-            if(nerves.Puha)sound.Play("PUHA");
             heartbeat-=dt;if(face.nervous>.7f&&heartbeat<=0){sound.Play("HEARTBEAT");heartbeat=Mathf.Lerp(.9f,.5f,(face.nervous-.7f)/.3f);}
             if(hand.gameObject.activeSelf){
                 hand.localPosition=new Vector3(input.Cursor.x,-input.Cursor.y);
@@ -190,9 +190,9 @@ namespace KaoDeBabanuki.Core
                 do{
                     yield return null;
                     if(step==1)amount+=Vector2.Distance(last,input.Cursor);
-                    if(step==4)amount=Input.GetKey(KeyCode.Space)?amount+Time.deltaTime:0;
+                    if(step==4)amount=face.Funny&&InputReady?amount+Time.deltaTime:0;
                     last=input.Cursor;
-                }while(!(step==1&&amount>=300||step==2&&face.mouth>.5f||step==3&&InputReady&&(input.PressedExpression==3||face.brow>.5f)||step==4&&amount>=.5f||step==5&&Advance));
+                }while(!(step==1&&amount>=300||step==2&&face.expr>.5f||step==3&&face.nervous>.3f||step==4&&amount>=.3f||step==5&&Advance));
             }
         }
         Transform TutorialFrame(string name,float x,float y,float width,float height)
@@ -206,24 +206,22 @@ namespace KaoDeBabanuki.Core
         }
         IEnumerator TomeTutorial()
         {
-            var noseFrame=TutorialFrame("鼻の説明枠",315,770,100,100);
+            var dropFrame=TutorialFrame("汗の説明枠",500,674,100,100);
             var sweatFrame=TutorialFrame("汗の線の説明枠",SweatLineX,1004,46,86);
             var panel=stage.Group("トメばあちゃん戦の説明",1010,695);
             stage.Paper(0,0,820,132,"F3E9D2",170,parent:panel);
             var text=stage.Label("",0,0,784,126,30,172,parent:panel);
             for(int step=1;step<=2;step++){
                 text.text=data.Say("TUT_TOME_"+step);
-                float held=0;
                 do{
                     yield return null;
                     var tilt=Quaternion.Euler(0,0,1.5f*Mathf.Sin(2*Mathf.PI*Time.time/.4f));
-                    noseFrame.localRotation=sweatFrame.localRotation=tilt;
-                    if(InputReady && Input.GetKey(KeyCode.Space))held+=Time.deltaTime;
-                    else held=0;
-                }while(step==1?!Advance:held<.5f);
+                    dropFrame.position=player.TutorialSweatPosition;
+                    dropFrame.localRotation=sweatFrame.localRotation=tilt;
+                }while(!Advance);
             }
             Destroy(panel.gameObject);
-            Destroy(noseFrame.gameObject);
+            Destroy(dropFrame.gameObject);
             Destroy(sweatFrame.gameObject);
         }
         IEnumerator Defense()
@@ -268,9 +266,8 @@ namespace KaoDeBabanuki.Core
         }
         string Reason(Decision d)
         {
-            bool nose=d.reason==2 && Math.Abs(.6*(sampler.Mean(0,4)-sampler.Mean(1,4)))>=Math.Abs(sampler.Signals()[2])*.5;
-            string id=data.FindReasonId(profile.id,d,nose);
-            if(id==null)return MemoReason(d,nose);
+            string id=data.FindReasonId(profile.id,d);
+            if(id==null)return MemoReason(d);
             return data.Say(id).Replace("{chosen}",Side(d.side)).Replace("{other}",Side(1-d.side));
         }
         static int CardAt(Vector2 cursor,bool defense)

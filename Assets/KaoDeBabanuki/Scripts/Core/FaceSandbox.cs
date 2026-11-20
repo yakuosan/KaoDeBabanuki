@@ -10,9 +10,8 @@ namespace KaoDeBabanuki.Core
         FaceRig player;
         FaceState face;
         NervousSystem nerves;
-        SpriteRenderer heart,air;
+        SpriteRenderer heart;
         const float SweatLineX=100+466*.35f;
-        TMPro.TextMeshProUGUI gasp;
         bool sandbox;
         partial void StartGame()
         {
@@ -26,7 +25,7 @@ namespace KaoDeBabanuki.Core
         void CreateWipe()
         {
             int first=stage.root.childCount;
-            input=new PlayerFaceInput{InvertBrow=save.invertBrow};nerves=new NervousSystem();face=default;
+            input=new PlayerFaceInput{InvertWheel=save.invertWheel};nerves=new NervousSystem();face=default;
             stage.Paper(315,760,570,580,"B5864F",100);
             stage.Paper(315,760,522,532,"5D6B73",102);
             player=new FaceRig(stage,"kaoru",315,760,205,104);player.ClipTo(315,760,522,532);
@@ -40,8 +39,6 @@ namespace KaoDeBabanuki.Core
             stage.Label("♥",80,1015,32,32,26,158,"D2462F");
             stage.Paper(SweatLineX,1015,4,40,"F3E9D2",158);
             stage.Paper(SweatLineX,984,14,18,"9CCBE0",159,Shape.Drop);
-            air=stage.Paper(315,980,510,24,"7E9A5C",156);
-            gasp=stage.Label("",400,880,300,80,50,158,"FBF6EA",2);
             wipeGroup=stage.Group("テレビ",315,760);
             for(int i=stage.root.childCount-2;i>=first;i--)stage.root.GetChild(i).SetParent(wipeGroup,true);
         }
@@ -49,17 +46,16 @@ namespace KaoDeBabanuki.Core
         {
             var cam=Camera.main;
             float aspect=(float)Screen.width/Screen.height;cam.orthographicSize=Mathf.Max(5.4f,9.6f/aspect);
-            if(sandbox)TickFace(Time.deltaTime,Input.GetKey(KeyCode.N),1,true);
+            if(sandbox)TickFace(Time.deltaTime,0,false,1,true);
             GameUpdate();
         }
         partial void GameUpdate();
-        void TickFace(float dt,bool joker,float pressure,bool defense)
+        void TickFace(float dt,int joker,bool fingerOnJoker,float pressure,bool defense)
         {
             input.Tick(dt,ref face);
-            nerves.Tick(dt,joker,Input.GetKey(KeyCode.Space),pressure,defense,ref face);
+            nerves.Tick(dt,NervousSystem.LooksAtJoker(input.Cursor.x,joker),fingerOnJoker,pressure,defense,ref face);
             player.Pose(face,dt);
-            Gauge(heart,face.nervous,100,466);Gauge(air,nerves.Air/3,60,510);
-            air.gameObject.SetActive(nerves.Air<3);gasp.text="";
+            Gauge(heart,face.nervous,100,466);
         }
         static void Gauge(SpriteRenderer bar,float fill,float left,float width)
         {

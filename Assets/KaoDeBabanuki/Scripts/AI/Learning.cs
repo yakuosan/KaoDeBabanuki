@@ -61,7 +61,7 @@ namespace KaoDeBabanuki.Core
         public KaoDeBabanuki.AI.PlayerHabitModel habit=new KaoDeBabanuki.AI.PlayerHabitModel();
         public List<string> titles=new List<string>();
         public List<string> defeated=new List<string>();
-        public bool tutorialCompleted,prologueSeen,endingPending,invertBrow;
+        public bool tutorialCompleted,prologueSeen,endingPending,invertWheel;
         public bool shake=true;
         public bool tomeTutorialCompleted;
         public bool NeedsTomeTutorial(string id)=>id=="tome"&&!tomeTutorialCompleted;

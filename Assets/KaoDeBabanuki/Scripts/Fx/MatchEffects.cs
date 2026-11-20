@@ -9,7 +9,7 @@ namespace KaoDeBabanuki.Core
         partial void EventFx(string id,int side)=>StartCoroutine(Effect(id,side));
         IEnumerator Effect(string id,int side)
         {
-            if(id=="KUI"||id=="BUBBLE"||id=="LEARN"||id=="MIRROR_ENTER"||id=="PUHA"){
+            if(id=="KUI"||id=="BUBBLE"||id=="LEARN"||id=="MIRROR_ENTER"){
                 yield return AdditionalEffect(id);yield break;
             }
             var group=stage.Group(id,0,0);float duration=.8f;

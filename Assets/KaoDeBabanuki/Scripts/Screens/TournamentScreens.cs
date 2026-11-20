@@ -104,7 +104,7 @@ namespace KaoDeBabanuki.Core
             string[] speeds={"おそい","ふつう","はやい","いっしゅん"};
             stage.Label("文字の速さ",650,600,400,80,40,95);
             TagButton(1220,600,speeds[save.textSpeed],()=>{save.textSpeed=(save.textSpeed+1)%4;SaveSettings();});
-            TagButton(620,755,"眉反転　"+(save.invertBrow?"オン":"オフ"),()=>{save.invertBrow=!save.invertBrow;SaveSettings();});
+            TagButton(620,755,"ホイールの向きの反転\n"+(save.invertWheel?"オン":"オフ"),()=>{save.invertWheel=!save.invertWheel;SaveSettings();});
             TagButton(1290,755,"手ぶれ　"+(save.shake?"オン":"オフ"),()=>{save.shake=!save.shake;SaveSettings();});
             TagButton(620,930,"学習リセット",()=>Settings(true));TagButton(1290,930,"タイトルへ",Title);
         }

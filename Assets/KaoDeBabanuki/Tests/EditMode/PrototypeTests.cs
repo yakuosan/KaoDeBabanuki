@@ -45,7 +45,7 @@ namespace KaoDeBabanuki.Tests
             double[] signals={1,0,0,0,0};
             brain.Learn(signals,0,memory);
             brain.Learn(signals,0,memory);
-            string id=brain.Decide(signals).ReasonId(takumi.id,false);
+            string id=brain.Decide(signals).ReasonId(takumi.id);
             Assert.AreEqual("takumi_REASON_MOUTH_POS",id);
             Assert.AreEqual("{other}で口元が緩んでた。だから{chosen}",data.Say(id));
         }
@@ -55,7 +55,7 @@ namespace KaoDeBabanuki.Tests
             var doc=System.IO.File.ReadAllLines("Docs/DIALOGUE.md");
             foreach(string row in doc){
                 var match=System.Text.RegularExpressions.Regex.Match(row,@"^\| (\w+_\w+) \|");
-                if(match.Success)Assert.True(data.Has(match.Groups[1].Value),match.Groups[1].Value);
+                if(match.Success)Assert.AreEqual(!row.Contains("v1.4 で廃止"),data.Has(match.Groups[1].Value),match.Groups[1].Value);
             }
             foreach(var p in data.profiles.Take(3)){
                 foreach(string key in new[]{"HOVER","DECIDE","REASON_GUESS","ATK_IDLE","GOT_SAFE","GOT_JOKER","YOU_SAFE","YOU_JOKER"})
@@ -63,7 +63,7 @@ namespace KaoDeBabanuki.Tests
                 Assert.AreNotEqual(data.Say(p.id+"_HOVER"),data.Say(p.id+"_HOVER"));
             }
         }
-        [Test] public void TomeIgnoresSmileButReadsNose()
+        [Test] public void TomeIgnoresSmileButReadsSweat()
         {
             var rng=new Rng(12);var b=new OpponentBrain(new GameData(rng).profiles[2],rng);
             Assert.AreEqual(.5,b.Decide(new[]{1d,1,0,1,1}).pLeft);

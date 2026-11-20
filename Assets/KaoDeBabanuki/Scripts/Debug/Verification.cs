@@ -61,7 +61,7 @@ namespace KaoDeBabanuki.Core
         {
             latest=d;latestSignals=signals;save.habit.Record(signals,truth);
             var memory=save.Learning(profile.id);if(memory!=null)brain.Learn(signals,truth,memory);save.Store();
-            string chosen=Side(d.side),reason=MemoReason(d,rec.reason.Contains("お鼻"));
+            string chosen=Side(d.side),reason=MemoReason(d);
             rec.memo=$"{rounds.Count}回目：{reason} → {chosen}を引いた（{(rec.joker?"外れ":"当たり")}）";
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             try{
@@ -79,14 +79,13 @@ namespace KaoDeBabanuki.Core
             }catch(IOException e){Debug.LogError(e.Message);}
 #endif
         }
-        static string MemoReason(Decision d,bool nose)
+        static string MemoReason(Decision d)
         {
             string chosen=Side(d.side),other=Side(1-d.side);
             string side=d.sign>0?other:chosen;
             string[] positive={"で笑った","で眉が跳ねた","で汗","でよく動いた","を見ていた"};
             string[] negative={"で笑った","で眉が跳ねた","で汗","でわざと動いた","をわざと見ていた"};
             string reason=d.reason<0?"勘":side+(d.sign>0?positive:negative)[d.reason];
-            if(nose)reason=other+"で鼻がふくらんだ";
             return reason;
         }
         void FinishLog(bool win)
@@ -122,7 +121,7 @@ namespace KaoDeBabanuki.Core
         {
             if(!debug)return;
             var b=new StringBuilder().AppendLine($"F2 配り {(forced<0?"乱数":Side(forced))}　F3 人間 {human}　F4 ×{Time.timeScale}　F5 学習リセット");
-            b.AppendLine($"口 {face.mouth:F2}  眉 {face.brow:F2}  目 {face.gazeX:F2}/{face.gazeY:F2}  息 {face.breath}  鼻 {face.nostril:F2}");
+            b.AppendLine($"口 {face.mouth:F2}  眉 {face.brow:F2}  目 {face.gazeX:F2}/{face.gazeY:F2}  表情 {face.expr:F2}  汗 {face.sweat:F2}");
             b.AppendLine($"ドキドキ {face.nervous:F2}　汗 {face.sweat:F2}　赤面 {face.blush:F2}");
             if(sampler!=null&&brain!=null){
                 var signals=playing&&observe?sampler.Signals():latestSignals??sampler.Signals();

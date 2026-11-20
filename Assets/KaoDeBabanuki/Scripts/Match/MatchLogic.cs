@@ -31,7 +31,7 @@ namespace KaoDeBabanuki.Face
 {
     public sealed class FeatureSampler
     {
-        public readonly double[,] sums=new double[2,5];
+        public readonly double[,] sums=new double[2,4];
         readonly int[] count=new int[2];
         FaceState previous;bool started;int frames;double gaze;
         double mouthTotal,browTotal,mouthSquares,browSquares,changeTotal;
@@ -48,7 +48,7 @@ namespace KaoDeBabanuki.Face
             if(record&&side>=0&&dt>0)
             {
                 count[side]++;sums[side,0]+=f.mouth;sums[side,1]+=f.brow;
-                sums[side,2]+=.5*f.sweat+.5*f.blush+.6*f.nostril;sums[side,3]+=speed;sums[side,4]+=f.nostril;
+                sums[side,2]+=.5*f.sweat+.5*f.blush;sums[side,3]+=speed;
             }
             previous=f;started=true;
         }
@@ -76,7 +76,7 @@ namespace KaoDeBabanuki.AI
         public string ReadingTag()
         {
             if(id=="mirror")return "見ている：あなたの癖";
-            string[] names={"口","眉","汗と鼻","顔の動き","目線"};
+            string[] names={"口","眉","汗","顔の動き","目線"};
             var features=Enumerable.Range(0,names.Length)
                 .Where(i=>weights[i]>=.3f).OrderByDescending(i=>weights[i]).Select(i=>names[i]).ToArray();
             return "見ている："+(features.Length==names.Length?"ぜんぶ":string.Join("・",features));
@@ -86,13 +86,12 @@ namespace KaoDeBabanuki.AI
     public sealed class Decision
     {
         internal static readonly string[] Features={"MOUTH","BROW","PHYS","CHANGE","GAZE"};
-        public string ReasonId(string opponentId,bool nose)
+        public string ReasonId(string opponentId)
         {
             string prefix=opponentId+"_REASON_";
             if(reason<0)return prefix+"GUESS";
             if(opponentId=="mirror")return prefix+"ANY";
-            string id=prefix+Features[reason]+(sign>0?"_POS":"_NEG");
-            return nose && reason==2?id+"_NOSE":id;
+            return prefix+Features[reason]+(sign>0?"_POS":"_NEG");
         }
 
         public double evidence,pLeft,pRight;

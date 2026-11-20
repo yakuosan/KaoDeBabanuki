@@ -51,14 +51,14 @@ namespace KaoDeBabanuki.Tests
                     Assert.AreEqual("Match",t.GetField("screen",Private).GetValue(root).ToString());
                     Assert.AreEqual(i,t.GetField("round",Private).GetValue(root));
                     root.StopAllCoroutines();
-                    var sampler=new FeatureSampler();sampler.Tick(.1f,0,true,1200,new FaceState{mouth=.8f,nostril=1});
+                    var sampler=new FeatureSampler();sampler.Tick(.1f,0,true,1200,new FaceState{mouth=.8f,sweat=1,blush=.2f});
                     t.GetField("sampler",Private).SetValue(root,sampler);
                     var brain=(OpponentBrain)t.GetField("brain",Private).GetValue(root);
                     var rules=(MatchRules)t.GetField("rules",Private).GetValue(root);
                     var signals=sampler.Signals();var d=brain.Decide(signals);int joker=rules.Joker;d.side=joker;
                     var recType=t.GetNestedType("RoundRecord",BindingFlags.NonPublic);
                     var record=Activator.CreateInstance(recType);
-                    recType.GetField("face").SetValue(record,new FaceState{mouth=.8f,nostril=1});
+                    recType.GetField("face").SetValue(record,new FaceState{mouth=.8f,sweat=1,blush=.2f});
                     recType.GetField("reason").SetValue(record,"勘");recType.GetField("joker").SetValue(record,true);recType.GetField("decision").SetValue(record,d);
                     ((IList)t.GetField("rounds",Private).GetValue(root)).Add(record);
                     rules.Draw(joker,0);

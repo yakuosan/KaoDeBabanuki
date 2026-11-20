@@ -47,7 +47,7 @@ namespace KaoDeBabanuki.Core
                 stage.Paper(-108,-4,8,12,"A99F90",298,Shape.Ellipse,root);
                 stage.Paper(-108,6,21,16,"61594F",299,Shape.Rect,root);
             }
-            stage.Label(label,6,0,305,90,37,298,"1E1B18",1,root);
+            stage.Label(label,6,0,305,90,label.Contains("\n")?28:37,298,"1E1B18",1,root);
             tags.Add(new Tag{root=root,paper=paper,hit=new Rect(x-160,y-46,320,92),action=action,
                 shadowOrigin=paper.transform.GetChild(0).localPosition});
         }
@@ -55,10 +55,10 @@ namespace KaoDeBabanuki.Core
         {
             ClearScreen();sound.Music("BGM_TITLE");screen=ScreenId.Title;BaseScene(false,true,true);
             stage.Art("UI_LOGO_TITLE",960,280,1920,560,94);
-            titleFace=new FaceRig(stage,"kaoru",960,685,140,12);input=new PlayerFaceInput{InvertBrow=save.invertBrow};face=default;
+            titleFace=new FaceRig(stage,"kaoru",960,685,140,12);input=new PlayerFaceInput{InvertWheel=save.invertWheel};face=default;
             TagButton(415,925,data.Say("MENU_STORY"),EnterTournament);
             TagButton(795,925,data.Say("MENU_FREE"),()=>Board(true));TagButton(1175,925,data.Say("MENU_DAILY"),save.defeated.Contains("misaki")?(Action)DailyScreen:null);TagButton(1555,925,data.Say("MENU_SETTINGS"),()=>Settings(false));
-            stage.Paper(1470,1050,840,48,"1E1B18",290);stage.Label("マウス：目線　ホイール：口　1〜4：表情",1470,1050,832,48,25,292,"F3E9D2");
+            stage.Paper(1470,1050,840,48,"1E1B18",290);stage.Label(data.Say("HINT_CONTROLS"),1470,1050,832,48,25,292,"F3E9D2");
         }
         void Dialogue(int index,List<string> ids,Action finished)
         {

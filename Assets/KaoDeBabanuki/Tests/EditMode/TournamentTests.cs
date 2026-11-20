@@ -87,12 +87,8 @@ namespace KaoDeBabanuki.Tests
                     var decision=brain.Decide(signals);
                     Assert.AreEqual(feature,decision.reason);
                     Assert.AreEqual(sign,decision.sign);
-                    string baseId=decision.ReasonId(opponent,false);
-                    Assert.AreEqual(baseId,data.FindReasonId(opponent,decision,false));
-                    if(feature==2){
-                        string expected=opponent=="tome"?baseId+"_NOSE":baseId;
-                        Assert.AreEqual(expected,data.FindReasonId(opponent,decision,true));
-                    }
+                    string baseId=decision.ReasonId(opponent);
+                    Assert.AreEqual(baseId,data.FindReasonId(opponent,decision));
                 }
                 Check(profile.signs[feature]);
                 if(Array.IndexOf(profile.learn,feature)<0)continue;
@@ -109,42 +105,13 @@ namespace KaoDeBabanuki.Tests
             var signals=new[]{1d,0,0,0,0};
             var memory=new Memory();
             for(int i=0;i<gen.threshold;i++)brain.Learn(signals,0,memory);
-            var id=data.FindReasonId(gen.id,brain.Decide(signals),false);
+            var id=data.FindReasonId(gen.id,brain.Decide(signals));
             Assert.AreEqual("gen_REASON_MOUTH_POS",id);
             Assert.AreEqual("{other}で口元が緩んだ。だから{chosen}だ",data.Say(id));
         }
-        [TestCase(1,.9f,.2f)][TestCase(2,-.9f,-.4f)]
-        [TestCase(3,0f,.9f)][TestCase(4,1f,1f)]
-        public void ExpressionEasesToPoseAndTogglesToNeutral(int key,float mouth,float brow)
-        {
-            var control=new ExpressionControl();
-            var face=new FaceState();
-            control.Tick(.075f,key,0,0,0,ref face);
-            Assert.AreEqual(mouth*.75f,face.mouth,.0001f);
-            Assert.AreEqual(brow*.75f,face.brow,.0001f);
-            control.Tick(.075f,0,0,0,0,ref face);
-            Assert.AreEqual(mouth,face.mouth);
-            Assert.AreEqual(brow,face.brow);
-            control.Tick(.15f,key,0,0,0,ref face);
-            Assert.AreEqual(0,face.mouth);
-            Assert.AreEqual(0,face.brow);
-        }
-        [TestCase(1,0,0)][TestCase(0,1,0)][TestCase(0,0,-1)]
-        public void ManualAdjustmentClearsSelectedExpression(int mouth,int brow,int wheel)
-        {
-            var control=new ExpressionControl();
-            var face=new FaceState();
-            control.Tick(.075f,1,0,0,0,ref face);
-            control.Tick(.08f,0,mouth,brow,wheel,ref face);
-            Assert.AreEqual(.675f+mouth*.128f+wheel*.12f,face.mouth,.0001f);
-            Assert.AreEqual(.15f+brow*.128f,face.brow,.0001f);
-            control.Tick(.15f,1,0,0,0,ref face);
-            Assert.AreEqual(.9f,face.mouth);
-            Assert.AreEqual(.2f,face.brow);
-        }
         [TestCase("haru","口・眉","口・目線・眉")]
         [TestCase("takumi","目線・口","目線・口")]
-        [TestCase("tome","汗と鼻","汗と鼻・目線")]
+        [TestCase("tome","汗","汗・目線")]
         [TestCase("misaki","顔の動き","顔の動き・目線")]
         [TestCase("gen","ぜんぶ","ぜんぶ")]
         [TestCase("mirror","あなたの癖",null)]

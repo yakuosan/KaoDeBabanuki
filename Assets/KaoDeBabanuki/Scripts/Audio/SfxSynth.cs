@@ -34,7 +34,7 @@ namespace KaoDeBabanuki.Audio
                 case "CURSOR":length=.04f;break;case "CLICK":length=.06f;break;case "FINGER_MOVE":length=.08f;break;
                 case "TENSION":length=.8f;break;case "DRAW":length=.15f;break;case "PAIR":length=.24f;break;
                 case "KACHI":length=.045f;break;case "SHUTTER":length=.045f;break;case "STAMP":length=.12f;break;
-                case "PUHA":length=.2f;break;default:length=.4f;break;
+                default:length=.4f;break;
             }
             const int rate=44100;var samples=new float[Mathf.RoundToInt(length*rate)];
             var rng=new System.Random(75);float phase=0,low=0;
@@ -45,7 +45,6 @@ namespace KaoDeBabanuki.Audio
                 switch(id){
                     case "FINGER_MOVE": samples[i]=a*low;continue;
                     case "DRAW": samples[i]=a*Mathf.Lerp(noise,low,u);continue;
-                    case "PUHA": samples[i]=(noise-low)*Mathf.Sin(t*5027)*a;continue;
                     case "KACHI": samples[i]=(t<.005f||t>.04f)?noise:0;continue;
                     case "SHUTTER": samples[i]=(t<.02f||t>.035f)?noise:0;continue;
                     case "HEARTBEAT":f=60;a=Mathf.Exp(-28*(t<.16f?t:t-.16f));break;
