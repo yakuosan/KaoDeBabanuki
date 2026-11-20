@@ -57,6 +57,7 @@ namespace KaoDeBabanuki.Tests
                     Assert.AreEqual(i+1,saved.defeated.Count);
                     var rows=File.ReadAllLines(path);Assert.AreEqual(i+2,rows.Length);StringAssert.EndsWith(",勝ち",rows[i+1]);
                 }
+                CollectionAssert.AreEquivalent(new[]{"haru","takumi","tome"},SaveData.Load().defeated);
             }finally{
                 if(oldSave==null)PlayerPrefs.DeleteKey(saveKey);else PlayerPrefs.SetString(saveKey,oldSave);
                 PlayerPrefs.Save();

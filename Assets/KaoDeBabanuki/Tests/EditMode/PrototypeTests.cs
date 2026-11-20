@@ -30,10 +30,25 @@ namespace KaoDeBabanuki.Tests
         [TestCase(false,false,0,0,2,"汗は正直")]
         [TestCase(false,false,0,0,4,"目は口ほどにものを言う")]
         [TestCase(false,false,0,0,0,"顔に全部書いてある")]
+        [TestCase(false,false,0,0,1,"眉が跳ねた顔")]
         [TestCase(false,false,0,0,3,"動きすぎた顔")]
         [TestCase(false,false,0,0,-1,"運が悪かった顔")]
         public void TitleOrder(bool win,bool laughed,int given,int taken,int reason,string expected)
             =>Assert.AreEqual(expected,Titles.For(win,laughed,given,taken,reason));
+        [Test] public void TakumiSelectsPositiveMouthDialogueAfterLearning()
+        {
+            var rng=new Rng(5);
+            var data=new GameData(rng);
+            var takumi=data.profiles.Single(p=>p.id=="takumi");
+            var brain=new OpponentBrain(takumi,rng);
+            var memory=new Memory();
+            double[] signals={1,0,0,0,0};
+            brain.Learn(signals,0,memory);
+            brain.Learn(signals,0,memory);
+            string id=brain.Decide(signals).ReasonId(takumi.id,false);
+            Assert.AreEqual("takumi_REASON_MOUTH_POS",id);
+            Assert.AreEqual("{other}で口元が緩んでた。だから{chosen}",data.Say(id));
+        }
         [Test] public void EveryAuthoredLineHasAResource()
         {
             var data=new GameData(new Rng(5));

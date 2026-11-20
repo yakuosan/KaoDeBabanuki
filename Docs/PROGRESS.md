@@ -35,3 +35,10 @@
 - ChromeのローカルWebGLで日本語表示、チュートリアル、3人の守り・攻め・結果画面、トメ戦の「次へ」からのタイトル復帰を確認。進行確認には F2 の配り固定と F3 の人間モードを使用。
 - 検証用のキーは F1 が特徴量・判断の表示、F2 が次の配りの左／右／ランダム切替、F3 が人間モード、F4 が時間倍率、F5 が現在の相手の学習リセット。macOSでは Application.persistentDataPath の playlog.csv に守り1回につき1行を保存し、試合終了時に勝敗を記入。
 - 仕様の仮解釈3件は CHANGES.md に記載。参加者5人での勝率・読みやすさ、途中視聴での理解度は未計測。ここで実装を止め、CODEX_HANDOFF.md 6章のプレイ検証を待つ。
+
+### M3 追補
+
+- Q-001．タクミが口の信念を正方向に反転した後は、吹き出しに takumi_REASON_MOUTH_POS「{other}で口元が緩んでた。だから{chosen}」を表示する。手帳には「{other}で笑った」と記録する。
+- Q-002．最後の根拠が brow の敗戦には「眉が跳ねた顔」を付与する。
+- Q-003．トメ戦勝利後、大会進行が先頭に戻った状態で保存データを読み直し、haru・takumi・tome の撃破記録がすべて残ることを確認した。3件の SPEC-QUESTION コメントを削除した。
+- Unity 2022.3.62f3 の batchmode で EditMode テスト29件成功、失敗0件（Logs/M3-addendum.xml）。タクミの学習後の台詞ID・本文と brow 敗戦の称号をテストに追加した。macOSビルド成功（Logs/M3-addendum-mac.log、Builds/macOS/KaoDeBabanuki.app）。

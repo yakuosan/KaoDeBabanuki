@@ -596,6 +596,13 @@
       ]
     },
     {
+      "id": "takumi_REASON_MOUTH_POS",
+      "speaker": "takumi",
+      "lines": [
+        "{other}で口元が緩んでた。だから{chosen}"
+      ]
+    },
+    {
       "id": "takumi_REASON_MOUTH_NEG",
       "speaker": "takumi",
       "lines": [

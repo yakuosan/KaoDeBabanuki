@@ -112,7 +112,6 @@ namespace KaoDeBabanuki.Core
             string title=Titles.For(win,brain.Laughed,rules.Given,rules.Taken,rounds[rounds.Count-1].decision.reason);
             if(!save.titles.Contains(title))save.titles.Add(title);
             if(win&&!save.defeated.Contains(profile.id))save.defeated.Add(profile.id);
-            // SPEC-QUESTION: The three-match prototype loops to the title after Tome.
 
             if(win)save.stage=round==2?0:Math.Max(save.stage,round+1);
             save.Store();

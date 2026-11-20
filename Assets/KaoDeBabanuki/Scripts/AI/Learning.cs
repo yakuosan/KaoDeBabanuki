@@ -59,8 +59,7 @@ namespace KaoDeBabanuki.Match
                 if(given==1&&taken==0)return "一発勝負の顔";
                 return "ポーカーフェイス見習い";
             }
-            // SPEC-QUESTION: A loss to brow has no title. Use the general facial-expression title.
-            switch(reason){case 0:case 1:return "顔に全部書いてある";case 2:return "汗は正直";
+            switch(reason){case 0:return "顔に全部書いてある";case 1:return "眉が跳ねた顔";case 2:return "汗は正直";
                 case 3:return "動きすぎた顔";case 4:return "目は口ほどにものを言う";default:return "運が悪かった顔";}
         }
     }

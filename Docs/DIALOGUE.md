@@ -164,6 +164,7 @@
 | takumi_DECIDE | 「……これだ」 |
 | takumi_REASON_GAZE_POS | 目がずっと{other}を見てた。だから{chosen} |
 | takumi_REASON_GAZE_NEG | わざと{chosen}を見てるな？ その手には乗らない……いや、乗る |
+| takumi_REASON_MOUTH_POS | {other}で口元が緩んでた。だから{chosen} |
 | takumi_REASON_MOUTH_NEG | {chosen}で口元が緩んでた |
 | takumi_REASON_GUESS | データ不足だ。勘でいく |
 | takumi_GOT_JOKER | ……しまった。目に騙された |

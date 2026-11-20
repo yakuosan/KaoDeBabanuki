@@ -31,7 +31,6 @@ namespace KaoDeBabanuki.Core
         bool playing,defending,observe,human,tutorialDone;
         float heartbeat;
         readonly List<RoundRecord> rounds=new List<RoundRecord>();
-        static readonly string[] Features={"MOUTH","BROW","PHYS","CHANGE","GAZE"};
         sealed class RoundRecord { public FaceState face;public string reason,memo;public Decision decision;public bool joker,laugh; }
         void Boot(){data=new GameData(rng);sound=new SfxSynth(gameObject);save=SaveData.Load();tutorialDone=save.tutorialCompleted;screenFx=Camera.main.gameObject.AddComponent<StageLight>();Title();}
         int Deal()=>forced<0?rng.Next(0,2):forced;
@@ -212,14 +211,8 @@ namespace KaoDeBabanuki.Core
         }
         string Reason(Decision d)
         {
-            string key="GUESS";
-            if(d.reason>=0){
-                key=Features[d.reason]+(d.sign>0?"_POS":"_NEG");
-                if(d.reason==2&&Math.Abs(.6*(sampler.Mean(0,4)-sampler.Mean(1,4)))>=Math.Abs(sampler.Signals()[2])*.5)key+="_NOSE";
-            }
-            string id=profile.id+"_REASON_"+key;
-            // SPEC-QUESTION: Takumi's learned positive mouth sign has no dialogue row.
-            if(!data.Has(id))return Side(1-d.side)+"で笑った";
+            bool nose=d.reason==2 && Math.Abs(.6*(sampler.Mean(0,4)-sampler.Mean(1,4)))>=Math.Abs(sampler.Signals()[2])*.5;
+            string id=d.ReasonId(profile.id,nose);
             return data.Say(id).Replace("{chosen}",Side(d.side)).Replace("{other}",Side(1-d.side));
         }
         static int CardAt(Vector2 cursor,bool defense)

@@ -30,7 +30,7 @@ namespace KaoDeBabanuki.Core
         {
             if(round!=1||save.takumi.pending.Count==0)return;
             var lines=new List<string>();
-            foreach(int k in save.takumi.pending)lines.Add(data.Say("takumi_LEARN_"+Features[k]));
+            foreach(int k in save.takumi.pending)lines.Add(data.Say("takumi_LEARN_"+Decision.Features[k]));
             speech.text=string.Join("\n",lines);save.takumi.pending.Clear();save.Store();
         }
         partial void AttackTell(float dt,float elapsed,bool joker)
@@ -113,7 +113,7 @@ namespace KaoDeBabanuki.Core
                 for(int i=0;i<5;i++){
                     double c=!observe&&latest!=null?latest.contributions[i]:profile.weights[i]*brain.signs[i]*signals[i];e+=c;
                     string pair=i==4?$"G={sampler.G:F2}":$"L/R={sampler.Mean(0,i):F2}/{sampler.Mean(1,i):F2}";
-                    b.AppendLine($"{Features[i]}  {pair}  寄与 {c:F2}  s={brain.signs[i]}  miss={brain.miss[i]}");
+                    b.AppendLine($"{Decision.Features[i]}  {pair}  寄与 {c:F2}  s={brain.signs[i]}  miss={brain.miss[i]}");
                 }
                 b.AppendLine($"E={e:F3}  pLeftJoker={1/(1+Math.Exp(-6*e)):F3}");
             }

@@ -60,6 +60,15 @@ namespace KaoDeBabanuki.AI
     }
     public sealed class Decision
     {
+        internal static readonly string[] Features={"MOUTH","BROW","PHYS","CHANGE","GAZE"};
+        public string ReasonId(string opponentId,bool nose)
+        {
+            string prefix=opponentId+"_REASON_";
+            if(reason<0)return prefix+"GUESS";
+            string id=prefix+Features[reason]+(sign>0?"_POS":"_NEG");
+            return nose && reason==2?id+"_NOSE":id;
+        }
+
         public double evidence,pLeft,pRight;
         public double[] contributions=new double[5];
         public int reason=-1,side,sign;
