@@ -27,6 +27,7 @@ namespace KaoDeBabanuki.Core
                     Require(p.id+"_"+key);
             }
             foreach(string key in "TUT_1 TUT_2 TUT_3 TUT_4 TUT_5 MENU_STORY MENU_FREE MENU_DAILY MENU_SETTINGS BTN_NEXT BTN_RETRY BTN_SAVE BTN_POST HINT_ATTACK HINT_CONTROLS RES_PHOTO_HEADER takumi_LEARN_GAZE takumi_LEARN_MOUTH haru_REASON_MOUTH_NEG haru_REASON_BROW_POS takumi_REASON_GAZE_NEG takumi_REASON_GAZE_POS takumi_REASON_MOUTH_POS takumi_REASON_MOUTH_NEG tome_REASON_PHYS_POS tome_REASON_PHYS_POS_NOSE".Split(' '))Require(key);
+            foreach(string key in "gen_REASON_GAZE_NEG gen_REASON_MOUTH_POS gen_REASON_BROW_NEG gen_REASON_PHYS_NEG gen_REASON_CHANGE_NEG haru_REASON_GAZE_POS tome_REASON_GAZE_POS misaki_REASON_GAZE_POS".Split(' '))Require(key);
             foreach(string key in "gen_POKER gen_LEARN_ANY misaki_LEARN_CHANGE mirror_LAUGH_REPLY mirror_LEARN_ANY mirror_REASON_ANY BOARD_TITLE DAILY_TWIST_GAZE DAILY_TWIST_STRICT DAILY_TWIST_LAUGH SHARE_TEXT PRO_01 END_07".Split(' '))Require(key);
             foreach(string key in "DEF_START ATK_START NERVOUS FUNNY BREATH PUHA DECIDE GOT_JOKER GOT_SAFE YOU_JOKER YOU_SAFE".Split(' '))Require("ANA_"+key);
             for(int i=0;i<profiles.Length;i++){
@@ -36,6 +37,15 @@ namespace KaoDeBabanuki.Core
             }
         }
         public bool Has(string id)=>lines.ContainsKey(id);
+        public string FindReasonId(string opponentId,Decision decision,bool nose)
+        {
+            if(nose){
+                string noseId=decision.ReasonId(opponentId,true);
+                if(Has(noseId))return noseId;
+            }
+            string id=decision.ReasonId(opponentId,false);
+            return Has(id)?id:null;
+        }
         public string Speaker(string id)=>lines[id].speaker;
         public string Say(string id)
         {

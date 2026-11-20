@@ -148,6 +148,7 @@
 | haru_DECIDE | 「こっち！」 |
 | haru_REASON_MOUTH_NEG | {chosen}のほうが にこにこしてた！ |
 | haru_REASON_BROW_POS | {other}で びっくりしてたもん！ |
+| haru_REASON_GAZE_POS | {other}ばっかり みてたもん！ |
 | haru_REASON_GUESS | わかんないから こっち！ |
 | haru_GOT_JOKER | えっ、おばけ！？ やだー！ |
 | haru_GOT_SAFE | そろったー！ ハルの かち！ |
@@ -184,6 +185,7 @@
 | tome_DECIDE | 「これにしようかねぇ」 |
 | tome_REASON_PHYS_POS | {other}で汗をかいてたねぇ |
 | tome_REASON_PHYS_POS_NOSE | {other}で、お鼻がふくらんでたよ |
+| tome_REASON_GAZE_POS | {other}ばかり見てたねぇ |
 | tome_REASON_GUESS | 今日は汗が読めないねぇ。えいっ |
 | tome_GOT_JOKER | おや、まあ。ばあちゃんの目も曇ったかねぇ |
 | tome_GOT_SAFE | はい、上がり。汗は正直だねぇ |
@@ -202,6 +204,7 @@
 | misaki_REASON_CHANGE_POS | {other}で顔がよく動きました。だから{chosen} |
 | misaki_REASON_CHANGE_NEG | {chosen}で、わざと動いていましたね。逆に怪しくない |
 | misaki_REASON_BROW_POS | {other}で眉が上がりました |
+| misaki_REASON_GAZE_POS | 視線が{other}に偏っていました。だから{chosen} |
 | misaki_REASON_GUESS | 差が出ませんでした。……ランダムで |
 | misaki_GOT_JOKER | データが……間違っていた？ |
 | misaki_GOT_SAFE | 予測どおりです。 |
@@ -218,10 +221,15 @@
 | gen_HOVER | 「ふむ……」/「事件の匂いだ」/「その眉……怪しいな」/「目撃者は君の顔だ」 |
 | gen_DECIDE | 「犯人は……こいつだ！」 |
 | gen_REASON_GAZE_POS | 目線が{other}に引っ張られていたぞ |
+| gen_REASON_GAZE_NEG | わざと{chosen}を見ていたな。その手は古い |
 | gen_REASON_MOUTH_NEG | {chosen}で口元が緩んだな |
+| gen_REASON_MOUTH_POS | {other}で口元が緩んだ。だから{chosen}だ |
 | gen_REASON_BROW_POS | {other}で眉が跳ねた |
+| gen_REASON_BROW_NEG | {chosen}で眉を跳ねさせたな。わざとらしい |
 | gen_REASON_PHYS_POS | {other}で汗。物証だ |
+| gen_REASON_PHYS_NEG | {chosen}の汗は芝居だ。ワシは騙されん |
 | gen_REASON_CHANGE_POS | {other}で顔が揺れた |
+| gen_REASON_CHANGE_NEG | {chosen}でわざと顔を揺らしたな |
 | gen_REASON_GUESS | 証拠不十分。勘でいく |
 | gen_POKER | ずっと同じ顔……怪しいな。汗を見せてもらおう |
 | gen_GOT_JOKER | ……ワシとしたことが |

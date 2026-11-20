@@ -54,3 +54,10 @@
 - macOSビルド成功（Logs/M4-mac.log、Builds/macOS/KaoDeBabanuki.app）。WebGLビルド成功（Logs/M4-web.log、Builds/WebGL/）。
 - ChromeのローカルWebGLで新規データからプロローグ・大会表・全6人の守りと攻め・結果・勝利後会話・エンディング・タイトル復帰を通した。画面進行の再現には F2 の配り固定と F3 の人間モードを使用。AIの判断はEditModeテストで別途確認した。
 - 仕様の仮解釈は CHANGES.md の Q-004〜Q-006 に記録。
+
+### M4 追補
+
+- Q-004・Q-006 の回答に従い、本日の相手は鏡を除く5人から選び、旧セーブの守り回数は特徴ごとの観測回数の最大値から引き継ぐ。両箇所の仕様質問コメントを削除した。
+- Q-005 の8行を DIALOGUE.md の原文どおりに取り込み、GameData の必須台詞IDに追加した。吹き出しでは鼻息専用の台詞を優先し、専用台詞がなければ通常の根拠台詞、それもなければ手帳の短文を使う。
+- Unity 2022.3.62f3 の batchmode で EditMode テスト45件成功、失敗・スキップ0件（Logs/M4-addendum.xml）。追加7件で、6人それぞれの到達可能な特徴・符号（日替わりの目線と学習反転を含む）、鼻息の台詞選択、ゲンさんの口の反転後の台詞IDと本文を確認した。
+- 同じ Unity の batchmode で macOS ビルド成功（Logs/M4-addendum-mac.log、Builds/macOS/KaoDeBabanuki.app）、WebGL ビルド成功（Logs/M4-addendum-web.log、Builds/WebGL/）。

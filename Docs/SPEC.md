@@ -1,9 +1,10 @@
-# カオでババぬき　ゲーム仕様書 v1.2.1
+# カオでババぬき　ゲーム仕様書 v1.2.2
 
 - 作成：2026-11-19
 - v1.1（2026-11-19）：見た目を大人寄りに変更。旧モックは mockups/v1_kids/
 - v1.2（2026-11-20）：絵のタッチを「切り絵の紙人形劇」に変更（7章と9章を全面改訂、1-4・6章・8章・12章を更新）。v1.1のモックは mockups/v2_gekijo/
 - v1.2.1（2026-11-20）：5-5 に brow の負け称号を追加（CHANGES Q-002）
+- v1.2.2（2026-11-20）：5-4 の対象を「mirrorを除く5人」に明記（CHANGES Q-004）
 - 対象エンジン：Unity 2022.3.62f3（Built-in Render Pipeline、2D表示）
 - 配布先：PC（Mac / Windows）とWebGL（unityroom）
 - 関連文書：
@@ -241,7 +242,7 @@ c は L（左）か R（右）です。
 文言は DIALOGUE.md の TUT_1〜TUT_5 です。
 
 ### 5-4．本日の相手
-- 日付をシードにして、6人から1人選びます（mirrorは除く）。
+- 端末の現地日付をシードにして、mirror を除く5人（haru / takumi / tome / misaki / gen）から1人選びます。
 - さらに、その日の「ひねり」を1つ加えます。
   - DAILY_TWIST_GAZE：全員の w_gaze に +0.5
   - DAILY_TWIST_LAUGH：laughWeak を2倍

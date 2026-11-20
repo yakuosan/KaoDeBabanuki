@@ -508,6 +508,13 @@
       ]
     },
     {
+      "id": "haru_REASON_GAZE_POS",
+      "speaker": "haru",
+      "lines": [
+        "{other}ばっかり みてたもん！"
+      ]
+    },
+    {
       "id": "haru_REASON_GUESS",
       "speaker": "haru",
       "lines": [
@@ -712,6 +719,13 @@
       ]
     },
     {
+      "id": "tome_REASON_GAZE_POS",
+      "speaker": "tome",
+      "lines": [
+        "{other}ばかり見てたねぇ"
+      ]
+    },
+    {
       "id": "tome_REASON_GUESS",
       "speaker": "tome",
       "lines": [
@@ -797,6 +811,13 @@
       "speaker": "misaki",
       "lines": [
         "{other}で眉が上がりました"
+      ]
+    },
+    {
+      "id": "misaki_REASON_GAZE_POS",
+      "speaker": "misaki",
+      "lines": [
+        "視線が{other}に偏っていました。だから{chosen}"
       ]
     },
     {
@@ -913,6 +934,41 @@
       "speaker": "gen",
       "lines": [
         "{other}で顔が揺れた"
+      ]
+    },
+    {
+      "id": "gen_REASON_GAZE_NEG",
+      "speaker": "gen",
+      "lines": [
+        "わざと{chosen}を見ていたな。その手は古い"
+      ]
+    },
+    {
+      "id": "gen_REASON_MOUTH_POS",
+      "speaker": "gen",
+      "lines": [
+        "{other}で口元が緩んだ。だから{chosen}だ"
+      ]
+    },
+    {
+      "id": "gen_REASON_BROW_NEG",
+      "speaker": "gen",
+      "lines": [
+        "{chosen}で眉を跳ねさせたな。わざとらしい"
+      ]
+    },
+    {
+      "id": "gen_REASON_PHYS_NEG",
+      "speaker": "gen",
+      "lines": [
+        "{chosen}の汗は芝居だ。ワシは騙されん"
+      ]
+    },
+    {
+      "id": "gen_REASON_CHANGE_NEG",
+      "speaker": "gen",
+      "lines": [
+        "{chosen}でわざと顔を揺らしたな"
       ]
     },
     {

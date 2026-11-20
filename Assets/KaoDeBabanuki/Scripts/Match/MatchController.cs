@@ -227,10 +227,9 @@ namespace KaoDeBabanuki.Core
         }
         string Reason(Decision d)
         {
-            bool nose=profile.id=="tome" && d.reason==2 && Math.Abs(.6*(sampler.Mean(0,4)-sampler.Mean(1,4)))>=Math.Abs(sampler.Signals()[2])*.5;
-            string id=d.ReasonId(profile.id,nose);
-            // SPEC-QUESTION: Q-005. Learned reversals and daily gaze can have no authored voice line.
-            if(!data.Has(id))return MemoReason(d,nose);
+            bool nose=d.reason==2 && Math.Abs(.6*(sampler.Mean(0,4)-sampler.Mean(1,4)))>=Math.Abs(sampler.Signals()[2])*.5;
+            string id=data.FindReasonId(profile.id,d,nose);
+            if(id==null)return MemoReason(d,nose);
             return data.Say(id).Replace("{chosen}",Side(d.side)).Replace("{other}",Side(1-d.side));
         }
         static int CardAt(Vector2 cursor,bool defense)

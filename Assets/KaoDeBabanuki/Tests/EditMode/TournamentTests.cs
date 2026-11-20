@@ -58,6 +58,61 @@ namespace KaoDeBabanuki.Tests
             Assert.AreEqual(-before,brain.signs[feature]);Assert.Contains(feature,memory.pending);
             var replay=new OpponentBrain(roster[opponent],new Rng(9));replay.Load(memory);Assert.AreEqual(-before,replay.signs[feature]);
         }
+        [TestCase("haru")][TestCase("takumi")][TestCase("tome")]
+        [TestCase("misaki")][TestCase("gen")][TestCase("mirror")]
+        public void ReachableReasonsHaveSpokenLines(string opponent)
+        {
+            var data=new GameData(new Rng(7));
+            int index=Array.FindIndex(roster,p=>p.id==opponent);
+            var profile=roster[index].ForMatch(new PlayerHabitModel());
+            if(opponent!="mirror"){
+                // Gaze is the only daily twist that enables another feature.
+                var date=new DateTime(2026,1,1);
+                DailyOpponent daily=null;
+                for(int day=0;day<365;day++){
+                    daily=new DailyOpponent(date.AddDays(day),roster);
+                    if(daily.index==index && daily.twist==Twist.Gaze)break;
+                }
+                Assert.AreEqual(index,daily.index);
+                Assert.AreEqual(Twist.Gaze,daily.twist);
+                daily.Apply(profile);
+            }
+            for(int feature=0;feature<profile.weights.Length;feature++){
+                if(profile.weights[feature]==0)continue;
+                var brain=new OpponentBrain(profile,new Rng(8));
+                var signals=new double[profile.weights.Length];
+                signals[feature]=-profile.signs[feature];
+                void Check(int sign)
+                {
+                    var decision=brain.Decide(signals);
+                    Assert.AreEqual(feature,decision.reason);
+                    Assert.AreEqual(sign,decision.sign);
+                    string baseId=decision.ReasonId(opponent,false);
+                    Assert.AreEqual(baseId,data.FindReasonId(opponent,decision,false));
+                    if(feature==2){
+                        string expected=opponent=="tome"?baseId+"_NOSE":baseId;
+                        Assert.AreEqual(expected,data.FindReasonId(opponent,decision,true));
+                    }
+                }
+                Check(profile.signs[feature]);
+                if(Array.IndexOf(profile.learn,feature)<0)continue;
+                var memory=new Memory();
+                for(int i=0;i<profile.threshold;i++)brain.Learn(signals,0,memory);
+                Check(-profile.signs[feature]);
+            }
+        }
+        [Test] public void GenUsesPositiveMouthLineAfterLearning()
+        {
+            var data=new GameData(new Rng(9));
+            var gen=Array.Find(roster,p=>p.id=="gen");
+            var brain=new OpponentBrain(gen,new Rng(10));
+            var signals=new[]{1d,0,0,0,0};
+            var memory=new Memory();
+            for(int i=0;i<gen.threshold;i++)brain.Learn(signals,0,memory);
+            var id=data.FindReasonId(gen.id,brain.Decide(signals),false);
+            Assert.AreEqual("gen_REASON_MOUTH_POS",id);
+            Assert.AreEqual("{other}で口元が緩んだ。だから{chosen}だ",data.Say(id));
+        }
         [Test] public void ShareIntentEncodesTheAuthoredResultText()
         {
             string url=GameRoot.ShareUrl(new GameData(new Rng(8)).Say("SHARE_TEXT"),"ゲンさん",3,"何度もだました顔");

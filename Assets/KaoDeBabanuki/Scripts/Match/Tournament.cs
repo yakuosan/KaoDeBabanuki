@@ -26,7 +26,6 @@ namespace KaoDeBabanuki.Match
         public readonly Twist twist;
         public DailyOpponent(DateTime date,OpponentProfile[] roster)
         {
-            // SPEC-QUESTION: Q-004. Excluding mirror leaves five eligible opponents.
             var candidates=new List<int>();
             for(int i=0;i<roster.Length;i++)if(roster[i].id!="mirror")candidates.Add(i);
             var draw=new Rng(date.Year*10000+date.Month*100+date.Day);

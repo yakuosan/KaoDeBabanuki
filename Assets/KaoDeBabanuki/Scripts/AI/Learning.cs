@@ -33,7 +33,6 @@ namespace KaoDeBabanuki.AI
         public int Defenses
         {
             get{
-                // SPEC-QUESTION: Q-006. Legacy saves only have per-feature sample counts.
                 int total=defenses;
                 foreach(int samples in n)total=Math.Max(total,samples);
                 return total;
