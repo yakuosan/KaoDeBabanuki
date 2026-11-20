@@ -122,6 +122,9 @@
 | TUT_3 | ジョーカーを見つめると、ドキドキして汗が出ます。見つめてみましょう |
 | TUT_4 | ホイールを素早く往復させると変顔。相手を笑わせると、そのカードを引きます |
 | TUT_5 | ハルちゃんは笑っているほうを引きます。ジョーカーの上で笑ってみましょう |
+| TUT_1_TOUCH | 画面の左側をなぞると、目線が動きます |
+| TUT_2_TOUCH | 右のつまみで表情。上へなぞって、笑ってみましょう |
+| TUT_4_TOUCH | つまみを素早く上下させると変顔。相手を笑わせると、そのカードを引きます |
 | TUT_TOME_1 | トメばあちゃんは、汗をかいたほうをジョーカーだと思います |
 | TUT_TOME_2 | 汗はジョーカーを見つめると出ます。指が♥7の上にある時にジョーカーを見つめて、わざと汗をかきましょう |
 
@@ -328,6 +331,7 @@
 | MENU_STORY | 大会に出る |
 | MENU_FREE | フリー対戦 |
 | MENU_DAILY | 本日の相手 |
+| MENU_ONLINE | オンライン対戦 |
 | MENU_SETTINGS | 設定 |
 | MENU_LOCKED | まだ遊べません |
 | TITLE_SUB | その顔、読まれてますよ。 |
@@ -349,4 +353,34 @@
 | SNAPSHOT_SEAL | 証拠 |
 | HINT_CONTROLS | マウス：目線　ホイール：表情 |
 | HINT_ATTACK | クリック：カードを引く |
+| HINT_CONTROLS_TOUCH | 左をなぞる：目線　右のつまみ：表情 |
+| HINT_ATTACK_TOUCH | タップで選ぶ　もう一度タップで引く |
+| UI_ROTATE | 横向きにしてください |
+| BTN_PAUSE | 一時停止 |
 | SHARE_TEXT | #カオでババぬき {name}にジョーカーを{n}回引かせた\n称号『{称号}』 |
+
+## オンライン対戦（SPEC 13章）
+| ID | 文言 |
+|---|---|
+| ONLINE_TITLE | オンライン対戦 |
+| ONLINE_ROOM_CREATE | 部屋を作る |
+| ONLINE_ROOM_JOIN | 合言葉を入れる |
+| ONLINE_RANDOM | だれかと遊ぶ |
+| ONLINE_CODE_SHOW | 合言葉は {code}。相手に伝えてください |
+| ONLINE_CODE_ENTER | 4桁の合言葉を入れてください |
+| ONLINE_WAITING_ROOM | 相手が来るのを待っています… |
+| ONLINE_SEARCHING | 相手を探しています…（{sec}秒） |
+| ONLINE_CANCEL | やめる |
+| ONLINE_MATCHED | 対戦相手が見つかりました！ |
+| ONLINE_OPPONENT | 対戦相手 |
+| ONLINE_TIMER | あと{sec}秒 |
+| ONLINE_RECONNECT | 相手の通信を待っています… |
+| ONLINE_OPPONENT_LEFT | 相手の通信が切れました。あなたの勝ちです |
+| ONLINE_DISCONNECTED | 通信が切れました。タイトルに戻ります |
+| ONLINE_ERR_NOROOM | その合言葉の部屋はありません |
+| ONLINE_ERR_FULL | その部屋はもう満員です |
+| ONLINE_ERR_VERSION | ゲームの版が違います。ページを読み込み直してください |
+| ONLINE_NOT_READY | 準備中 |
+| ONLINE_REMATCH_WAIT | 相手の返事を待っています… |
+| ONLINE_RECORD | オンライン {win}勝 {lose}敗 |
+| ONLINE_SHARE_TEXT | #カオでババぬき オンライン対戦で{result}！ ジョーカーを{n}回引かせた |

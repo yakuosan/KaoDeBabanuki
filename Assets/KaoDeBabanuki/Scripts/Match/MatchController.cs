@@ -35,9 +35,9 @@ namespace KaoDeBabanuki.Core
         void Boot(){data=new GameData(rng);sound=new SfxSynth(gameObject);save=SaveData.Load();sound.Volume=save.seVolume/10f;sound.MusicVolume=save.bgmVolume/10f;tutorialDone=save.tutorialCompleted;screenFx=Camera.main.gameObject.AddComponent<StageLight>();Title();}
         int Deal()=>forced<0?rng.Next(0,2):forced;
         static string Side(int side)=>side==0?"左":"右";
-        bool InputReady=>!paused&&Time.frameCount!=resumeFrame;
+        bool InputReady=>!rotateCover&&!paused&&Time.frameCount!=resumeFrame;
         bool Confirm=>InputReady&&(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter)||Input.GetMouseButtonDown(0));
-        bool Advance=>Confirm||(InputReady&&Input.GetKeyDown(KeyCode.Space));
+        bool Advance=>Confirm||(InputReady&&TouchControls.Tap)||(InputReady&&Input.GetKeyDown(KeyCode.Space));
         void StartMatch(int index)
         {
             StopAllCoroutines();ClearScreen();screen=ScreenId.Match;sandbox=false;playing=true;round=index;profile=data.profiles[index].ForMatch(save.habit);
@@ -71,7 +71,7 @@ namespace KaoDeBabanuki.Core
             speech.enableAutoSizing=true;speech.fontSizeMin=25;speech.fontSizeMax=34;
             stage.Paper(1630,591,380,62,"1E1B18",160);
             stage.Paper(1452,591,16,62,"E0B232",162);
-            stage.Label(profile.name,1630,591,365,64,37,164,"F3E9D2",1);
+            stage.Label(profile.name,1630,591,365,70,TouchControls.Small?46.25f:37,164,"F3E9D2",1);
             if(profile.laughWeak>0){
                 stage.Paper(1590,647,300,22,"1E1B18",160);laughBar=stage.Paper(1590,647,300,18,"E0B232",162);
                 stage.Label("笑い",1784,647,90,42,24,164,"F3E9D2");
@@ -79,9 +79,9 @@ namespace KaoDeBabanuki.Core
             readingTag=stage.Group("読み札",1630,profile.laughWeak>0?700:660);
             stage.Paper(0,0,380,48,"F3E9D2",160,parent:readingTag);
             stage.Paper(-175,0,16,16,"C9A24A",164,Shape.Ellipse,readingTag);
-            stage.Label(profile.ReadingTag(),7,0,350,46,24,162,parent:readingTag);
+            stage.Label(profile.ReadingTag(),7,0,350,48,TouchControls.Small?30:24,162,parent:readingTag);
             stage.Paper(1645,109,430,50,"EDE3C4",160);
-            score=stage.Label("",1645,109,428,54,26,162,"1E1B18",1);
+            score=stage.Label("",1645,109,450,58,TouchControls.Small?32.5f:26,162,"1E1B18",1);
             stage.Paper(1465,1050,844,48,"1E1B18",160);
             hint=stage.Label("",1465,1050,840,48,24,162,"F3E9D2",1);
             MatchOpened();StartCoroutine(Play());
@@ -96,23 +96,27 @@ namespace KaoDeBabanuki.Core
         partial void EventFx(string id,int side);
         partial void GameUpdate()
         {
-            if(playing&&Input.GetKeyDown(KeyCode.Escape)){if(paused)Resume();else Pause();return;}
+            if(playing&&(Input.GetKeyDown(KeyCode.Escape)||(!paused&&PauseTap))){if(paused)Resume();else Pause();return;}
             if(paused){UpdateTags();return;}
             DebugKeys();
             if(!playing){OtherScreens();return;}
             float dt=Time.deltaTime;
             TickFace(dt,rules.Joker,defending&&touch==rules.Joker,profile.pressure,defending);
-            HeartbeatEffect();UpdateBroadcast(dt);rival.Pose(rivalFace,dt);
+            MobileHud();HeartbeatEffect();UpdateBroadcast(dt);rival.Pose(rivalFace,dt);
             if(observe){
                 sampler.Tick(dt,touch,sampleDwell,input.Cursor.x,face);
                 if(human&&Confirm)manualPick=CardAt(input.Cursor,true);
             }
             if(laughBar)Gauge(laughBar,brain.Laugh,1440,300);
             heartbeat-=dt;if(face.nervous>.7f&&heartbeat<=0){sound.Play("HEARTBEAT");heartbeat=Mathf.Lerp(.9f,.5f,(face.nervous-.7f)/.3f);}
+            if(!defending){
+                hand.gameObject.SetActive(!TouchControls.Active||hover>=0);bamboo.gameObject.SetActive(hand.gameObject.activeSelf);
+            }
             if(hand.gameObject.activeSelf){
-                hand.localPosition=new Vector3(input.Cursor.x,-input.Cursor.y);
-                rodX=Mathf.Lerp(rodX,input.Cursor.x,1-Mathf.Exp(-dt/.15f));
-                Segment(bamboo,new Vector2(rodX,1080),input.Cursor+Vector2.up*66,18);
+                var point=TouchControls.Active?new Vector2(1060+240*hover,725):input.Cursor;
+                hand.localPosition=new Vector3(point.x,-point.y);
+                rodX=Mathf.Lerp(rodX,point.x,1-Mathf.Exp(-dt/.15f));
+                Segment(bamboo,new Vector2(rodX,1080),point+Vector2.up*66,18);
             }
         }
         bool sampleDwell;
@@ -186,7 +190,7 @@ namespace KaoDeBabanuki.Core
         IEnumerator Tutorial()
         {
             for(int step=1;step<=5;step++){
-                speech.text=data.Say("TUT_"+step);float amount=0;var last=input.Cursor;
+                speech.text=data.Say("TUT_"+step+(TouchControls.Active&&(step==1||step==2||step==4)?"_TOUCH":""));float amount=0;var last=input.Cursor;
                 do{
                     yield return null;
                     if(step==1)amount+=Vector2.Distance(last,input.Cursor);
@@ -280,7 +284,9 @@ namespace KaoDeBabanuki.Core
         {
             Announce("ATK_START");Speak("ATK_IDLE");float elapsed=0,idle=0,bubbleProgress=0;float[] lift={0,0};
             while(true){
-                int next=CardAt(input.Cursor,false);
+                int tapped=TouchControls.Tap&&InputReady?CardAt(TouchControls.Point,false):-1;
+                bool pick=TouchControls.Active?tapped>=0&&tapped==hover:Confirm;
+                int next=TouchControls.Active?(tapped>=0?tapped:hover):CardAt(input.Cursor,false);
                 if(hover!=next){hover=next;elapsed=0;rivalFace=default;if(hover>=0)sound.Play("CURSOR");}
                 elapsed+=Time.deltaTime;idle+=Time.deltaTime;
                 if(round==4){
@@ -302,7 +308,7 @@ namespace KaoDeBabanuki.Core
                     if(profile.id=="haru")rivalFace=new FaceState{mouth=joker?-.8f:.9f,open=joker?.3f:0,sweat=joker?.8f:0,brow=joker?.7f:0};
                     AttackTell(Time.deltaTime,elapsed,joker);
                 }
-                if(hover>=0&&Confirm)break;
+                if(hover>=0&&pick)break;
                 yield return null;
             }
             bool drew=hover==rules.Joker;frames[hover].gameObject.SetActive(false);

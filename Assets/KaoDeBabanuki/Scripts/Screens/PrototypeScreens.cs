@@ -26,7 +26,7 @@ namespace KaoDeBabanuki.Core
         string fullLine;
         void ClearScreen()
         {
-            StopAllCoroutines();nextPhoto=null;overlay=null;stage.Clear();tags.Clear();resultFace=null;
+            mobileHud=null;StopAllCoroutines();nextPhoto=null;overlay=null;stage.Clear();tags.Clear();resultFace=null;
             playing=false;screenFx.Focus=screenFx.Heart=screenFx.Blue=0;Camera.main.transform.position=new Vector3(0,0,-10);
         }
         void BaseScene(bool banner,bool table,bool dark)
@@ -67,7 +67,7 @@ namespace KaoDeBabanuki.Core
             stage.Paper(960,910,1700,240,"F3E9D2",200);stage.Paper(120,910,18,240,"D2462F",202);
             stage.Paper(295,775,290,66,"1E1B18",204);speakerText=stage.Label("",295,775,280,64,38,206,"F3E9D2",1);
             foreach(int x in new[]{140,1780})stage.Paper(x,812,26,26,"C9A24A",204,Shape.Ellipse);
-            storyText=stage.Label("",960,912,1560,182,50,204,"1E1B18",1);storyText.alignment=TextAlignmentOptions.MidlineLeft;
+            storyText=stage.Label("",960,912,1600,205,TouchControls.Small?62.5f:50,204,"1E1B18",1);storyText.alignment=TextAlignmentOptions.MidlineLeft;
             storyArrow=stage.Label("▼",1750,1000,60,55,34,206).transform.parent;lineNumber=0;ReadLine();
         }
         void ReadLine()
@@ -105,7 +105,7 @@ namespace KaoDeBabanuki.Core
         void UpdateTags()
         {
             bool enter=Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter);
-            Vector2 cursor=Stage.CursorPixel();
+            Vector2 cursor=TouchControls.Active?TouchControls.Point:Stage.CursorPixel();
             for(int i=0;i<tags.Count;i++){
                 var tag=tags[i];if(tag.action==null)continue;
                 bool over=tag.hit.Contains(cursor);
@@ -114,7 +114,7 @@ namespace KaoDeBabanuki.Core
                 tag.root.localRotation=Quaternion.Lerp(tag.root.localRotation,Quaternion.Euler(0,0,over?2.5f:0),k);
                 tag.paper.color=Color.Lerp(tag.paper.color,over?Stage.ColorOf("E0B232"):Color.white,k);
                 tag.paper.transform.GetChild(0).localPosition=tag.shadowOrigin*(over&&Input.GetMouseButton(0)?.5f:1);
-                if(over&&Input.GetMouseButtonUp(0)||enter&&i==0){sound.Play("CLICK");tag.action();break;}
+                if(over&&(Input.GetMouseButtonUp(0)||TouchControls.Tap)||enter&&i==0){sound.Play("CLICK");tag.action();break;}
             }
         }
         FaceRig Photo(FaceState pose,string id,float x,float y,float radius,int z,float bottom,Transform parent=null)
@@ -124,6 +124,7 @@ namespace KaoDeBabanuki.Core
         }
         partial void ResultOpened()
         {
+            if(mobileHud)mobileHud.gameObject.SetActive(false);
             screen=ScreenId.Result;tags.Clear();screenFx.Focus=screenFx.Heart=screenFx.Blue=0;
             bool win=rules.Phase==Phase.Win;FinishLog(win);sound.Music(win?"JINGLE_WIN":"JINGLE_LOSE");
             string title=Titles.For(win,brain.Laughed,rules.Given,rules.Taken,rounds[rounds.Count-1].decision.reason);
@@ -175,7 +176,7 @@ namespace KaoDeBabanuki.Core
             TagButton(415,985,data.Say("BTN_NEXT"),()=>AfterResult(win));
             TagButton(795,985,data.Say("BTN_RETRY"),()=>RetryMatch());
 #if !UNITY_WEBGL || UNITY_EDITOR
-            TagButton(1175,985,data.Say("BTN_SAVE"),SaveShot);
+            if(!TouchControls.Mobile)TagButton(1175,985,data.Say("BTN_SAVE"),SaveShot);
 #endif
             TagButton(1555,985,data.Say("BTN_POST"),()=>Share(title));
         }

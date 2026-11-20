@@ -1557,6 +1557,216 @@
       "lines": [
         "#カオでババぬき {name}にジョーカーを{n}回引かせた\n称号『{称号}』"
       ]
+    },
+    {
+      "id": "TUT_1_TOUCH",
+      "speaker": "",
+      "lines": [
+        "画面の左側をなぞると、目線が動きます"
+      ]
+    },
+    {
+      "id": "TUT_2_TOUCH",
+      "speaker": "",
+      "lines": [
+        "右のつまみで表情。上へなぞって、笑ってみましょう"
+      ]
+    },
+    {
+      "id": "TUT_4_TOUCH",
+      "speaker": "",
+      "lines": [
+        "つまみを素早く上下させると変顔。相手を笑わせると、そのカードを引きます"
+      ]
+    },
+    {
+      "id": "MENU_ONLINE",
+      "speaker": "",
+      "lines": [
+        "オンライン対戦"
+      ]
+    },
+    {
+      "id": "HINT_CONTROLS_TOUCH",
+      "speaker": "",
+      "lines": [
+        "左をなぞる：目線　右のつまみ：表情"
+      ]
+    },
+    {
+      "id": "HINT_ATTACK_TOUCH",
+      "speaker": "",
+      "lines": [
+        "タップで選ぶ　もう一度タップで引く"
+      ]
+    },
+    {
+      "id": "UI_ROTATE",
+      "speaker": "",
+      "lines": [
+        "横向きにしてください"
+      ]
+    },
+    {
+      "id": "BTN_PAUSE",
+      "speaker": "",
+      "lines": [
+        "一時停止"
+      ]
+    },
+    {
+      "id": "ONLINE_TITLE",
+      "speaker": "",
+      "lines": [
+        "オンライン対戦"
+      ]
+    },
+    {
+      "id": "ONLINE_ROOM_CREATE",
+      "speaker": "",
+      "lines": [
+        "部屋を作る"
+      ]
+    },
+    {
+      "id": "ONLINE_ROOM_JOIN",
+      "speaker": "",
+      "lines": [
+        "合言葉を入れる"
+      ]
+    },
+    {
+      "id": "ONLINE_RANDOM",
+      "speaker": "",
+      "lines": [
+        "だれかと遊ぶ"
+      ]
+    },
+    {
+      "id": "ONLINE_CODE_SHOW",
+      "speaker": "",
+      "lines": [
+        "合言葉は {code}。相手に伝えてください"
+      ]
+    },
+    {
+      "id": "ONLINE_CODE_ENTER",
+      "speaker": "",
+      "lines": [
+        "4桁の合言葉を入れてください"
+      ]
+    },
+    {
+      "id": "ONLINE_WAITING_ROOM",
+      "speaker": "",
+      "lines": [
+        "相手が来るのを待っています…"
+      ]
+    },
+    {
+      "id": "ONLINE_SEARCHING",
+      "speaker": "",
+      "lines": [
+        "相手を探しています…（{sec}秒）"
+      ]
+    },
+    {
+      "id": "ONLINE_CANCEL",
+      "speaker": "",
+      "lines": [
+        "やめる"
+      ]
+    },
+    {
+      "id": "ONLINE_MATCHED",
+      "speaker": "",
+      "lines": [
+        "対戦相手が見つかりました！"
+      ]
+    },
+    {
+      "id": "ONLINE_OPPONENT",
+      "speaker": "",
+      "lines": [
+        "対戦相手"
+      ]
+    },
+    {
+      "id": "ONLINE_TIMER",
+      "speaker": "",
+      "lines": [
+        "あと{sec}秒"
+      ]
+    },
+    {
+      "id": "ONLINE_RECONNECT",
+      "speaker": "",
+      "lines": [
+        "相手の通信を待っています…"
+      ]
+    },
+    {
+      "id": "ONLINE_OPPONENT_LEFT",
+      "speaker": "",
+      "lines": [
+        "相手の通信が切れました。あなたの勝ちです"
+      ]
+    },
+    {
+      "id": "ONLINE_DISCONNECTED",
+      "speaker": "",
+      "lines": [
+        "通信が切れました。タイトルに戻ります"
+      ]
+    },
+    {
+      "id": "ONLINE_ERR_NOROOM",
+      "speaker": "",
+      "lines": [
+        "その合言葉の部屋はありません"
+      ]
+    },
+    {
+      "id": "ONLINE_ERR_FULL",
+      "speaker": "",
+      "lines": [
+        "その部屋はもう満員です"
+      ]
+    },
+    {
+      "id": "ONLINE_ERR_VERSION",
+      "speaker": "",
+      "lines": [
+        "ゲームの版が違います。ページを読み込み直してください"
+      ]
+    },
+    {
+      "id": "ONLINE_NOT_READY",
+      "speaker": "",
+      "lines": [
+        "準備中"
+      ]
+    },
+    {
+      "id": "ONLINE_REMATCH_WAIT",
+      "speaker": "",
+      "lines": [
+        "相手の返事を待っています…"
+      ]
+    },
+    {
+      "id": "ONLINE_RECORD",
+      "speaker": "",
+      "lines": [
+        "オンライン {win}勝 {lose}敗"
+      ]
+    },
+    {
+      "id": "ONLINE_SHARE_TEXT",
+      "speaker": "",
+      "lines": [
+        "#カオでババぬき オンライン対戦で{result}！ ジョーカーを{n}回引かせた"
+      ]
     }
   ]
 }

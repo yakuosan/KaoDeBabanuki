@@ -57,6 +57,21 @@ namespace KaoDeBabanuki.Tests
             input.Tick(.5f,0,0,ref face);
             Assert.False(face.Funny);
         }
+        [Test] public void TwoFingersKeepTheirInitialRolesUntilReleased()
+        {
+            var pad=new KaoDeBabanuki.Core.TouchPad();
+            var gaze=UnityEngine.Vector2.zero;
+            float expr=0;
+            pad.Begin(7,new UnityEngine.Vector2(200,600));
+            pad.Begin(9,new UnityEngine.Vector2(1810,850));
+            pad.Move(7,new UnityEngine.Vector2(900,10),ref gaze,ref expr);
+            pad.Move(9,new UnityEngine.Vector2(-1200,-160),ref gaze,ref expr);
+            Assert.AreEqual(new UnityEngine.Vector2(1800,20),gaze);
+            Assert.AreEqual(1,expr);
+            pad.End(9);
+            pad.Move(9,new UnityEngine.Vector2(0,160),ref gaze,ref expr);
+            Assert.AreEqual(1,expr);
+        }
         [Test] public void MouthBoundaryAndSwapTiming(){var m=new MouthSwapper();m.Tick(.16f,0,1);Assert.AreEqual(4,m.Index);m.Tick(.17f,0,.001f);m.Tick(.1f,0,.03f);Assert.AreEqual(4,m.Index);m.Tick(.1f,0,.015f);Assert.AreEqual(5,m.Index);for(int i=0;i<30;i++)m.Tick(i%2==0?.12f:.13f,0,.01f);Assert.AreEqual(5,m.Index);}
     }
 }

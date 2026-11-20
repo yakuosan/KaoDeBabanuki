@@ -13,12 +13,12 @@ namespace KaoDeBabanuki.Face
         double time;
         float target,wheelTime;
 
-        public void Tick(float dt,int axis,float wheel,ref FaceState state)
+        public void Tick(float dt,int axis,float wheel,ref FaceState state,float touchDelta=0)
         {
             if(dt<=0)return;
             float previous=state.expr;
             if(wheelTime<=0)target=previous;
-            float step=axis*2f*dt;
+            float step=axis*2f*dt+touchDelta;
             target=Mathf.Clamp(target+step+wheel*.2f,-1,1);
             if(wheel!=0)wheelTime=.08f;
             state.expr=wheelTime>0?Mathf.Lerp(Mathf.Clamp(previous+step,-1,1),target,dt/wheelTime):target;
@@ -54,12 +54,13 @@ namespace KaoDeBabanuki.Face
         public void Tick(float dt,ref FaceState state)
         {
             var mouse=Stage.CursorPixel();var delta=mouse-previous;previous=mouse;
-            if(delta.sqrMagnitude>.01f)Cursor=mouse;
+            if(TouchControls.Active)Cursor+=TouchControls.GazeDelta;
+            else if(delta.sqrMagnitude>.01f)Cursor=mouse;
             var arrows=new Vector2(Axis(KeyCode.RightArrow,KeyCode.LeftArrow),Axis(KeyCode.DownArrow,KeyCode.UpArrow));
             Cursor+=arrows.normalized*900*dt;Cursor=new Vector2(Mathf.Clamp(Cursor.x,0,1920),Mathf.Clamp(Cursor.y,0,1080));
             state.gazeX=Mathf.Clamp((Cursor.x-960)/240,-1,1);state.gazeY=Mathf.Clamp((540-Cursor.y)/240,-1,1);
             float wheel=Input.mouseScrollDelta.y*(InvertWheel?-1:1);
-            expression.Tick(dt,Axis(KeyCode.Q,KeyCode.A),wheel,ref state);
+            expression.Tick(dt,Axis(KeyCode.Q,KeyCode.A),wheel,ref state,TouchControls.ExprDelta);
         }
         static int Axis(KeyCode positive,KeyCode negative)=>(Input.GetKey(positive)?1:0)-(Input.GetKey(negative)?1:0);
     }

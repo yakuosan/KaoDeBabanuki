@@ -71,9 +71,10 @@ namespace KaoDeBabanuki.Core
             text.raycastTarget=false;text.richText=false;text.text=value;
             return text;
         }
-        public static Vector2 CursorPixel()
+        public static Vector2 CursorPixel()=>Pixel(Input.mousePosition);
+        public static Vector2 Pixel(Vector2 position)
         {
-            var p=Camera.main.ScreenToWorldPoint(Input.mousePosition);return new Vector2(p.x*100+960,540-p.y*100);
+            var p=Camera.main.ScreenToWorldPoint(position);return new Vector2(p.x*100+960,540-p.y*100);
         }
     }
 }

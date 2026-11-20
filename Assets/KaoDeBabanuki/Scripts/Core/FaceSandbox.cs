@@ -15,7 +15,7 @@ namespace KaoDeBabanuki.Core
         bool sandbox;
         partial void StartGame()
         {
-            stage=new Stage(fonts);
+            TouchControls.Init();stage=new Stage(fonts);
             Boot();
         }
         void Sandbox()
@@ -46,6 +46,7 @@ namespace KaoDeBabanuki.Core
         {
             var cam=Camera.main;
             float aspect=(float)Screen.width/Screen.height;cam.orthographicSize=Mathf.Max(5.4f,9.6f/aspect);
+            TouchControls.Poll();if(OrientationBlocked())return;
             if(sandbox)TickFace(Time.deltaTime,0,false,1,true);
             GameUpdate();
         }
