@@ -45,7 +45,7 @@ namespace KaoDeBabanuki.Fx
             }
             var tex=new Texture2D(size,size,TextureFormat.RGBA32,false);
             tex.SetPixels32(pixels); tex.Apply();
-            return Cache[key]=Sprite.Create(tex,new Rect(0,0,size,size),Vector2.one*.5f,100,0,SpriteMeshType.FullRect);
+            return Cache[key]=Sprite.Create(tex,new Rect(0,0,size,size),Vector2.one*.5f,100,0,SpriteMeshType.FullRect,shape==Shape.Rect?Vector4.one*30:Vector4.zero);
         }
     }
 
@@ -80,7 +80,7 @@ namespace KaoDeBabanuki.Fx
             for(int i=0;i<a.Length;i++) pixels[i]=new Color32(30,18,8,(byte)(a[i]*PaperSpriteFactory.Layers[(int)layer,4]));
             var tex=new Texture2D(w,h,TextureFormat.RGBA32,false);
             tex.SetPixels32(pixels);tex.Apply();
-            return Cache[(source,layer)]=Sprite.Create(tex,source.rect,Vector2.one*.5f,source.pixelsPerUnit,0,SpriteMeshType.FullRect);
+            return Cache[(source,layer)]=Sprite.Create(tex,source.rect,Vector2.one*.5f,source.pixelsPerUnit,0,SpriteMeshType.FullRect,source.border);
         }
     }
 }

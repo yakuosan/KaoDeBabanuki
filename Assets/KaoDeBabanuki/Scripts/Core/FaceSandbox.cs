@@ -27,9 +27,9 @@ namespace KaoDeBabanuki.Core
             input=new PlayerFaceInput();nerves=new NervousSystem();face=default;
             stage.Paper(315,760,570,580,"B5864F",100);
             stage.Paper(315,760,522,532,"5D6B73",102);
-            player=new FaceRig(stage,"kaoru",315,760,205,104);
+            player=new FaceRig(stage,"kaoru",315,760,205,104);player.ClipTo(315,760,522,532);
             // The lower TV bezel clips the puppet at the bottom of the screen.
-            stage.Paper(315,1081,570,118,"B5864F",153);
+            stage.Paper(315,1038,570,24,"B5864F",153);
             stage.Paper(261,460,462,56,"D2462F",154);
             stage.Label("あなたの顔（相手に見えています）",261,460,460,56,25,156,"F3E9D2",1);
             stage.Paper(546,458,92,36,"EDE3C4",154);stage.Label("WIPE",546,458,90,38,20,156);

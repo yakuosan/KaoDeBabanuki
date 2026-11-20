@@ -44,7 +44,20 @@ namespace KaoDeBabanuki.Core
         public SpriteRenderer Art(string id,float x,float y,float w,float h,int z,Transform p=null,Layer? shadow=null)
             =>Draw(art.Get(id),x,y,w,h,z,p,shadow);
         public SpriteRenderer Paper(float x,float y,float w,float h,string color,int z,Shape shape=Shape.Rect,Transform parent=null,Layer layer=Layer.Pu)
-            =>Draw(PaperSpriteFactory.Make(shape,ColorOf(color),layer),x,y,w*256/226,h*256/226,z,parent,layer);
+        {
+            var sprite=PaperSpriteFactory.Make(shape,ColorOf(color),layer);
+            var paper=Draw(sprite,x,y,w*256/226,h*256/226,z,parent,layer);
+            // Stretch only the middle of broad sheets; the torn edges remain pixel-sized.
+            if(shape==Shape.Rect && ((w>350 && h>=36 && layer==Layer.Pu) || (w>900 && h>600)))
+            {
+                paper.transform.localScale=Vector3.one*100;
+                paper.drawMode=SpriteDrawMode.Sliced;paper.size=new Vector2(w+30,h+30)/100;
+                var sh=paper.transform.GetChild(0).GetComponent<SpriteRenderer>();
+                sh.drawMode=SpriteDrawMode.Sliced;sh.size=paper.size;
+                sh.transform.localPosition=(Vector3)PaperShadow.Offset(layer)/100;
+            }
+            return paper;
+        }
         public TextMeshProUGUI Label(string value,float x,float y,float w,float h,float size,int z,string color="1E1B18",int font=0,Transform parent=null)
         {
             var go=new GameObject("Lettering",typeof(RectTransform),typeof(Canvas));

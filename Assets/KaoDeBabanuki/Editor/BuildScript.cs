@@ -38,6 +38,12 @@ namespace KaoDeBabanuki.Editor
         [MenuItem("KaoDeBabanuki/Paper samples")]
         static void Samples()
         {
+            if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+            var camera=new GameObject("Sample camera").AddComponent<Camera>();
+            camera.orthographic=true;camera.orthographicSize=5.4f;
+            camera.transform.position=Vector3.back*10;camera.clearFlags=CameraClearFlags.SolidColor;
+            camera.backgroundColor=new Color32(181,134,79,255);
             for(int i=0;i<7;i++){
                 var l=(Layer)i;var s=PaperSpriteFactory.Make(Shape.Ellipse,new Color32(210,70,47,255),l);
                 var o=new GameObject(l.ToString()).AddComponent<SpriteRenderer>();o.sprite=s;o.transform.position=Vector3.right*(i-3)*2.6f;
@@ -50,8 +56,7 @@ namespace KaoDeBabanuki.Editor
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             var report=BuildPipeline.BuildPlayer(new[]{Main},path,target,BuildOptions.Development);
-            if(report.summary.result!=BuildResult.Succeeded) throw new BuildFailedExceptionWithPath(path);
+            if(report.summary.result!=BuildResult.Succeeded) throw new UnityEditor.Build.BuildFailedException("Build failed: "+path);
         }
-        sealed class BuildFailedExceptionWithPath : System.Exception { public BuildFailedExceptionWithPath(string path):base("Build failed: "+path){} }
     }
 }

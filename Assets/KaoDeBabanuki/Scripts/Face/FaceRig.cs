@@ -50,7 +50,7 @@ namespace KaoDeBabanuki.Face
                 var tape=Part(.4f,-.5f,.18f,.09f,"F6EEC8",38,Shape.Rect);
                 tape.transform.SetParent(brows[1].transform,true);tape.color=new Color(1,1,1,.55f);
             }
-            Part(0,.015f,.20f,.32f,"CBA889",38,Shape.Triangle).transform.localRotation=Quaternion.Euler(0,0,180);
+            Part(0,.015f,.20f,.32f,"CBA889",38,Shape.Triangle);
             mouth=stage.Art("CHR_MOUTH_4",0,.5f*r,.8533f*r,.8533f*r,order+42,head,Layer.Ps);
             for(int i=0;i<3;i++)
             {
@@ -84,7 +84,7 @@ namespace KaoDeBabanuki.Face
             }
             swap.Tick(f.mouth,f.open,dt);
             var sprite=stage.art.Get("CHR_MOUTH_"+swap.Index);
-            if(mouth.sprite!=sprite){mouth.sprite=sprite;mouth.GetComponentInChildren<Transform>().GetChild(0).GetComponent<SpriteRenderer>().sprite=PaperShadow.Get(sprite,Layer.Ps);}
+            if(mouth.sprite!=sprite){mouth.sprite=sprite;mouth.transform.GetChild(0).GetComponent<SpriteRenderer>().sprite=PaperShadow.Get(sprite,Layer.Ps);}
             var scale=mouth.transform.localScale;scale.y=scale.x*Mathf.Max(.001f,swap.Scale);mouth.transform.localScale=scale;
             for(int i=0;i<3;i++)
             {
@@ -95,6 +95,49 @@ namespace KaoDeBabanuki.Face
                 Pos(drops[i],sx[i],-1.75f+length);Pos(threads[i],sx[i],-1.75f+length/2);Size(threads[i],.008f,length);
                 drops[i].transform.localRotation=Quaternion.Euler(0,0,(8-5*t)*Mathf.Sin(FxClock.Stepped*14+i));
                 streaks[i].gameObject.SetActive(f.sweat>.6f);
+            }
+        }
+        static Sprite clipSprite;
+        public void ClipTo(float x,float y,float width,float height)
+        {
+            if(!clipSprite){
+                var tex=Texture2D.whiteTexture;
+                clipSprite=Sprite.Create(tex,new Rect(0,0,tex.width,tex.height),Vector2.one*.5f,1);
+            }
+            // Each eye already owns a private stencil range. Clip the surrounding
+            // parts to the TV without opening up those stencils to the whole TV.
+            void MaskRange(int back,int front)
+            {
+                var t=stage.Group("TV mask",x,y);
+                t.localScale=new Vector3(width/clipSprite.bounds.size.x,height/clipSprite.bounds.size.y,1);
+                var mask=t.gameObject.AddComponent<SpriteMask>();mask.sprite=clipSprite;
+                mask.isCustomRangeActive=true;mask.backSortingOrder=depth+back;mask.frontSortingOrder=depth+front;
+                foreach(var sr in pivot.GetComponentsInChildren<SpriteRenderer>(true))
+                    if(sr.sortingOrder>mask.backSortingOrder && sr.sortingOrder<=mask.frontSortingOrder)
+                        sr.maskInteraction=SpriteMaskInteraction.VisibleInsideMask;
+            }
+            MaskRange(-2,8);MaskRange(29,48);
+        }
+        public void Dim(bool dim)
+        {
+            foreach(var r in pivot.GetComponentsInChildren<SpriteRenderer>(true))
+                r.color=dim?new Color(.62f,.62f,.66f,r.color.a):new Color(1,1,1,r.color.a);
+        }
+        public void TrimBody(float bottom)
+        {
+            // A photo or TV can end halfway through the jacket. Clip its texture
+            // in local space so the bamboo and collar stay inside the print.
+            for(int i=0;i<2;i++){
+                var piece=head.GetChild(i);
+                foreach(var sr in piece.GetComponentsInChildren<SpriteRenderer>()){
+                    float height=sr.sprite.bounds.size.y*piece.localScale.y;
+                    float center=-piece.localPosition.y,top=center-height/2;
+                    float fraction=Mathf.Clamp01((bottom-top)/height);
+                    if(fraction<=0){sr.enabled=false;continue;}
+                    if(fraction>=1)continue;
+                    var old=sr.sprite;var rect=old.rect;rect.y+=rect.height*(1-fraction);rect.height*=fraction;
+                    sr.sprite=Sprite.Create(old.texture,rect,new Vector2(.5f,1-.5f/fraction),old.pixelsPerUnit,0,SpriteMeshType.FullRect);
+                }
             }
         }
         void Pos(SpriteRenderer s,float x,float y)=>s.transform.localPosition=new Vector3(x*r,-y*r);

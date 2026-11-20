@@ -36,7 +36,12 @@ namespace KaoDeBabanuki.Core
     {
         const string Key = "kdb_save_v1";
         public int stage;
-        public static SaveData Load() => JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(Key, "{}")) ?? new SaveData();
+        public static SaveData Load()
+        {
+            var save=new SaveData();
+            if(PlayerPrefs.HasKey(Key)) JsonUtility.FromJsonOverwrite(PlayerPrefs.GetString(Key),save);
+            return save;
+        }
         public void Store() { PlayerPrefs.SetString(Key, JsonUtility.ToJson(this)); PlayerPrefs.Save(); }
     }
 }

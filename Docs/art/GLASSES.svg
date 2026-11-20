@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><filter id="Pb" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+ <feMorphology in="cut" operator="dilate" radius="3.0" result="dil"/>
+ <feDisplacementMap in="dil" in2="n" scale="8.0" xChannelSelector="G" yChannelSelector="R" result="rim0"/>
+ <feFlood flood-color="#FBF6EA"/><feComposite in2="rim0" operator="in" result="rim"/>
+ <feGaussianBlur in="rim0" stdDeviation="3.0" result="sb"/><feOffset in="sb" dx="5" dy="7" result="so"/>
+ <feFlood flood-color="#1E1208" flood-opacity="0.3"/><feComposite in2="so" operator="in" result="sh"/>
+ <feMerge><feMergeNode in="rim"/><feMergeNode in="cut"/></feMerge>
+</filter><filter id="P" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+ <feMorphology in="cut" operator="dilate" radius="4.0" result="dil"/>
+ <feDisplacementMap in="dil" in2="n" scale="9.6" xChannelSelector="G" yChannelSelector="R" result="rim0"/>
+ <feFlood flood-color="#FBF6EA"/><feComposite in2="rim0" operator="in" result="rim"/>
+ <feGaussianBlur in="rim0" stdDeviation="4.0" result="sb"/><feOffset in="sb" dx="10" dy="14" result="so"/>
+ <feFlood flood-color="#1E1208" flood-opacity="0.42"/><feComposite in2="so" operator="in" result="sh"/>
+ <feMerge><feMergeNode in="rim"/><feMergeNode in="cut"/></feMerge>
+</filter><filter id="Pm" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+ <feMorphology in="cut" operator="dilate" radius="3.0" result="dil"/>
+ <feDisplacementMap in="dil" in2="n" scale="6.4" xChannelSelector="G" yChannelSelector="R" result="rim0"/>
+ <feFlood flood-color="#FBF6EA"/><feComposite in2="rim0" operator="in" result="rim"/>
+ <feGaussianBlur in="rim0" stdDeviation="2.5" result="sb"/><feOffset in="sb" dx="6" dy="8" result="so"/>
+ <feFlood flood-color="#1E1208" flood-opacity="0.4"/><feComposite in2="so" operator="in" result="sh"/>
+ <feMerge><feMergeNode in="rim"/><feMergeNode in="cut"/></feMerge>
+</filter><filter id="Ps" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+ <feMorphology in="cut" operator="dilate" radius="2.5" result="dil"/>
+ <feDisplacementMap in="dil" in2="n" scale="5.6" xChannelSelector="G" yChannelSelector="R" result="rim0"/>
+ <feFlood flood-color="#FBF6EA"/><feComposite in2="rim0" operator="in" result="rim"/>
+ <feGaussianBlur in="rim0" stdDeviation="1.5" result="sb"/><feOffset in="sb" dx="3" dy="4" result="so"/>
+ <feFlood flood-color="#1E1208" flood-opacity="0.38"/><feComposite in2="so" operator="in" result="sh"/>
+ <feMerge><feMergeNode in="rim"/><feMergeNode in="cut"/></feMerge>
+</filter><filter id="Pxs" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="11" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+ <feMorphology in="cut" operator="dilate" radius="1.5" result="dil"/>
+ <feDisplacementMap in="dil" in2="n" scale="4.0" xChannelSelector="G" yChannelSelector="R" result="rim0"/>
+ <feFlood flood-color="#FBF6EA"/><feComposite in2="rim0" operator="in" result="rim"/>
+ <feGaussianBlur in="rim0" stdDeviation="1.0" result="sb"/><feOffset in="sb" dx="2" dy="3" result="so"/>
+ <feFlood flood-color="#1E1208" flood-opacity="0.35"/><feComposite in2="so" operator="in" result="sh"/>
+ <feMerge><feMergeNode in="rim"/><feMergeNode in="cut"/></feMerge>
+</filter><filter id="Pu" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="13" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+ <feMorphology in="cut" operator="dilate" radius="3.5" result="dil"/>
+ <feDisplacementMap in="dil" in2="n" scale="6.4" xChannelSelector="G" yChannelSelector="R" result="rim0"/>
+ <feFlood flood-color="#FBF6EA"/><feComposite in2="rim0" operator="in" result="rim"/>
+ <feGaussianBlur in="rim0" stdDeviation="3.0" result="sb"/><feOffset in="sb" dx="7" dy="9" result="so"/>
+ <feFlood flood-color="#1E1208" flood-opacity="0.42"/><feComposite in2="so" operator="in" result="sh"/>
+ <feMerge><feMergeNode in="rim"/><feMergeNode in="cut"/></feMerge>
+</filter><filter id="Pt" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="15" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+ <feMorphology in="cut" operator="dilate" radius="4.5" result="dil"/>
+ <feDisplacementMap in="dil" in2="n" scale="4.0" xChannelSelector="G" yChannelSelector="R" result="rim0"/>
+ <feFlood flood-color="#FBF6EA"/><feComposite in2="rim0" operator="in" result="rim"/>
+ <feGaussianBlur in="rim0" stdDeviation="2.0" result="sb"/><feOffset in="sb" dx="6" dy="8" result="so"/>
+ <feFlood flood-color="#1E1208" flood-opacity="0.45"/><feComposite in2="so" operator="in" result="sh"/>
+ <feMerge><feMergeNode in="rim"/><feMergeNode in="cut"/></feMerge>
+</filter>
+<filter id="torn" x="-5%" y="-5%" width="110%" height="115%">
+ <feTurbulence type="fractalNoise" baseFrequency="0.04 0.12" numOctaves="3" seed="21" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+ <feGaussianBlur in="cut" stdDeviation="3" result="sb"/><feOffset in="sb" dx="7" dy="9" result="so"/>
+ <feFlood flood-color="#1E1208" flood-opacity="0.4"/><feComposite in2="so" operator="in" result="sh"/>
+ <feMerge><feMergeNode in="sh"/><feMergeNode in="cut"/></feMerge>
+</filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%">
+ <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="4"/>
+ <feColorMatrix values="0 0 0 0 0.25  0 0 0 0 0.18  0 0 0 0 0.10  0 0 0 0.11 0"/>
+</filter>
+<filter id="dim"><feColorMatrix type="matrix" values="0.62 0 0 0 0 0 0.62 0 0 0 0 0 0.66 0 0 0 0 0 1 0"/></filter>
+<pattern id="corr" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#B5864F"/><rect width="7" height="16" fill="#A97B47"/></pattern>
+<pattern id="asanoha" width="64" height="64" patternUnits="userSpaceOnUse">
+ <rect width="64" height="64" fill="#1F3557"/>
+ <path d="M0,0 L64,64 M64,0 L0,64 M32,0 L32,64 M0,32 L64,32 M0,0 L32,32 L64,0 M0,64 L32,32 L64,64" stroke="#C9A24A" stroke-width="1.6" opacity="0.55" fill="none"/>
+</pattern>
+<pattern id="koshi" width="90" height="90" patternUnits="userSpaceOnUse">
+ <rect width="90" height="90" fill="#A8382A"/>
+ <path d="M0,0 H90 M0,45 H90 M0,0 V90 M45,0 V90" stroke="#F3E9D2" stroke-width="4" opacity="0.35"/>
+ <path d="M0,22 H90 M22,0 V90 M0,67 H90 M67,0 V90" stroke="#1E1B18" stroke-width="2" opacity="0.25"/>
+</pattern>
+<pattern id="rule" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#FFFDF2"/><line x1="0" y1="39" x2="40" y2="39" stroke="#B9C6CF" stroke-width="2"/></pattern>
+<radialGradient id="spot" cx="52%" cy="58%" r="62%">
+ <stop offset="0%" stop-color="#FFF1C9" stop-opacity="0.20"/>
+ <stop offset="45%" stop-color="#000" stop-opacity="0"/>
+ <stop offset="100%" stop-color="#000" stop-opacity="0.62"/>
+</radialGradient>
+<radialGradient id="spotTitle" cx="50%" cy="55%" r="60%">
+ <stop offset="0%" stop-color="#FFF1C9" stop-opacity="0.16"/>
+ <stop offset="40%" stop-color="#000" stop-opacity="0.12"/>
+ <stop offset="100%" stop-color="#000" stop-opacity="0.78"/>
+</radialGradient>
+</defs><g filter="url(#Pxs)"><path d="M314.0,416.0 h180.0 v108.0 h-180.0Z M326.0,428.0 v84.00000000000001 h156.0 v-84.00000000000001Z" fill="#1E1B18" fill-rule="evenodd" /></g><g filter="url(#Pxs)"><path d="M530.0,416.0 h180.0 v108.0 h-180.0Z M542.0,428.0 v84.00000000000001 h156.0 v-84.00000000000001Z" fill="#1E1B18" fill-rule="evenodd" /></g><g filter="url(#Pxs)"><rect x="491.0" y="464.9" width="42.00000000000001" height="10.200000000000001" fill="#1E1B18" /></g></svg>
