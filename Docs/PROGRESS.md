@@ -193,3 +193,13 @@ Codex が実装とテスト・ビルドまで行い、使用上限に達した�
   - `Build/WebGL.data.gz` 13,866,121 → 8,552,040
   - `Build/WebGL.wasm.gz` 5,144,347 → 5,141,703
 - 未確認：実際に耳で聞いた音量・静かさのバランス、スマホ実機。
+
+## 対戦サーバーの接続先を設定（2026-11-21、Claude）
+
+- ユーザーが Render（Free、サービス名 kao-server、GitHub の別リポジトリ `kao-server` に Server/ の8ファイル）に対戦サーバーを公開した。
+- `Resources/Data/online.json` の `serverUrl` を `wss://kao-server.onrender.com` にした。
+- サーバーの確認：`https://kao-server.onrender.com` が「KaoDeBabanuki online」を返す。Node の ws クライアント2つで `hello`（version 1）→ `queue_join` を送り、`matched`（seat 0 / 1）と `deal` まで届くことを確かめた。ゲーム側の hello も version 1 で一致。
+- エディタが開いていたため、同期したコピー（Assets・Packages・ProjectSettings を rsync、差分なし）で batchmode のリリースビルドを実行し、`Builds/` に戻した。
+  - WebGL：成功（`Logs/v1.6.3-web.log`）。`Builds/WebGL/` 全体 13,823,025 バイト。配布データに接続先が含まれることを確認
+  - macOS：成功（`Logs/v1.6.3-mac.log`）
+- 未確認：実際のゲーム画面どうしでの対戦（端末2台）、スマホ実機。Render の無料プランは使われないと止まり、最初の接続に50秒ほどかかる。

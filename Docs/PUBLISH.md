@@ -6,12 +6,12 @@ Claude が書いた下書きです。unityroom の入力欄の名前や文字数
 
 ## 1. 公開までの順番
 
-1. **対戦サーバーを公開する**（`Server/README.md` の「Render に公開する」）
+1. ✅ **対戦サーバーを公開する**（済：`wss://kao-server.onrender.com`）（`Server/README.md` の「Render に公開する」）
    - New → Web Service → このリポジトリ、Root Directory は `Server`
    - Runtime は Node、Build Command は `npm ci`、Start Command は `npm start`、インスタンス数は1
    - 表示されたホスト名を `wss://サービス名.onrender.com` の形にして、Claude に伝える
    - 注意：Render の無料プランは、しばらく使われないとサーバーが眠ります。最初の接続に数十秒かかることがあります。また、サーバーが再起動すると、その時の対戦は終わります（README の最後）
-2. **接続先を入れて、WebGL をビルドし直す**（Claude か Codex。Unity のエディタは閉じておく）
+2. ✅ **接続先を入れて、WebGL をビルドし直す**（済）（Claude か Codex。Unity のエディタは閉じておく）
 3. **オンライン対戦を端末2台で確かめる**（合言葉、だれかと、時間切れ、途中で抜ける）
 4. **unityroom に限定公開でアップロードする**（下の 3）
 5. **限定公開の URL で、PC のブラウザとスマホの実機（iPhone の Safari、Android の Chrome）を確かめる**
