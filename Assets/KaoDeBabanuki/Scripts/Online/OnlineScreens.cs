@@ -183,12 +183,12 @@ namespace KaoDeBabanuki.Core
                     if(session.Defense&&lastPhotoTurn!=session.Turn){
                         onlinePhotos.Add(new RoundRecord{face=face});lastPhotoTurn=session.Turn;EventFx("SNAPSHOT",m.side);
                     }
-                    sound.Play("TENSION");return;
+                    return;
                 case "result":
                     session.Apply(m,Now);bool joker=m.card=="JOKER";
                     if(session.Defense&&onlinePhotos.Count>0)onlinePhotos[onlinePhotos.Count-1].joker=joker;
                     Announce(session.Defense?(joker?"GOT_JOKER":"GOT_SAFE"):(joker?"YOU_JOKER":"YOU_SAFE"));
-                    sound.Play(joker?"JOKER":"PAIR");StartCoroutine(OnlineDraw(m));return;
+                    StartCoroutine(OnlineDraw(m));return;
                 case "finished":
                     bool wasPlaying=screen==ScreenId.OnlinePlay;
                     session.Apply(m,Now);
@@ -203,12 +203,11 @@ namespace KaoDeBabanuki.Core
         IEnumerator OnlineDraw(Packet m)
         {
             yield return Draw(m.side,session.Defense,m.card=="JOKER");
+            sound.Play(m.card=="JOKER"?"JOKER":"PAIR");
             EventFx(m.pair?"PAIR":"JOKER",m.side);
             if(!m.pair){
-                int sounded=0;
                 for(float t=0;t<.55f;t+=Time.deltaTime){
-                    int count=Mathf.Min(m.swaps,1+(int)(t/.55f*m.swaps));
-                    while(sounded<count){sound.Play("SHUFFLE");sounded++;}
+
                     float angle=t/.55f*m.swaps*Mathf.PI;
                     for(int i=0;i<2;i++)SetCard(i,"BACK",1180+(i==0?-1:1)*120*Mathf.Cos(angle),600+(i==0?-1:1)*45*Mathf.Sin(angle),166,235,0);
                     yield return null;
@@ -221,6 +220,7 @@ namespace KaoDeBabanuki.Core
         {
             float dt=Time.deltaTime;
             TickFace(dt,session.Joker,remoteSide==session.Joker,1,session.Defense&&!session.Waiting);
+            HeartbeatEffect(dt);
             float k=Mathf.Clamp01((Now-blendTime)/.1f);
             rivalFace.gazeX=Mathf.Lerp(fromFace.gazeX,toFace.gazeX,k);rivalFace.gazeY=Mathf.Lerp(fromFace.gazeY,toFace.gazeY,k);
             rivalFace.mouth=Mathf.Lerp(fromFace.mouth,toFace.mouth,k);rivalFace.brow=Mathf.Lerp(fromFace.brow,toFace.brow,k);

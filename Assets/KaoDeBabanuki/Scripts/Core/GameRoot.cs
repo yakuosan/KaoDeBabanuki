@@ -7,12 +7,12 @@ namespace KaoDeBabanuki.Core
     public sealed partial class GameRoot : MonoBehaviour
     {
         public Font[] fonts;
-        [HideInInspector] public int productionMusicLoops;
+        [HideInInspector] public bool useTitleLoop;
         public Canvas canvas;
         void Start()
         {
 #if UNITY_EDITOR
-            productionMusicLoops=Audio.SfxSynth.IdentifyProductionLoops();
+            useTitleLoop=Audio.SfxSynth.IsBonDanceRecording();
 #endif
             StartGame();
         }
@@ -46,7 +46,11 @@ namespace KaoDeBabanuki.Core
         public static SaveData Load()
         {
             var save=new SaveData();
-            if(PlayerPrefs.HasKey(Key)) JsonUtility.FromJsonOverwrite(PlayerPrefs.GetString(Key),save);
+            if(PlayerPrefs.HasKey(Key)){
+                // Older saves without volume fields used the original full-volume defaults.
+                save.bgmVolume=save.seVolume=10;
+                JsonUtility.FromJsonOverwrite(PlayerPrefs.GetString(Key),save);
+            }
             return save;
         }
         public void Store() { PlayerPrefs.SetString(Key, JsonUtility.ToJson(this)); PlayerPrefs.Save(); }

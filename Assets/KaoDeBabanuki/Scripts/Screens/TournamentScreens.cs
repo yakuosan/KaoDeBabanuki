@@ -57,7 +57,7 @@ namespace KaoDeBabanuki.Core
         void Board(bool free)
         {
             ClearScreen();mode=free?GameMode.Free:GameMode.Story;screen=free?ScreenId.Free:ScreenId.Board;
-            sound.Music("BGM_STORY");BaseScene(false,false,false);stage.Paper(960,530,1650,940,"9C7A55",95);
+            BaseScene(false,false,false);stage.Paper(960,530,1650,940,"9C7A55",95);
             stage.Paper(960,145,1430,90,"F3E9D2",98);
             stage.Label(data.Say(free?"MENU_FREE":"BOARD_TITLE"),960,145,1390,85,43,100,"1E1B18",3);
             foreach(int pin in new[]{285,1635})stage.Paper(pin,145,24,24,"C9A24A",101,Shape.Ellipse);
@@ -83,7 +83,7 @@ namespace KaoDeBabanuki.Core
         void DailyScreen()
         {
             ClearScreen();mode=GameMode.Daily;screen=ScreenId.Daily;BaseScene(false,true,false);
-            sound.Music("BGM_MATCH");daily=new DailyOpponent(DateTime.Today,data.profiles);var p=data.profiles[daily.index];
+            daily=new DailyOpponent(DateTime.Today,data.profiles);var p=data.profiles[daily.index];
             stage.Paper(960,230,900,103,"F3E9D2",91);stage.Label("本日の相手　"+p.name,960,230,860,100,55,93,"1E1B18",3);
             new FaceRig(stage,p.id,960,495,145,10);
             string key="DAILY_TWIST_"+daily.twist.ToString().ToUpperInvariant();
@@ -144,7 +144,6 @@ namespace KaoDeBabanuki.Core
         {
             string folder=Path.Combine(Application.persistentDataPath,"Shots");Directory.CreateDirectory(folder);
             WriteShot(Path.Combine(folder,DateTime.Now.ToString("yyyyMMdd-HHmmss-fffffff")+".png"));
-            sound.Play("SHUTTER");
         }
 #if UNITY_WEBGL && !UNITY_EDITOR
         [System.Runtime.InteropServices.DllImport("__Internal")]

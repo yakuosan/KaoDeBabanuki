@@ -9,61 +9,87 @@ namespace KaoDeBabanuki.Tests
 {
     public class AudioTests
     {
-        const string Folder="Assets/KaoDeBabanuki/Resources/Audio/";
         GameObject owner;
         [SetUp] public void Setup(){owner=new GameObject("Audio test");}
         [TearDown] public void Cleanup(){UnityEngine.Object.DestroyImmediate(owner);}
 
-        static void WriteTone(string path)
+        [TestCase("SE_CLICK")][TestCase("BGM_TITLE")][TestCase("JINGLE_WIN")]
+        public void ImportedFileOverridesFallback(string id)
         {
-            using(var wav=new BinaryWriter(File.Create(path))){
-                const int samples=4410;
-                wav.Write("RIFF".ToCharArray());wav.Write(36+samples*2);wav.Write("WAVEfmt ".ToCharArray());
-                wav.Write(16);wav.Write((short)1);wav.Write((short)1);wav.Write(44100);wav.Write(88200);
-                wav.Write((short)2);wav.Write((short)16);wav.Write("data".ToCharArray());wav.Write(samples*2);
-                for(int i=0;i<samples;i++)wav.Write((short)(2000*Math.Sin(i*.1)));
-            }
-            AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
+            var missing=new SfxSynth(owner,loadClip:path=>null);
+            var fallback=missing.Resolve(id);
+            if(id.StartsWith("SE_")){
+                Assert.NotNull(fallback);
+                UnityEngine.Object.DestroyImmediate(fallback);
+            }else Assert.IsNull(fallback);
+
+            var imported=Resources.Load<AudioClip>("Audio/"+id);
+            Assert.NotNull(imported);
+            Assert.AreSame(imported,new SfxSynth(owner).Resolve(id));
         }
-        [TestCase("SE_")][TestCase("BGM_")][TestCase("JINGLE_")]
-        public void ImportedFileOverridesFallback(string prefix)
+        [Test] public void UnlistedSoundsCannotFallBackOrPlay()
         {
-            string id=prefix+"TEST_"+Guid.NewGuid().ToString("N"),path=Folder+id+".wav";
-            var bank=new SfxSynth(owner);var fallback=bank.Resolve(id);
-            if(prefix=="SE_"){Assert.NotNull(fallback);UnityEngine.Object.DestroyImmediate(fallback);}
-            else Assert.IsNull(fallback);
-            try{
-                WriteTone(path);
-                bank=new SfxSynth(owner);
-                var imported=AssetDatabase.LoadAssetAtPath<AudioClip>(path);
-                Assert.NotNull(imported);Assert.AreSame(imported,bank.Resolve(id));
-                var importer=(AudioImporter)AssetImporter.GetAtPath(path);
-                Assert.AreEqual(prefix=="BGM_"?AudioClipLoadType.Streaming:AudioClipLoadType.DecompressOnLoad,importer.defaultSampleSettings.loadType);
-                var web=importer.GetOverrideSampleSettings("WebGL");
-                Assert.AreEqual(.5f,web.quality,.001f);
-            }finally{AssetDatabase.DeleteAsset(path);}
+            var bank=new SfxSynth(owner,loadClip:path=>throw new AssertionException(path));
+            Assert.IsNull(bank.Resolve("SE_CURSOR"));
+            bank.Play("CURSOR");
+            bank.Music("BGM_UNKNOWN");
+            Assert.AreEqual(1,owner.GetComponents<AudioSource>().Length);
         }
         [Test] public void MusicCrossfadesAndDucksAtTheSpecifiedTimes()
         {
-            string first="BGM_TEST_"+Guid.NewGuid().ToString("N"),second="BGM_TEST_"+Guid.NewGuid().ToString("N");
+            var bank=new SfxSynth(owner);
+            float title=bank.Gain("BGM_TITLE"),match=bank.Gain("BGM_MATCH");
+            bank.Music("BGM_TITLE");bank.Tick(.5f);bank.Music("BGM_MATCH");
+            var sources=owner.GetComponents<AudioSource>();
+            bank.Tick(.25f);Assert.AreEqual(title*.5f,sources[1].volume);Assert.AreEqual(match*.5f,sources[2].volume);
+            bank.Music("BGM_MATCH");bank.Tick(.25f);
+            Assert.IsNull(sources[1].clip);Assert.AreEqual(match,sources[2].volume);
+            bank.Quiet=true;bank.Tick(.2f);Assert.AreEqual(match*.5f,sources[2].volume);
+            bank.Quiet=false;bank.Tick(.2f);Assert.AreEqual(match*.75f,sources[2].volume);
+            bank.Tick(.2f);Assert.AreEqual(match,sources[2].volume);
+        }
+        [TestCase("JINGLE_WIN")][TestCase("JINGLE_LOSE")]
+        public void ResultStopsMusicUntilNextScreenFadesIn(string id)
+        {
+            var bank=new SfxSynth(owner);
+            bank.Music("BGM_TITLE");bank.Tick(.5f);
+            bank.Music("BGM_MATCH");bank.Tick(.1f);
+            bank.Music(id);bank.Tick(30);
+            var sources=Array.FindAll(owner.GetComponents<AudioSource>(),s=>s.clip!=null);
+            Assert.AreEqual(1,sources.Length);Assert.AreEqual(id,sources[0].clip.name);
+            Assert.IsFalse(sources[0].loop);
+            bank.Music("BGM_TITLE");
+            var next=Array.Find(owner.GetComponents<AudioSource>(),s=>s.clip!=null);
+            Assert.AreEqual("BGM_TITLE",next.clip.name);Assert.AreEqual(0,next.volume);
+            bank.Tick(.25f);Assert.AreEqual(bank.Gain("BGM_TITLE")*.5f,next.volume);
+        }
+        [Test] public void NewSaveUsesSixAndEightAndExistingVolumesArePreserved()
+        {
+            const string key="kdb_save_v1";
+            string previous=PlayerPrefs.HasKey(key)?PlayerPrefs.GetString(key):null;
             try{
-                WriteTone(Folder+first+".wav");WriteTone(Folder+second+".wav");
-                var bank=new SfxSynth(owner);bank.Music(first);bank.Tick(.5f);bank.Music(second);
-                var sources=owner.GetComponents<AudioSource>();
-                bank.Tick(.25f);Assert.AreEqual(.5f,sources[1].volume);Assert.AreEqual(.5f,sources[2].volume);
-                bank.Tick(.25f);Assert.IsNull(sources[1].clip);Assert.AreEqual(1,sources[2].volume);
-                bank.Quiet=true;bank.Tick(.2f);Assert.AreEqual(.5f,sources[2].volume);
-                bank.Quiet=false;bank.Tick(.2f);Assert.AreEqual(.75f,sources[2].volume);
-                bank.Tick(.2f);Assert.AreEqual(1,sources[2].volume);
+                PlayerPrefs.DeleteKey(key);
+                var save=Core.SaveData.Load();
+                Assert.AreEqual(6,save.bgmVolume);Assert.AreEqual(8,save.seVolume);
+                PlayerPrefs.SetString(key,"{}");
+                Assert.AreEqual(10,Core.SaveData.Load().bgmVolume);Assert.AreEqual(10,Core.SaveData.Load().seVolume);
+                foreach(int value in new[]{0,3,10}){
+                    save.bgmVolume=value;save.seVolume=10-value;save.Store();
+                    save=Core.SaveData.Load();
+                    Assert.AreEqual(value,save.bgmVolume);Assert.AreEqual(10-value,save.seVolume);
+                }
             }finally{
-                AssetDatabase.DeleteAsset(Folder+first+".wav");AssetDatabase.DeleteAsset(Folder+second+".wav");
+                if(previous==null)PlayerPrefs.DeleteKey(key);else PlayerPrefs.SetString(key,previous);
+                PlayerPrefs.Save();
             }
         }
-        [Test] public void ProductionCatalogResolvesAll24RecordingsWithImporterSettings()
+        [Test] public void ProductionCatalogResolvesAll11RecordingsWithImporterSettings()
         {
             var bank=new SfxSynth(owner);
             var ids=System.Text.RegularExpressions.Regex.Matches(Resources.Load<TextAsset>("Data/audio").text,@"""([A-Z_]+)""");
-            Assert.AreEqual(24,ids.Count);
+            string[] expected="BGM_TITLE BGM_MATCH JINGLE_WIN JINGLE_LOSE SE_CLICK SE_DRAW SE_PAIR SE_JOKER SE_LAUGH SE_TIMER SE_MATCHED".Split(' ');
+            CollectionAssert.AreEquivalent(expected,Array.ConvertAll(Resources.LoadAll<AudioClip>("Audio"),clip=>clip.name));
+            Assert.AreEqual(expected.Length,ids.Count);
             foreach(System.Text.RegularExpressions.Match entry in ids){
                 string id=entry.Groups[1].Value;
                 var clip=Resources.Load<AudioClip>("Audio/"+id);
@@ -73,9 +99,9 @@ namespace KaoDeBabanuki.Tests
                 Assert.AreEqual(.5f,importer.GetOverrideSampleSettings("WebGL").quality,.001f,id);
             }
         }
-        [Test] public void BothProductionSongsMatchTheLoopRecordings()
+        [Test] public void TitleMatchesTheLoopRecording()
         {
-            Assert.AreEqual(3,SfxSynth.IdentifyProductionLoops());
+            Assert.IsTrue(SfxSynth.IsBonDanceRecording());
         }
         [Test] public void PublishedCreditsIncludeTheSuppliedAuthorsAndSources()
         {
@@ -90,14 +116,14 @@ namespace KaoDeBabanuki.Tests
                 StringAssert.Contains(cells[3].Trim(),credits);
                 entries++;
             }
-            Assert.AreEqual(24,entries);
+            Assert.AreEqual(11,entries);
         }
-        [Serializable] class Levels {public float SE_BUBBLE,BGM_MATCH;}
+        [Serializable] class Levels {public float SE_CLICK,BGM_MATCH;}
         [Test] public void ResourcesGainsAreAppliedByFullId()
         {
             var expected=JsonUtility.FromJson<Levels>(Resources.Load<TextAsset>("Data/audio").text);
             var bank=new SfxSynth(owner);
-            Assert.AreEqual(expected.SE_BUBBLE,bank.Gain("SE_BUBBLE"));
+            Assert.AreEqual(expected.SE_CLICK,bank.Gain("SE_CLICK"));
             Assert.AreEqual(expected.BGM_MATCH,bank.Gain("BGM_MATCH"));
             Assert.AreEqual(1,bank.Gain("SE_UNKNOWN"));
         }

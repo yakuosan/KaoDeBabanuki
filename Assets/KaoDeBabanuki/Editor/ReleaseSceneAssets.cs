@@ -23,7 +23,7 @@ namespace KaoDeBabanuki.Editor
             foreach(var obj in scene.GetRootGameObjects()){
                 var game=obj.GetComponent<GameRoot>();
                 if(!game)continue;
-                game.productionMusicLoops=Audio.SfxSynth.IdentifyProductionLoops();
+                game.useTitleLoop=Audio.SfxSynth.IsBonDanceRecording();
                 if((report.summary.options & BuildOptions.Development)!=0)continue;
                 // Keep the full body font; substitute only the three display fonts in the build copy.
                 for(int i=1;i<game.fonts.Length;i++){

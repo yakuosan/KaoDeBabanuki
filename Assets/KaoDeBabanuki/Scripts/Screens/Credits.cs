@@ -32,7 +32,7 @@ namespace KaoDeBabanuki.Core
                     string url=row[3].Trim();
                     entries.Add(row[1].Trim()+"　／　"+row[2].Trim()+"\n"+url);
                 }
-                if(entries.Count>0){sections.Add("音楽・効果音　OpenTracks（旧 DOVA-SYNDROME）／ 効果音ラボ");sections.AddRange(entries);}
+                if(entries.Count>0){sections.Add("音楽・効果音　OpenTracks（旧 DOVA-SYNDROME）");sections.AddRange(entries);}
             }
             return string.Join("\n\n",sections);
         }

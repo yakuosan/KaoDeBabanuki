@@ -28,7 +28,7 @@ namespace KaoDeBabanuki.Core
             input=new PlayerFaceInput{InvertWheel=save.invertWheel};nerves=new NervousSystem();face=default;
             stage.Paper(315,760,570,580,"B5864F",100);
             stage.Paper(315,760,522,532,"5D6B73",102);
-            player=new FaceRig(stage,"kaoru",315,760,205,104);player.SweatDrop=()=>sound.Play("SWEAT");player.ClipTo(315,760,522,532);
+            player=new FaceRig(stage,"kaoru",315,760,205,104);player.ClipTo(315,760,522,532);
             // The lower TV bezel clips the puppet at the bottom of the screen.
             stage.Paper(315,1038,570,24,"B5864F",153);
             stage.Paper(261,460,462,56,network?"3E5A7A":"D2462F",154);

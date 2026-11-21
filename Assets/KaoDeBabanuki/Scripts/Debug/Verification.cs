@@ -60,7 +60,7 @@ namespace KaoDeBabanuki.Core
             }
             if(round==2){
                 rivalFace.mouth=.2f;
-                if(elapsed>=nextTell){nextTell+=1;if(rng.Value()<(joker?.7f:.15f)){sound.Play("KACHI");EventFx("KACHI",hover);}}
+                if(elapsed>=nextTell){nextTell+=1;if(rng.Value()<(joker?.7f:.15f)){EventFx("KACHI",hover);}}
             }
         }
         partial void RecordDecision(Decision d,double[] signals,int truth,bool laughed,RoundRecord rec)

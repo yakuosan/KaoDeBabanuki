@@ -65,7 +65,7 @@ namespace KaoDeBabanuki.Core
         public bool shake=true;
         public bool tomeTutorialCompleted;
         public bool NeedsTomeTutorial(string id)=>id=="tome"&&!tomeTutorialCompleted;
-        public int bgmVolume=10,seVolume=10,textSpeed=1;
+        public int bgmVolume=6,seVolume=8,textSpeed=1;
         public int[] losses=new int[6];
         public Memory misaki=new Memory(),gen=new Memory(),mirror=new Memory();
         public Memory Learning(string id)

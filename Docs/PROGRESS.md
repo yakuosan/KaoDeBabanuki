@@ -176,3 +176,20 @@
 - タッチでは一時停止札が局ロゴを隠し、右のつまみが読み札とヒントの台紙にかかったため、装飾と台紙を移動した（Q-009）。再撮影で文字・操作札の収まりを確認した。16:10 は上下、横長スマホは左右に舞台の余白が出る。
 - `online.json` の接続先は空。公開版タイトルでは「準備中」、エディタ・開発版では空のときだけローカル中継を使う。WebGL の配布データ内の IL2CPP メタデータと、両プラットフォームのゲームアセンブリで開発用 URL とプレイログの文字列、撮影・デバッグ機能の除外を確認した。待合室の写真は撮影用ビルドのもの。公開用ビルドでもタイトルの無効ボタンを押して同画面に留まること、設定から音のクレジットまで移動できることを別途確認した。
 - Unity 2022.3.62f3 の batchmode で EditMode 80 件成功、失敗 0 件（`Logs/M5-tests.xml`）。macOS と WebGL のリリースビルドが成功（`Logs/M5-mac.log`、`Logs/M5-web-release.log`）。Windows 用ビルドサポートは未導入。成果物は `Builds/macOS/KaoDeBabanuki.app` と `Builds/WebGL/`。
+
+## v1.6.2　鳴らす音を最低限に（2026-11-21）
+
+Codex が実装とテスト・ビルドまで行い、使用上限に達したため、成果の確認・記録・コミットを Claude が引き継いだ。
+
+- 鳴らす音を SPEC 10-4 の11個（BGM_TITLE、BGM_MATCH、JINGLE_WIN、JINGLE_LOSE、SE_CLICK、SE_DRAW、SE_PAIR、SE_JOKER、SE_LAUGH、SE_TIMER、SE_MATCHED）に限定した。廃止の13個は呼び出しを削除し、`SfxSynth` は audio.json に無い ID を仮音でも鳴らさない。汗・しゃぼん玉・メガネ・ハンコ・脈打ちなどの見た目の演出は残した。
+- BGM は試合以外すべてで BGM_TITLE（画面が変わっても鳴らし直さない）、試合中（決勝・オンライン・日替わりの試合）は BGM_MATCH。結果ではジングルの前に BGM を止め、ジングル後は無音、次の画面で BGM をフェードイン。判断前に BGM を50%に下げる動きは残した。
+- bon dance のループ区間（21.7〜83.7秒）は維持し、絵巻物のループ処理と SHA-256 照合を削除した。
+- 廃止した13個の音声ファイルと .meta を削除し、audio.json とクレジット画面から外した。クレジットの見出しは「OpenTracks（旧 DOVA-SYNDROME）」のみ。
+- 設定の初期値を BGM 6、SE 8 にした。音量の項目を持つ既存セーブはその値のまま、音量の項目が無い古いセーブは従来どおり10として読む。
+- テスト・ビルドは、エディタが開いていて本体のプロジェクトを batchmode で開けなかったため（`Logs/v1.6.2-editor-lock.log`）、同じ内容のコピー（Assets・ProjectSettings の差分なしを確認）で実行した。
+  - EditMode 84件成功、失敗0件（`Logs/v1.6.2-tests.xml`）
+  - macOS・WebGL のリリースビルドが成功（`Logs/v1.6.2-mac.log`、`Logs/v1.6.2-web.log`）。成果物は `Builds/macOS/KaoDeBabanuki.app` と `Builds/WebGL/`
+- WebGL の `Builds/WebGL/` 全体：M5 の 19,139,633 バイト → **13,822,909 バイト（13.82 MB）**、5,316,724 バイト減。
+  - `Build/WebGL.data.gz` 13,866,121 → 8,552,040
+  - `Build/WebGL.wasm.gz` 5,144,347 → 5,141,703
+- 未確認：実際に耳で聞いた音量・静かさのバランス、スマホ実機。

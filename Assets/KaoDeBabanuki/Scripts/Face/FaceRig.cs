@@ -86,7 +86,6 @@ namespace KaoDeBabanuki.Face
             }
             return stage.Paper(x*r,y*r,w*r,h*r,color,depth+z,shape,head,r<120?Layer.Pxs:Layer.Ps);
         }
-        public System.Action SweatDrop;
         public void Pose(FaceState f,float dt)
         {
             float k=1-Mathf.Exp(-18*dt);
@@ -113,7 +112,6 @@ namespace KaoDeBabanuki.Face
             for(int i=0;i<3;i++)
             {
                 bool wet=f.sweat>.15f+i*.30f;
-                if(wet&&descent[i]==0&&dt>0)SweatDrop?.Invoke();
                 descent[i]=Mathf.MoveTowards(descent[i],wet?1:0,dt/(wet?.25f:.2f));
                 float t=descent[i],length=(1.75f-sy[i])*t;
                 drops[i].gameObject.SetActive(t>0);threads[i].gameObject.SetActive(t>0);

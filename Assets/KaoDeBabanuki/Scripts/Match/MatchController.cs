@@ -39,7 +39,7 @@ namespace KaoDeBabanuki.Core
         float heartbeat;
         readonly List<RoundRecord> rounds=new List<RoundRecord>();
         sealed class RoundRecord { public FaceState face;public string reason,memo;public Decision decision;public bool joker,laugh; }
-        void Boot(){data=new GameData(rng);sound=new SfxSynth(gameObject,productionMusicLoops);save=SaveData.Load();sound.Volume=save.seVolume/10f;sound.MusicVolume=save.bgmVolume/10f;tutorialDone=save.tutorialCompleted;screenFx=Camera.main.gameObject.AddComponent<StageLight>();Title();}
+        void Boot(){data=new GameData(rng);sound=new SfxSynth(gameObject,useTitleLoop);save=SaveData.Load();sound.Volume=save.seVolume/10f;sound.MusicVolume=save.bgmVolume/10f;tutorialDone=save.tutorialCompleted;screenFx=Camera.main.gameObject.AddComponent<StageLight>();Title();}
         int Deal()=>forced<0?rng.Next(0,2):forced;
         static string Side(int side)=>side==0?"左":"右";
         bool InputReady=>!rotateCover&&!paused&&Time.frameCount!=resumeFrame;
@@ -49,7 +49,7 @@ namespace KaoDeBabanuki.Core
         {
             StopAllCoroutines();ClearScreen();screen=ScreenId.Match;sandbox=false;playing=true;round=index;profile=data.profiles[index].ForMatch(save.habit);
             if(mode==GameMode.Daily)daily.Apply(profile);
-            sound.Music(index==5?"BGM_FINAL":"BGM_MATCH");
+            sound.Music("BGM_MATCH");
             brain=new OpponentBrain(profile,rng);RestoreLearning();rules=new MatchRules(Deal());rounds.Clear();rivalFace=default;
             BuildMatchStage(profile.id,profile.name,index,false);StartCoroutine(Play());
         }
@@ -57,7 +57,6 @@ namespace KaoDeBabanuki.Core
         {
             stage.Art("BG_STAGE",960,540,1920,1080,0);
             rival=new FaceRig(stage,avatar,1180,375,140,10);
-            rival.SweatDrop=()=>sound.Play("SWEAT");
             if(network)rival.OnlineTie();
             stage.Art("FG_KOTATSU",960,540,1920,1080, 60,shadow:Layer.P);
             for(int i=0;i<2;i++)
@@ -122,13 +121,12 @@ namespace KaoDeBabanuki.Core
             if(!playing){OtherScreens();return;}
             float dt=Time.deltaTime;
             TickFace(dt,rules.Joker,defending&&touch==rules.Joker,profile.pressure,defending);
-            MobileHud();HeartbeatEffect();UpdateBroadcast(dt);rival.Pose(rivalFace,dt);
+            MobileHud();HeartbeatEffect(dt);UpdateBroadcast(dt);rival.Pose(rivalFace,dt);
             if(observe){
                 sampler.Tick(dt,touch,sampleDwell,input.Cursor.x,face);
                 if(human&&Confirm)manualPick=CardAt(input.Cursor,true);
             }
             if(laughBar)Gauge(laughBar,brain.Laugh,1440,300);
-            heartbeat-=dt;if(face.nervous>.7f&&heartbeat<=0){sound.Play("HEARTBEAT");heartbeat=Mathf.Lerp(.9f,.5f,(face.nervous-.7f)/.3f);}
             if(!defending){
                 hand.gameObject.SetActive(!TouchControls.Active||hover>=0);bamboo.gameObject.SetActive(hand.gameObject.activeSelf);
             }
@@ -255,7 +253,7 @@ namespace KaoDeBabanuki.Core
             float nextLine=Time.time+rng.Range(2,3.5f);
             for(int visit=0;visit<visits||human;visit++)
             {
-                touch=-1;sampleDwell=false;var to=Tip(target);sound.Play("FINGER_MOVE");
+                touch=-1;sampleDwell=false;var to=Tip(target);
                 for(float t=0;t<.35f;t+=Time.deltaTime){if(!human)brain.TickLaugh(Time.deltaTime,face.Funny,false);Arm(Vector2.Lerp(from,to,Tween.Sine(t/.35f))+Vector2.up*(6*Mathf.Sin(t*4*Mathf.PI)));yield return null;}
                 touch=target;Arm(to);float stay=rng.Range(1.6f,2.4f);
                 bool manual=false;
@@ -275,12 +273,12 @@ namespace KaoDeBabanuki.Core
             if(poker){Speak("POKER");yield return new WaitForSeconds(1.2f);}
             if(laughed||human)d.side=target;touch=d.side;var chosen=Tip(d.side);
             if(laughed){Speak("LAUGH");sound.Play("LAUGH");EventFx("LAUGH",d.side);}
-            else{Announce("DECIDE");Speak("DECIDE");sound.Play("TENSION");EventFx("DECIDE",d.side);
+            else{Announce("DECIDE");Speak("DECIDE");EventFx("DECIDE",d.side);
                 for(float t=0;t<.8f;t+=Time.deltaTime){Arm(chosen+Vector2.right*(3*Mathf.Sin(t*Mathf.PI*25)));yield return null;}}
             int truth=rules.Joker;bool joker=d.side==truth;
             string reason=Reason(d);
             var rec=new RoundRecord{face=face,reason=reason,decision=d,joker=joker,laugh=laughed};
-            rounds.Add(rec);EventFx("SNAPSHOT",d.side);sound.Play("SHUTTER");touch=-1;
+            rounds.Add(rec);EventFx("SNAPSHOT",d.side);touch=-1;
             yield return Draw(d.side,true,joker);speech.text=reason;
             yield return new WaitForSeconds(1.35f);
             rules.Draw(d.side,Deal());RecordDecision(d,signals,truth,laughed,rec);
@@ -307,7 +305,7 @@ namespace KaoDeBabanuki.Core
                 int tapped=TouchControls.Tap&&InputReady?CardAt(TouchControls.Point,false):-1;
                 bool pick=TouchControls.Active?tapped>=0&&tapped==hover:Confirm;
                 int next=TouchControls.Active?(tapped>=0?tapped:hover):CardAt(input.Cursor,false);
-                if(hover!=next){hover=next;elapsed=0;rivalFace=default;if(hover>=0)sound.Play("CURSOR");}
+                if(hover!=next){hover=next;elapsed=0;rivalFace=default;}
                 elapsed+=Time.deltaTime;idle+=Time.deltaTime;
                 if(round==4){
                     bubbleProgress+=Time.deltaTime/AttackTells.BubbleInterval(elapsed>=.2f&&hover==rules.Joker);
@@ -348,10 +346,9 @@ namespace KaoDeBabanuki.Core
         }
         IEnumerator Shuffle(bool nextDefense)
         {
-            int sounded=0,swaps=rng.Next(0,4);int start=rules.Joker^(swaps%2);
+            int swaps=rng.Next(0,4);int start=rules.Joker^(swaps%2);
             for(float t=0;t<1;t+=Time.deltaTime){
                 int step=Mathf.Min(swaps,(int)(t/.3f));
-                while(sounded<Mathf.Min(step+1,swaps)){sound.Play("SHUFFLE");sounded++;}
                 float a=step<swaps?Tween.Sine((t-step*.3f)/.3f)*Mathf.PI:0;
                 for(int i=0;i<2;i++){
                     float sign=((i^start^(step%2))==0?-1:1);

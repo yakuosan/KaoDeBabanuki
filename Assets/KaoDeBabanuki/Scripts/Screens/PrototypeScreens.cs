@@ -14,7 +14,7 @@ namespace KaoDeBabanuki.Core
         sealed class Tag
         {
             public Transform root;public SpriteRenderer paper;public Rect hit;public Action action;
-            public bool hovered;public Vector3 shadowOrigin;
+            public Vector3 shadowOrigin;
         }
         readonly List<Tag> tags=new List<Tag>();
         FaceRig resultFace;
@@ -32,6 +32,7 @@ namespace KaoDeBabanuki.Core
         }
         void BaseScene(bool banner,bool table,bool dark)
         {
+            if(screen!=ScreenId.OnlineResult)sound.Music("BGM_TITLE");
             stage.Art(banner?"BG_STAGE_BANNER":"BG_STAGE",960,540,1920,1080,0);
             if(table)stage.Art("FG_KOTATSU",960,540,1920,1080,3,shadow:Layer.P);
             stage.Art("FG_CURTAIN",960,540,1920,1080,82);
@@ -54,7 +55,7 @@ namespace KaoDeBabanuki.Core
         }
         void Title()
         {
-            ClearScreen();sound.Music("BGM_TITLE");screen=ScreenId.Title;BaseScene(false,true,true);
+            ClearScreen();screen=ScreenId.Title;BaseScene(false,true,true);
             stage.Art("UI_LOGO_TITLE",960,280,1920,560,94);
             titleFace=new FaceRig(stage,"kaoru",960,685,140,12);input=new PlayerFaceInput{InvertWheel=save.invertWheel};face=default;
             TagButton(288,925,data.Say("MENU_STORY"),EnterTournament);
@@ -68,7 +69,7 @@ namespace KaoDeBabanuki.Core
         }
         void Dialogue(int index,List<string> ids,Action finished)
         {
-            ClearScreen();sound.Music("BGM_STORY");storyIds=ids;afterStory=finished;screen=ScreenId.Story;round=index;profile=data.profiles[index];BaseScene(true,false,false);
+            ClearScreen();storyIds=ids;afterStory=finished;screen=ScreenId.Story;round=index;profile=data.profiles[index];BaseScene(true,false,false);
             storyLeft=new FaceRig(stage,"kaoru",480,520,190,10);shownOpponent=profile.id;storyRight=new FaceRig(stage,profile.id,1440,520,190,10);
             stage.Paper(960,910,1700,240,"F3E9D2",200);stage.Paper(120,910,18,240,"D2462F",202);
             stage.Paper(295,775,290,66,"1E1B18",204);speakerText=stage.Label("",295,775,280,64,38,206,"F3E9D2",1);
@@ -117,7 +118,6 @@ namespace KaoDeBabanuki.Core
             for(int i=0;i<tags.Count;i++){
                 var tag=tags[i];if(tag.action==null)continue;
                 bool over=tag.hit.Contains(cursor);
-                if(over&&!tag.hovered)sound.Play("CURSOR");tag.hovered=over;
                 float k=1-Mathf.Exp(-Time.unscaledDeltaTime*24);
                 tag.root.localRotation=Quaternion.Lerp(tag.root.localRotation,Quaternion.Euler(0,0,over?2.5f:0),k);
                 tag.paper.color=Color.Lerp(tag.paper.color,over?Stage.ColorOf("E0B232"):Color.white,k);
