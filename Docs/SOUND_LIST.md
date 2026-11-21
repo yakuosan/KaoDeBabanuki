@@ -1,5 +1,7 @@
 # 音のリスト（BGM・ジングル・効果音）
 
+> **v1.6.2（2026-11-21）**：音を最低限に絞りました。今鳴らすのは BGM_TITLE、BGM_MATCH、JINGLE_WIN、JINGLE_LOSE、SE_CLICK、SE_DRAW、SE_PAIR、SE_JOKER、SE_LAUGH、SE_TIMER、SE_MATCHED の11個だけです（SPEC 10-4）。下の表のほかの音は廃止で、探す必要はありません。
+
 「カオでババぬき」で使う音の一覧です。素材サイトで探す、作る、依頼する、どの場合もこの表をもとに選んでください。
 置き場所と差し替えの仕組みは SPEC 10-2、クレジットの書き方は SPEC 10-3 です。
 
