@@ -7,8 +7,15 @@ namespace KaoDeBabanuki.Core
     public sealed partial class GameRoot : MonoBehaviour
     {
         public Font[] fonts;
+        [HideInInspector] public int productionMusicLoops;
         public Canvas canvas;
-        void Start() => StartGame();
+        void Start()
+        {
+#if UNITY_EDITOR
+            productionMusicLoops=Audio.SfxSynth.IdentifyProductionLoops();
+#endif
+            StartGame();
+        }
         partial void StartGame();
     }
 

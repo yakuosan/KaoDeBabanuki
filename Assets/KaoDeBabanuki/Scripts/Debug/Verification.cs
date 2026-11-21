@@ -13,18 +13,24 @@ namespace KaoDeBabanuki.Core
     public sealed partial class GameRoot
     {
         SaveData save;
-        bool debug,immuneLine,wasFunny;
+        bool immuneLine,wasFunny;
+        float nextTell,glanceUntil;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        bool debug;
         int speed;
         readonly List<long> logOffsets=new List<long>();
         Decision latest;
         double[] latestSignals;
-        float nextTell,glanceUntil;
         string LogPath;
         void Awake(){LogPath=Path.Combine(Application.persistentDataPath,"playlog.csv");}
+#endif
         partial void RestoreLearning()
         {
             brain.Load(save.Learning(profile.id));
-            logOffsets.Clear();latest=null;latestSignals=null;immuneLine=false;wasFunny=false;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            logOffsets.Clear();latest=null;latestSignals=null;
+#endif
+            immuneLine=false;wasFunny=false;
         }
         partial void LearnBubble()
         {
@@ -59,7 +65,10 @@ namespace KaoDeBabanuki.Core
         }
         partial void RecordDecision(Decision d,double[] signals,int truth,bool laughed,RoundRecord rec)
         {
-            latest=d;latestSignals=signals;save.habit.Record(signals,truth);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            latest=d;latestSignals=signals;
+#endif
+            save.habit.Record(signals,truth);
             var memory=save.Learning(profile.id);if(memory!=null)brain.Learn(signals,truth,memory);save.Store();
             string chosen=Side(d.side),reason=MemoReason(d);
             rec.memo=$"{rounds.Count}回目：{reason} → {chosen}を引いた（{(rec.joker?"外れ":"当たり")}）";
@@ -88,20 +97,20 @@ namespace KaoDeBabanuki.Core
             string reason=d.reason<0?"勘":side+(d.sign>0?positive:negative)[d.reason];
             return reason;
         }
-        void FinishLog(bool win)
-        {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
+        partial void FinishLog(bool win)
+        {
             if(logOffsets.Count==0)return;
             try{
                 using(var stream=new FileStream(LogPath,FileMode.Open,FileAccess.Write,FileShare.Read)){
                     foreach(long pos in logOffsets){stream.Position=pos;var b=Encoding.UTF8.GetBytes(win?"勝ち":"負け");stream.Write(b,0,b.Length);}
                 }
             }catch(IOException e){Debug.LogError(e.Message);}
-#endif
         }
+#endif
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         partial void DebugKeys()
         {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
             if(Input.GetKeyDown(KeyCode.F1))debug=!debug;
             if(Input.GetKeyDown(KeyCode.F2))forced=forced==1?-1:forced+1;
             if(Input.GetKeyDown(KeyCode.F3))human=!human;
@@ -109,7 +118,10 @@ namespace KaoDeBabanuki.Core
             if(Input.GetKeyDown(KeyCode.F5)&&playing&&save.Learning(profile.id)!=null){
                 var memory=save.Learning(profile.id);memory.signs=null;memory.miss=null;memory.pending.Clear();Array.Copy(profile.signs,brain.signs,5);Array.Clear(brain.miss,0,5);save.Store();
             }
+        }
 #endif
+        void UpdateLaughResponse()
+        {
             if(playing&&defending&&brain.Laughed&&face.Funny&&!wasFunny&&!immuneLine){
                 Speak("LAUGH_IMMUNE");immuneLine=true;
             }

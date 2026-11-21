@@ -25,14 +25,21 @@ namespace KaoDeBabanuki.Core
         SpriteRenderer[] cards=new SpriteRenderer[2],arm=new SpriteRenderer[3],pins=new SpriteRenderer[2],frames=new SpriteRenderer[2];
         SpriteRenderer defSign,atkSign,laughBar;
         TextMeshProUGUI speech,score,hint;
-        Transform hand,readingTag;
+        Transform hand,readingTag,matchLogo,hintPaper;
         SpriteRenderer bamboo;float rodX;
-        int round,touch=-1,forced=-1,hover=-1;
-        bool playing,defending,observe,human,tutorialDone;
+        int round,touch=-1,hover=-1;
+        bool playing,defending,observe,tutorialDone;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        bool human;
+        int forced=-1;
+#else
+        const bool human=false;
+        const int forced=-1;
+#endif
         float heartbeat;
         readonly List<RoundRecord> rounds=new List<RoundRecord>();
         sealed class RoundRecord { public FaceState face;public string reason,memo;public Decision decision;public bool joker,laugh; }
-        void Boot(){data=new GameData(rng);sound=new SfxSynth(gameObject);save=SaveData.Load();sound.Volume=save.seVolume/10f;sound.MusicVolume=save.bgmVolume/10f;tutorialDone=save.tutorialCompleted;screenFx=Camera.main.gameObject.AddComponent<StageLight>();Title();}
+        void Boot(){data=new GameData(rng);sound=new SfxSynth(gameObject,productionMusicLoops);save=SaveData.Load();sound.Volume=save.seVolume/10f;sound.MusicVolume=save.bgmVolume/10f;tutorialDone=save.tutorialCompleted;screenFx=Camera.main.gameObject.AddComponent<StageLight>();Title();}
         int Deal()=>forced<0?rng.Next(0,2):forced;
         static string Side(int side)=>side==0?"左":"右";
         bool InputReady=>!rotateCover&&!paused&&Time.frameCount!=resumeFrame;
@@ -69,7 +76,7 @@ namespace KaoDeBabanuki.Core
             stage.Paper(0,22,18,48,"F2CDAE",82,Shape.Ellipse,hand);
             stage.Art("FG_CURTAIN",960,540,1920,1080,84);
             stage.Art("FX_SPOT",960,540,1920,1080,86);
-            CreateWipe(network);stage.Art("KTV",180,70,360,140,160);
+            CreateWipe(network);matchLogo=stage.Art("KTV",180,70,360,140,160).transform;
             defSign=stage.Art("UI_DEF",960,540,1920,1080,160);
             atkSign=stage.Art("UI_ATK",960,540,1920,1080,160);
             if(!network){
@@ -93,7 +100,7 @@ namespace KaoDeBabanuki.Core
             }
             stage.Paper(1645,109,TouchControls.Small?464:430,TouchControls.Small?90:50,"EDE3C4",160);
             score=stage.Label("",1645,109,450,TouchControls.Small?88:58,TouchControls.Small?32.5f:26,162,"1E1B18",1);
-            stage.Paper(1465,1050,844,48,"1E1B18",160);
+            hintPaper=stage.Paper(1465,1050,844,48,"1E1B18",160).transform;
             hint=stage.Label("",1465,1050,840,48,24,162,"F3E9D2",1);
             MatchOpened();
         }
@@ -101,6 +108,7 @@ namespace KaoDeBabanuki.Core
         partial void MatchOpened();
         partial void OtherScreens();
         partial void DebugKeys();
+        partial void FinishLog(bool win);
         partial void AttackTell(float dt,float elapsed,bool joker);
         partial void RecordDecision(Decision decision,double[] signals,int truth,bool laughed,RoundRecord record);
         partial void LearnBubble();
@@ -110,7 +118,7 @@ namespace KaoDeBabanuki.Core
             if(OnlineScreen){UpdateOnline();return;}
             if(playing&&(Input.GetKeyDown(KeyCode.Escape)||(!paused&&PauseTap))){if(paused)Resume();else Pause();return;}
             if(paused){UpdateTags();return;}
-            DebugKeys();
+            DebugKeys();UpdateLaughResponse();
             if(!playing){OtherScreens();return;}
             float dt=Time.deltaTime;
             TickFace(dt,rules.Joker,defending&&touch==rules.Joker,profile.pressure,defending);

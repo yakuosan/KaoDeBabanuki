@@ -6,7 +6,10 @@ namespace KaoDeBabanuki.Audio
     {
         sealed class Track
         {
-            public AudioSource source;
+            public AudioSource source,alternate;
+            public double seam;
+            public float loopStart,loopEnd;
+            public bool scheduled,waitingForLoad;
             public string id;
             public float start,gain;
         }
@@ -22,9 +25,26 @@ namespace KaoDeBabanuki.Audio
         public float Volume {set=>effects.volume=value;}
         public float MusicVolume {set{musicVolume=Mathf.Clamp01(value);ApplyMusicVolumes();}}
 
-        public SfxSynth(GameObject owner)
+        readonly int knownLoops;
+#if UNITY_EDITOR
+        public static int IdentifyProductionLoops()
         {
-            this.owner=owner;
+            bool Matches(string id,string expected)
+            {
+                string path="Assets/KaoDeBabanuki/Resources/Audio/"+id+".mp3";
+                if(!System.IO.File.Exists(path))return false;
+                using(var stream=System.IO.File.OpenRead(path))
+                using(var sha=System.Security.Cryptography.SHA256.Create())
+                    return System.BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","").ToLowerInvariant()==expected;
+            }
+            int title=Matches("BGM_TITLE","3506f023f475fd7dbdd70dbfc59f5dba33f7e37b5726605129b14f151a68c23c")?1:0;
+            int final=Matches("BGM_FINAL","550556af6147fd9007f74944c0552955bd68e371d0b62ce5269baf87988d0b76")?2:0;
+            return title|final;
+        }
+#endif
+        public SfxSynth(GameObject owner,int knownLoops=0)
+        {
+            this.owner=owner;this.knownLoops=knownLoops;
             effects=AddSource();
             var config=Resources.Load<TextAsset>("Data/audio");
             if(config!=null){
@@ -71,9 +91,36 @@ namespace KaoDeBabanuki.Audio
                 if(current==null){current=new Track{source=AddSource()};tracks.Add(current);}
                 current.id=id;current.source.clip=clip;
             }
-            current.source.loop=loop;
+            current.source.loop=loop && current.loopEnd==0;
             current.source.volume=musicVolume*duck*current.gain*Gain(id);
-            if(!loop||!current.source.isPlaying)current.source.Play();
+            if(!loop||!current.source.isPlaying){
+                if(clip.loadState==AudioDataLoadState.Unloaded)clip.LoadAudioData();
+                current.waitingForLoad=clip.loadState!=AudioDataLoadState.Loaded;
+                if(!current.waitingForLoad)StartTrack(current);
+            }
+        }
+        void StartTrack(Track track)
+        {
+            string id=track.id;
+            // These boundaries apply only to the supplied recordings. Replacement songs loop in full.
+            track.loopEnd=0;
+            if(id=="BGM_TITLE"&&(knownLoops&1)!=0){track.loopStart=21.7f;track.loopEnd=83.7f;}
+            if(id=="BGM_FINAL"&&(knownLoops&2)!=0){track.loopStart=40.54556f;track.loopEnd=142.4f;}
+#if UNITY_WEBGL && !UNITY_EDITOR
+            // The browser streams these tracks through media elements. A scheduled seek
+            // can restart the element early, so keep a single playing source and its phase.
+            track.source.Play();
+            track.seam=AudioSettings.dspTime+track.loopEnd;
+#else
+            if(track.loopEnd>0){
+                if(!track.alternate)track.alternate=AddSource();
+                track.alternate.clip=track.source.clip;track.source.loop=false;
+                double start=AudioSettings.dspTime+.1;
+                track.source.PlayScheduled(start);
+                track.seam=start+track.loopEnd;
+                track.scheduled=false;
+            }else track.source.Play();
+#endif
         }
         public void Tick(float dt)
         {
@@ -81,15 +128,48 @@ namespace KaoDeBabanuki.Audio
             duck=Mathf.MoveTowards(duck,Quiet?.5f:1,dt*(Quiet?2.5f:1.25f));
             foreach(var track in tracks){
                 if(track.id==null)continue;
+                if(track==current && track.waitingForLoad && track.source.clip.loadState==AudioDataLoadState.Loaded){
+                    track.waitingForLoad=false;StartTrack(track);
+                }
+                if(track.loopEnd>0)ScheduleLoop(track);
                 track.gain=Mathf.Lerp(track.start,track==current?1:0,fade);
-                if(track!=current&&fade>=1){track.source.Stop();track.source.clip=null;track.id=null;}
+                if(track!=current&&fade>=1){track.source.Stop();track.source.clip=null;
+                    if(track.alternate){track.alternate.Stop();track.alternate.clip=null;}
+                    track.loopEnd=0;track.id=null;}
             }
             ApplyMusicVolumes();
         }
+        static void ScheduleLoop(Track track)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            double now=AudioSettings.dspTime;
+            if(now<track.seam)return;
+            double interval=track.loopEnd-track.loopStart;
+            double late=(now-track.seam)%interval;
+            track.source.time=track.loopStart+(float)late;
+            track.seam=now+interval-late;
+#else
+            double now=AudioSettings.dspTime;
+            if(!track.scheduled && now>=track.seam-1){
+                track.alternate.time=track.loopStart;
+                track.alternate.volume=track.source.volume;
+                track.alternate.PlayScheduled(track.seam);
+                track.source.SetScheduledEndTime(track.seam);
+                track.scheduled=true;
+            }
+            if(track.scheduled && now>=track.seam){
+                var previous=track.source;track.source=track.alternate;track.alternate=previous;
+                track.seam+=track.loopEnd-track.loopStart;
+                track.scheduled=false;
+            }
+#endif
+        }
         void ApplyMusicVolumes()
         {
-            foreach(var track in tracks)if(track.id!=null)
+            foreach(var track in tracks)if(track.id!=null){
                 track.source.volume=musicVolume*duck*track.gain*Gain(track.id);
+                if(track.alternate)track.alternate.volume=track.source.volume;
+            }
         }
         static AudioClip Synthesize(string id)
         {

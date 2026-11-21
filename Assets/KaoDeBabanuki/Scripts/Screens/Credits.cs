@@ -24,19 +24,15 @@ namespace KaoDeBabanuki.Core
                 var entries=new List<string>();
                 foreach(string line in System.IO.File.ReadLines(audio)){
                     var row=line.Trim().Trim('|').Split('|');
-                    if(row.Length<5){
-                        string text=line.Trim().TrimStart('#').Trim();
-                        if(text.Length>0 && text!="音のクレジット" && text!="音" && !text.StartsWith("```"))
-                            entries.Add(text);
-                        continue;
-                    }
+                    if(row.Length<5)continue;
                     string id=row[0].Trim();
                     if(!(id.StartsWith("BGM_")||id.StartsWith("JINGLE_")||id.StartsWith("SE_")))continue;
                     string terms=row[row.Length-1].Trim();
                     if(System.Text.RegularExpressions.Regex.IsMatch(terms,@"(?:表記|掲載|クレジット)\s*[：:は]?\s*(?:不可|禁止)"))continue;
-                    entries.Add(string.Join("　",Array.ConvertAll(row,cell=>cell.Trim())));
+                    string url=row[3].Trim();
+                    entries.Add(row[1].Trim()+"　／　"+row[2].Trim()+"\n"+url);
                 }
-                if(entries.Count>0){sections.Add("音");sections.AddRange(entries);}
+                if(entries.Count>0){sections.Add("音楽・効果音　OpenTracks（旧 DOVA-SYNDROME）／ 効果音ラボ");sections.AddRange(entries);}
             }
             return string.Join("\n\n",sections);
         }

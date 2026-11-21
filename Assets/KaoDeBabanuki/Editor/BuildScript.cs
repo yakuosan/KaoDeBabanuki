@@ -51,11 +51,17 @@ namespace KaoDeBabanuki.Editor
             }
         }
         [MenuItem("KaoDeBabanuki/Build macOS")] public static void BuildMacOS()=>Build(BuildTarget.StandaloneOSX,"Builds/macOS/KaoDeBabanuki.app");
-        [MenuItem("KaoDeBabanuki/Build WebGL")] public static void BuildWebGL()=>Build(BuildTarget.WebGL,"Builds/WebGL");
+        [MenuItem("KaoDeBabanuki/Build WebGL")] public static void BuildWebGL()
+        {
+            PlayerSettings.WebGL.compressionFormat=WebGLCompressionFormat.Gzip;
+            PlayerSettings.WebGL.decompressionFallback=false;
+            Build(BuildTarget.WebGL,"Builds/WebGL");
+        }
+        public static void BuildWindows()=>Build(BuildTarget.StandaloneWindows64,"Builds/Windows/KaoDeBabanuki.exe");
         static void Build(BuildTarget target,string path)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path));
-            var report=BuildPipeline.BuildPlayer(new[]{Main},path,target,BuildOptions.Development);
+            var report=BuildPipeline.BuildPlayer(new[]{Main},path,target,BuildOptions.None);
             if(report.summary.result!=BuildResult.Succeeded) throw new UnityEditor.Build.BuildFailedException("Build failed: "+path);
         }
     }

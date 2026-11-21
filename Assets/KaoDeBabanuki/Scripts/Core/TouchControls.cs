@@ -119,6 +119,10 @@ namespace KaoDeBabanuki.Core
                 eyeDot.localPosition=new Vector3(input.Cursor.x,-input.Cursor.y);
                 knob.localPosition=new Vector3(1840,-870+face.expr*114);
             }
+            // SPEC-QUESTION: Q-009. Keep the pause target fixed and move the station logo clear of it.
+            if(matchLogo)matchLogo.localPosition=new Vector3(visible?310:180,-70);
+            if(readingTag)readingTag.localPosition=new Vector3(visible?1580:1630,readingTag.localPosition.y);
+            if(hintPaper)hintPaper.localPosition=new Vector3(visible?1350:1465,-1050);
             if(hint){
                 hint.text=data.Say((defending?"HINT_CONTROLS":"HINT_ATTACK")+(visible?"_TOUCH":""));
                 hint.transform.parent.localPosition=new Vector3(visible?1350:1465,-1050);

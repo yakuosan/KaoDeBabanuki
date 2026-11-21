@@ -12,7 +12,17 @@ namespace KaoDeBabanuki.Core
     public sealed partial class GameRoot
     {
         string serverUrl;
-        string ServerUrl=>serverUrl??(serverUrl=JsonUtility.FromJson<OnlineConfig>(Resources.Load<TextAsset>("Data/online").text).serverUrl);
+        string ServerUrl
+        {
+            get {
+                if(serverUrl!=null)return serverUrl;
+                serverUrl=JsonUtility.FromJson<OnlineConfig>(Resources.Load<TextAsset>("Data/online").text).serverUrl??"";
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                if(string.IsNullOrWhiteSpace(serverUrl))serverUrl="ws://localhost:8787";
+#endif
+                return serverUrl;
+            }
+        }
         bool OnlineScreen=>screen>=ScreenId.OnlineEntry;
         IOnlineSocket socket;
         MatchSession session=new MatchSession();

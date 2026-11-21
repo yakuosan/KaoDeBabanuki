@@ -14,6 +14,7 @@ namespace KaoDeBabanuki.Core
         {
             art=Resources.Load<ArtCatalog>("Paper");
             fonts=System.Array.ConvertAll(sources,FontProvider.Create);
+            for(int i=1;i<fonts.Length;i++)fonts[i].fallbackFontAssetTable=new System.Collections.Generic.List<TMP_FontAsset>{fonts[0]};
             root=new GameObject("Stage").transform;
             root.position=new Vector3(-9.6f,5.4f);root.localScale=Vector3.one*.01f;
         }

@@ -100,3 +100,79 @@
 - BGM・ジングル・SE は Resources/Audio の同名ファイルを優先し、音量は Resources/Data/audio.json の24個の ID で指定できる。シャッフル、汗、メガネ、しゃぼん玉、オンラインの残り5秒、マッチ成立の各場面に仮音を追加した。
 - Unity 2022.3.62f3 の batchmode で EditMode 77件成功、失敗0件（Logs/v1.6.1-audio.xml）。一時 WAV を使って3種の差し替え・欠落時の動作、インポート設定、ID 別音量、0.5秒のクロスフェード、溜めの0.2秒での半減と0.4秒での復帰を検証した。
 - macOS・WebGL の batchmode ビルドが成功した（Logs/v1.6.1-mac.log、Logs/v1.6.1-web.log）。本番音源を含まない WebGL 開発ビルドの全ファイルは合計57,362,270バイト（54.7 MiB）。両方のビルドでクレジットの収録を確認した。Docs/AUDIO_CREDITS.md は未提供のため、今回はフォント表記のみ。本番音源を使った聴感上の音量合わせは未実施。
+
+## M5　公開準備（2026-11-21）
+
+### 本番音源と音量
+
+- 24点すべてで ID と同名の AudioClip が読み込まれること、BGM は Streaming、SE・ジングルは Decompress On Load、WebGL 品質は 0.5 であることを Unity の EditMode テストで確認した。
+- 原音を Core Audio で16ビット PCM にデコードし、全チャンネルの最大絶対値をピーク、曲全体の二乗平均平方根を RMS として dBFS に換算した。右2列は ID 別ゲイン適用後の値。ゲーム内の音量設定を最大とした単音の値で、複数音の同時再生は含まない。
+- 残響や前後の無音が長い効果音は全体 RMS だけで上げすぎないよう、50 ms 窓の RMS が最大窓の8%を超える部分も測定した。その区間の目標を BGM −23、ジングル −19、通常 SE −17 dBFS、カーソル・指・泡・時計は −22 dBFS とした。最終ゲインは BGM ピーク −12、ほかは −7 dBFS を上限とし、原音より増幅しない。
+
+| ID | 原音ピーク dBFS | 原音 RMS dBFS | audio.json | 調整後ピーク dBFS | 調整後 RMS dBFS |
+|---|---:|---:|---:|---:|---:|
+| BGM_TITLE | 0.0 | -13.3 | 0.251 | -12.0 | -25.3 |
+| BGM_MATCH | -0.1 | -18.0 | 0.254 | -12.0 | -29.9 |
+| BGM_STORY | -0.2 | -16.4 | 0.258 | -12.0 | -28.1 |
+| BGM_FINAL | 0.0 | -12.6 | 0.251 | -12.0 | -24.6 |
+| JINGLE_WIN | -1.8 | -19.0 | 0.550 | -7.0 | -24.2 |
+| JINGLE_LOSE | 0.0 | -22.0 | 0.447 | -7.0 | -29.0 |
+| SE_CURSOR | -10.1 | -26.5 | 1.000 | -10.1 | -26.5 |
+| SE_CLICK | -0.1 | -22.3 | 0.452 | -7.0 | -29.2 |
+| SE_FINGER_MOVE | -12.4 | -34.8 | 1.000 | -12.4 | -34.8 |
+| SE_TENSION | -6.5 | -19.3 | 0.942 | -7.0 | -19.8 |
+| SE_DRAW | -5.8 | -39.3 | 0.870 | -7.0 | -40.6 |
+| SE_JOKER | -5.0 | -20.0 | 0.594 | -9.5 | -24.5 |
+| SE_PAIR | 0.0 | -23.4 | 0.447 | -7.0 | -30.4 |
+| SE_LAUGH | -3.0 | -26.5 | 0.633 | -7.0 | -30.5 |
+| SE_KACHI | 0.0 | -19.0 | 0.447 | -7.0 | -26.0 |
+| SE_SHUTTER | -0.7 | -23.1 | 0.486 | -7.0 | -29.4 |
+| SE_STAMP | -2.9 | -24.8 | 0.622 | -7.0 | -28.9 |
+| SE_HEARTBEAT | -0.4 | -15.0 | 0.466 | -7.0 | -21.7 |
+| SE_SHUFFLE | -6.0 | -35.5 | 0.891 | -7.0 | -36.5 |
+| SE_SWEAT | -4.3 | -34.4 | 0.730 | -7.0 | -37.1 |
+| SE_KUI | -8.6 | -23.9 | 1.000 | -8.6 | -23.9 |
+| SE_BUBBLE | -11.8 | -33.6 | 1.000 | -11.8 | -33.6 |
+| SE_TIMER | -2.6 | -31.2 | 0.601 | -7.0 | -35.7 |
+| SE_MATCHED | -1.7 | -23.2 | 0.541 | -7.0 | -28.5 |
+
+- タイトルと決勝のループ区間と再生方法は CHANGES.md の「M5　本番音源のループ区間」に記録。原音は準備コミットから変更していない。Chrome で初回の終端まで実時間再生し、タイトルは21.726秒、決勝は40.563秒へシークした。各シーク後も再生位置が進行し、同時に再生中のメディア要素は1つだった（`Logs/M5-identified-title.log`、`Logs/M5-identified-final.log`）。
+- クレジットはフォント3書体の著作権表示と、音楽・効果音の作者・配布元・素材ページをページ送りで表示する。音源表24行の作者と URL をテストで照合し、ブラウザでフォントのページと音のページを撮影した。
+
+### 公開ビルドの容量
+
+- WebGL は開発オプションなし、Gzip、Decompression Fallback オフ。以下は unityroom に渡す前の `Builds/WebGL/` 全体の実ファイルサイズ。比較は同じ本番音源24点を含む。
+- 従来の開発ビルド 65,722,233 バイト → Gzip のリリース 28,279,542 バイト（37,442,691 バイト減）→ 素材最適化後 **19,139,633 バイト（19.14 MB、18.25 MiB）**。素材最適化などでさらに 9,139,909 バイト、全体で 70.9% 削減した。
+- 見出し用3フォントにゲームが使う文字を収録し、TTF 合計を 19,897,508 から 1,471,628 バイトへ縮小した。本文の Zen Kaku Gothic New Bold は全文字を保持し、見出しのフォールバックにも指定した。元 TTF を保持し、OFL ライセンス原文3点を両配布物の StreamingAssets/Licenses に同梱。動的 TMP アトラスには使用時に字形を追加する。
+- 舞台照明テクスチャ2枚を WebGL で最大1024に制限した。Unity のビルド内訳では各7.9 MiB から各2.3 MiB。光の階調を保つため RGBA32 と配信用 Gzip を使い、文字・人物の紙素材は元の設定とした。音声は音質0.5で目安の30 MBを満たした。
+
+| 配布ファイル | バイト |
+|---|---:|
+| `Build/WebGL.data.gz` | 13,866,121 |
+| `Build/WebGL.framework.js.gz` | 74,197 |
+| `Build/WebGL.loader.js` | 20,680 |
+| `Build/WebGL.wasm.gz` | 5,144,347 |
+| `StreamingAssets/Licenses/delagothicone_OFL.txt` | 4,392 |
+| `StreamingAssets/Licenses/shipporiminchob1_OFL.txt` | 4,399 |
+| `StreamingAssets/Licenses/zenkakugothicnew_OFL.txt` | 4,401 |
+| `TemplateData/MemoryProfiler.png` | 665 |
+| `TemplateData/favicon.ico` | 2,305 |
+| `TemplateData/fullscreen-button.png` | 175 |
+| `TemplateData/progress-bar-empty-dark.png` | 96 |
+| `TemplateData/progress-bar-empty-light.png` | 109 |
+| `TemplateData/progress-bar-full-dark.png` | 74 |
+| `TemplateData/progress-bar-full-light.png` | 84 |
+| `TemplateData/style.css` | 1,428 |
+| `TemplateData/unity-logo-dark.png` | 3,042 |
+| `TemplateData/unity-logo-light.png` | 3,077 |
+| `TemplateData/webgl-logo.png` | 2,947 |
+| `TemplateData/webmemd-icon.png` | 1,670 |
+| `index.html` | 5,424 |
+| **合計** | **19,139,633** |
+
+### 画面とリリースの確認
+
+- Chrome の WebGL で 1280×720、1920×1080、1280×800、1440×900、850×390 CSS px（Android のユーザーエージェント、タッチ、DPR 1）を確認した。撮影用ビルドから通常の画面生成処理を呼び、各解像度でタイトル、会話、大会表、守り、攻め、結果、クレジット、待合室の8画面と音のクレジットを保存した（`Logs/M5-screens/`）。スマホはブラウザのエミュレーション。
+- タッチでは一時停止札が局ロゴを隠し、右のつまみが読み札とヒントの台紙にかかったため、装飾と台紙を移動した（Q-009）。再撮影で文字・操作札の収まりを確認した。16:10 は上下、横長スマホは左右に舞台の余白が出る。
+- `online.json` の接続先は空。公開版タイトルでは「準備中」、エディタ・開発版では空のときだけローカル中継を使う。WebGL の配布データ内の IL2CPP メタデータと、両プラットフォームのゲームアセンブリで開発用 URL とプレイログの文字列、撮影・デバッグ機能の除外を確認した。待合室の写真は撮影用ビルドのもの。公開用ビルドでもタイトルの無効ボタンを押して同画面に留まること、設定から音のクレジットまで移動できることを別途確認した。
+- Unity 2022.3.62f3 の batchmode で EditMode 80 件成功、失敗 0 件（`Logs/M5-tests.xml`）。macOS と WebGL のリリースビルドが成功（`Logs/M5-mac.log`、`Logs/M5-web-release.log`）。Windows 用ビルドサポートは未導入。成果物は `Builds/macOS/KaoDeBabanuki.app` と `Builds/WebGL/`。

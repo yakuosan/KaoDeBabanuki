@@ -59,6 +59,39 @@ namespace KaoDeBabanuki.Tests
                 AssetDatabase.DeleteAsset(Folder+first+".wav");AssetDatabase.DeleteAsset(Folder+second+".wav");
             }
         }
+        [Test] public void ProductionCatalogResolvesAll24RecordingsWithImporterSettings()
+        {
+            var bank=new SfxSynth(owner);
+            var ids=System.Text.RegularExpressions.Regex.Matches(Resources.Load<TextAsset>("Data/audio").text,@"""([A-Z_]+)""");
+            Assert.AreEqual(24,ids.Count);
+            foreach(System.Text.RegularExpressions.Match entry in ids){
+                string id=entry.Groups[1].Value;
+                var clip=Resources.Load<AudioClip>("Audio/"+id);
+                Assert.IsNotNull(clip,id);Assert.AreSame(clip,bank.Resolve(id),id);
+                var importer=(AudioImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(clip));
+                Assert.AreEqual(id.StartsWith("BGM_")?AudioClipLoadType.Streaming:AudioClipLoadType.DecompressOnLoad,importer.defaultSampleSettings.loadType,id);
+                Assert.AreEqual(.5f,importer.GetOverrideSampleSettings("WebGL").quality,.001f,id);
+            }
+        }
+        [Test] public void BothProductionSongsMatchTheLoopRecordings()
+        {
+            Assert.AreEqual(3,SfxSynth.IdentifyProductionLoops());
+        }
+        [Test] public void PublishedCreditsIncludeTheSuppliedAuthorsAndSources()
+        {
+            const string path="Docs/AUDIO_CREDITS.md";
+            if(!File.Exists(path))Assert.Ignore("No production audio credits supplied");
+            string credits=Core.GameRoot.ReadCredits();
+            int entries=0;
+            foreach(var line in File.ReadLines(path)){
+                var cells=line.Trim().Trim('|').Split('|');
+                if(cells.Length!=5 || !cells[3].Trim().StartsWith("https://"))continue;
+                StringAssert.Contains(cells[2].Trim(),credits);
+                StringAssert.Contains(cells[3].Trim(),credits);
+                entries++;
+            }
+            Assert.AreEqual(24,entries);
+        }
         [Serializable] class Levels {public float SE_BUBBLE,BGM_MATCH;}
         [Test] public void ResourcesGainsAreAppliedByFullId()
         {
