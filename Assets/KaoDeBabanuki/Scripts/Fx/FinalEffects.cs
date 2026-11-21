@@ -30,7 +30,7 @@ namespace KaoDeBabanuki.Core
         {
             var g=stage.Group(id,0,0);float duration=.4f;
             if(id=="KUI"){
-                duration=.5f;stage.Label("クイッ",1270,328,170,60,41,94,"FBF6EA",2,g);
+                sound.Play("KUI");duration=.5f;stage.Label("クイッ",1270,328,170,60,41,94,"FBF6EA",2,g);
                 for(int i=0;i<2;i++)stage.Paper(1130+100*i,351,34,5,"FFFFFF",93,Shape.Rect,g).transform.localRotation=Quaternion.Euler(0,0,40);
             }else if(id=="BUBBLE"){
                 duration=1.5f;float diameter=rng.Range(8,16);
@@ -52,6 +52,7 @@ namespace KaoDeBabanuki.Core
                 }
                 yield return null;
             }
+            if(id=="BUBBLE")sound.Play("BUBBLE");
             if(id=="KUI")rival.GlassesLift(0);
             if(id=="MIRROR_ENTER"){rival.MirrorEntrance(1);screenFx.Blue=0;}
             Destroy(g.gameObject);

@@ -50,6 +50,7 @@ namespace KaoDeBabanuki.Core
         {
             stage.Art("BG_STAGE",960,540,1920,1080,0);
             rival=new FaceRig(stage,avatar,1180,375,140,10);
+            rival.SweatDrop=()=>sound.Play("SWEAT");
             if(network)rival.OnlineTie();
             stage.Art("FG_KOTATSU",960,540,1920,1080, 60,shadow:Layer.P);
             for(int i=0;i<2;i++)
@@ -339,9 +340,10 @@ namespace KaoDeBabanuki.Core
         }
         IEnumerator Shuffle(bool nextDefense)
         {
-            int swaps=rng.Next(0,4);int start=rules.Joker^(swaps%2);
+            int sounded=0,swaps=rng.Next(0,4);int start=rules.Joker^(swaps%2);
             for(float t=0;t<1;t+=Time.deltaTime){
                 int step=Mathf.Min(swaps,(int)(t/.3f));
+                while(sounded<Mathf.Min(step+1,swaps)){sound.Play("SHUFFLE");sounded++;}
                 float a=step<swaps?Tween.Sine((t-step*.3f)/.3f)*Mathf.PI:0;
                 for(int i=0;i<2;i++){
                     float sign=((i^start^(step%2))==0?-1:1);

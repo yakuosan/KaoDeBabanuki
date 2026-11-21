@@ -24,6 +24,7 @@ namespace KaoDeBabanuki.Core
         Transform timerPaper;
         FaceState fromFace,toFace;
         Vector2 remoteCursor;
+        int timerSecond=-1,timerTurn=-1;
         int remoteSide=-1,lastPhotoTurn=-1;
         readonly List<RoundRecord> onlinePhotos=new List<RoundRecord>();
         static float Now=>Time.realtimeSinceStartup;
@@ -150,6 +151,7 @@ namespace KaoDeBabanuki.Core
                     if(screen==ScreenId.OnlineResult && !forfeitResult)OnlineEntry(lobby:true);
                     return;
                 case "matched":
+                    sound.Play("MATCHED");timerTurn=-1;
                     onlinePhotos.Clear();lastPhotoTurn=-1;peerGone=false;session.Apply(m,Now);break;
                 case "deal":
                     if(screen!=ScreenId.OnlinePlay){
@@ -193,7 +195,10 @@ namespace KaoDeBabanuki.Core
             yield return Draw(m.side,session.Defense,m.card=="JOKER");
             EventFx(m.pair?"PAIR":"JOKER",m.side);
             if(!m.pair){
+                int sounded=0;
                 for(float t=0;t<.55f;t+=Time.deltaTime){
+                    int count=Mathf.Min(m.swaps,1+(int)(t/.55f*m.swaps));
+                    while(sounded<count){sound.Play("SHUFFLE");sounded++;}
                     float angle=t/.55f*m.swaps*Mathf.PI;
                     for(int i=0;i<2;i++)SetCard(i,"BACK",1180+(i==0?-1:1)*120*Mathf.Cos(angle),600+(i==0?-1:1)*45*Mathf.Sin(angle),166,235,0);
                     yield return null;
@@ -214,6 +219,9 @@ namespace KaoDeBabanuki.Core
             if(Time.time>=subtitleEnd)strip.gameObject.SetActive(false);
             int remaining=session.Remaining(Now);
             timerPaper.gameObject.SetActive(remaining<=5&&!session.Waiting&&session.State==TurnState.Playing);
+            if(timerPaper.gameObject.activeSelf&&remaining>0&&(timerTurn!=session.Turn||remaining!=timerSecond)){
+                sound.Play("TIMER");timerTurn=session.Turn;timerSecond=remaining;
+            }
             timerText.text=data.Say("ONLINE_TIMER").Replace("{sec}",remaining.ToString());
             if(session.Waiting)return;
             if(Now-session.Start>1&&session.State==TurnState.Playing)onlineText.text="";
@@ -249,6 +257,7 @@ namespace KaoDeBabanuki.Core
         {
             forfeitResult=forfeit;
             bool win=session.Winner==session.Seat;
+            if(screen!=ScreenId.OnlineResult)sound.Music(win?"JINGLE_WIN":"JINGLE_LOSE");
             OnlinePage(ScreenId.OnlineResult,win?"勝ち":"負け");
             string result=win?"勝ち":"負け";
             onlineText.text=(forfeit&&win?data.Say("ONLINE_OPPONENT_LEFT")+"\n":"")+"ジョーカーを引かせた "+session.Given+"回";

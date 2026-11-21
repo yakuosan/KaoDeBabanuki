@@ -107,6 +107,7 @@ namespace KaoDeBabanuki.Core
             TagButton(620,755,"ホイールの向きの反転\n"+(save.invertWheel?"オン":"オフ"),()=>{save.invertWheel=!save.invertWheel;SaveSettings();});
             TagButton(1290,755,"手ぶれ　"+(save.shake?"オン":"オフ"),()=>{save.shake=!save.shake;SaveSettings();});
             TagButton(620,930,"学習リセット",()=>Settings(true));TagButton(1290,930,"タイトルへ",Title);
+            TagButton(960,930,"クレジット",Credits);
         }
         void VolumeRow(string name,int y,int value,Action<int> set)
         {

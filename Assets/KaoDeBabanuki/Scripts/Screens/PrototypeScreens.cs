@@ -9,7 +9,7 @@ namespace KaoDeBabanuki.Core
 {
     public sealed partial class GameRoot
     {
-        enum ScreenId {Title,Story,Match,Result,Board,Free,Daily,Settings,OnlineEntry,OnlineCode,OnlineWait,OnlinePlay,OnlineResult}
+        enum ScreenId {Title,Story,Match,Result,Board,Free,Daily,Settings,Credits,OnlineEntry,OnlineCode,OnlineWait,OnlinePlay,OnlineResult}
         ScreenId screen;
         sealed class Tag
         {
@@ -27,7 +27,7 @@ namespace KaoDeBabanuki.Core
         string fullLine;
         void ClearScreen()
         {
-            mobileHud=null;StopAllCoroutines();nextPhoto=null;overlay=null;stage.Clear();tags.Clear();resultFace=null;
+            sound.Quiet=false;mobileHud=null;StopAllCoroutines();nextPhoto=null;overlay=null;stage.Clear();tags.Clear();resultFace=null;
             playing=false;screenFx.Focus=screenFx.Heart=screenFx.Blue=0;Camera.main.transform.position=new Vector3(0,0,-10);
         }
         void BaseScene(bool banner,bool table,bool dark)

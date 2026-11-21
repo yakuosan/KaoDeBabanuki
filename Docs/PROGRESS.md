@@ -94,3 +94,9 @@
 - ローカルの Node.js 20 サーバー、Unity Editor のプレイモード（ClientWebSocket）、Chrome の WebGL ビルド（ブラウザの WebSocket）を同時に動かした。4桁の数字札からの合言葉対戦と「だれかと」の両方で、2画面が結果まで到達した。デスクトップ WebGL の保存ボタンから1200×675のPNGをダウンロードし、寸法を確認した。
 - 両者の「もう一度」で再戦成立後に Chrome を終了。15.081秒後に Editor に「相手の通信が切れました。あなたの勝ちです」が表示され、通算に勝ちが1件加わった。検証用の Editor セーブは終了時に元の値に戻した（Logs/v1.6-peer.xml、Logs/v1.6-browser.log）。
 - 最終版の macOS・WebGL ビルドは両方成功（Logs/v1.6-mac.log、Logs/v1.6-web.log）。Chrome のモバイルエミュレーション（850×390 CSS px）でもタップで会話・大会表・守りへ到達し、左パッドと右つまみの同時スワイプで目線が右へ動き、笑顔になった。小画面の得点札、縦向きの全面案内・横向き復帰、守りの一時停止札も画面で確認した（Logs/v1.6-mobile.log）。iOS Safari・Android Chrome の実機確認は未実施。
+
+## v1.6.1 音の差し替え（2026-11-21）
+
+- BGM・ジングル・SE は Resources/Audio の同名ファイルを優先し、音量は Resources/Data/audio.json の24個の ID で指定できる。シャッフル、汗、メガネ、しゃぼん玉、オンラインの残り5秒、マッチ成立の各場面に仮音を追加した。
+- Unity 2022.3.62f3 の batchmode で EditMode 77件成功、失敗0件（Logs/v1.6.1-audio.xml）。一時 WAV を使って3種の差し替え・欠落時の動作、インポート設定、ID 別音量、0.5秒のクロスフェード、溜めの0.2秒での半減と0.4秒での復帰を検証した。
+- macOS・WebGL の batchmode ビルドが成功した（Logs/v1.6.1-mac.log、Logs/v1.6.1-web.log）。本番音源を含まない WebGL 開発ビルドの全ファイルは合計57,362,270バイト（54.7 MiB）。両方のビルドでクレジットの収録を確認した。Docs/AUDIO_CREDITS.md は未提供のため、今回はフォント表記のみ。本番音源を使った聴感上の音量合わせは未実施。
