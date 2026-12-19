@@ -29,3 +29,14 @@ crashlytics-build.properties
 
 # macOS
 .DS_Store
+
+# 公開リポジトリに置けない音の素材（OpenTracks の規約で、音源そのものの配布は禁止）。手元にだけ置く。入手先は Docs/AUDIO_CREDITS.md
+Assets/KaoDeBabanuki/Resources/Audio/*.mp3
+Assets/KaoDeBabanuki/Resources/Audio/*.mp3.meta
+Assets/KaoDeBabanuki/Resources/Audio/*.wav
+Assets/KaoDeBabanuki/Resources/Audio/*.wav.meta
+# SNS の宣伝の下書き（公開しない）
+Docs/BUZZ_RESEARCH.md
+Docs/SNS_*.md
+Docs/X_POST.md
+Docs/X*.pdf
