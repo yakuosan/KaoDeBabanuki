@@ -92,7 +92,12 @@ namespace KaoDeBabanuki.Core
             if(sandbox)return;
             if(screen==ScreenId.Title){
                 if(titleTouch!=TouchControls.Active){titleTouch=TouchControls.Active;titleHint.text=data.Say(titleTouch?"HINT_CONTROLS_TOUCH":"HINT_CONTROLS");}
-                input.Tick(Time.deltaTime,ref face);titleFace.Pose(face,Time.deltaTime);}
+                input.Tick(Time.deltaTime,ref face);titleFace.Pose(face,Time.deltaTime);
+#if !UNITY_WEBGL && !UNITY_EDITOR
+                // Windows/Mac builds: Esc on the title screen quits (during a match Esc still pauses).
+                if(Input.GetKeyDown(KeyCode.Escape))Application.Quit();
+#endif
+            }
             if(screen==ScreenId.Story){
                 storyArrow.localPosition=new Vector3(1750,-1000+8*Mathf.Sin(FxClock.Stepped*Mathf.PI*2/.6f));
                 storyLeft.Pose(default,Time.deltaTime);storyRight.Pose(default,Time.deltaTime);
